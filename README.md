@@ -12,7 +12,7 @@ Your progress is stored locally. Reopen the same edition in the same browser or 
 
 ## The campaign
 
-Each cleared stage opens more land. Cut grass stays short when the weather changes, when a day passes and when you return to the game. At 97% you can finish the last edges with **Z**. If snow covers a patch, plow it first or wait for the thaw. At 100% you receive a cash bonus and two stars. After all seven stages you can explore the whole valley or start another campaign with your fleet and earnings.
+Each cleared stage opens more land. Cut grass stays short when the weather changes, when a day passes and when you return to the game. At **95%**, the game automatically trims the remaining patches, awards the cash bonus and two stars, and opens the next stage. The dashboard shows how much grass you still need to cut to reach that target. Existing saves at or above 95% advance on load. After all seven stages you can explore the whole valley or start another campaign with your fleet and earnings.
 
 | Stage | Landscape | Clearing bonus |
 | --- | --- | ---: |
@@ -32,7 +32,7 @@ Each cleared stage opens more land. Cut grass stays short when the weather chang
 | --- | --- |
 | WASD or arrows | Drive, steer and reverse |
 | Shift / Space | Boost / brake |
-| G / Z | Find uncut grass / trim the last edges |
+| G | Find uncut grass |
 | I / Tab | Hide dashboard / open map |
 | C / drag / scroll / Q | Change camera / look around / zoom / reset view |
 | F / E | Find a market / sell clippings |

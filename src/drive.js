@@ -37,7 +37,7 @@ function step(dt){
  collected.add(i);reward('Star found')
  })
  if(waypoint&&hypot(p.x-waypoint[0],p.z-waypoint[1])<2.32){waypoint=null;message('Waypoint reached')}
- if(!won&&done[stage]===zoneSize[stage])finishPlot()
+ if(n)finishPlot()
  if(dirty||elapsed-saveAt>=4)persist()
 }
 function draw(dt){
@@ -106,4 +106,7 @@ function frame(t){
 }
 for(let m=0;m<6;m++)machineParts(m);makeGrass();seedField();markPlot();dropStars();fit(unit);initRain();syncSnow(true);
 mower.position.set(saved?.x??legacy.x,0,saved?.z??legacy.z);ensureClear()
-window.faster=!quality;if(!quality)size();syncVolume();state('home');requestAnimationFrame(frame)
+window.faster=!quality;if(!quality)size();syncVolume();state('home')
+// Older campaigns can already be past the new target when loaded.
+finishPlot()
+requestAnimationFrame(frame)

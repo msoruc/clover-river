@@ -104,7 +104,7 @@ function moveSafe(turnAngle,travel){
   p.x+=lo*dx;p.z+=lo*dz;blocked=true;break
  }
  if(blocked){
-  if(nearbyStageEdge(p.x,p.z)){if(timer<=0)message('Clear '+yards[stage]+' to expand the valley')}
+  if(nearbyStageEdge(p.x,p.z)){if(timer<=0)message('Mow '+clearPercent+'% of '+yards[stage]+' to expand the valley')}
   else impact(abs(speed))
   speed=0
   if(timer<=0&&!tightState[unit])message('T    Fold in for a narrower pass')

@@ -42,32 +42,35 @@ function nearbyStageEdge(x,z){
  const [w,n,s]=plots[stage]
  return stage<lastStage&&min(w-abs(x),z-n,s-z)<.22
 }
+const clearPercent=95
+const cutTarget=j=>Math.ceil(zoneSize[j]*clearPercent/100)
+
 function finishPlot(){
- let old=stage,bonus=plots[old][5]
+ if(won||!zoneSize[stage]||done[stage]<cutTarget(stage))return
+ const old=stage,bonus=plots[old][5]
+ // Mulch the last patches, even under snow. Only grass cut by the player fills the hopper.
+ // Update the same mask, map and save bits used by normal mowing before changing stages.
+ const [w,n,s]=plots[old]
+ pen.fillStyle='#afe16c'
+ for(let j=(n+H)*R;j<(s+H)*R;j++){
+  for(let i=(W-w)*R;i<(W+w)*R;i++){
+   const id=j*N+i
+   if(parcels[id]!==old||mask[id]!==255)continue
+   cutCell(id);bits[id>>3]|=1<<(id&7);pen.fillRect(i,j,1,1)
+   done[old]++;count++
+  }
+ }
+ gridTex.needsUpdate=turfMap.needsUpdate=true
  cash+=bonus;earned+=2;speed=0;keys={};waypoint=null
  if(old===lastStage)won=true
  else stage++
- markPlot();persist();hud()
+ markPlot();persist();nextMap=0;hud()
+ if(mode==='home')titles()
  if(won){state('done');return}
  $('stageOver').textContent='STAGE '+(old+1)+' CLEARED   ·   +'+money(bonus)+'   ·   +2 ★'
  $('nextField').textContent=yards[stage]
- $('nextTask').textContent=plots[stage][4]+'   ·   '+Math.ceil(zoneSize[stage]/36).toLocaleString('en-US')+' m²'
+ $('nextTask').textContent=plots[stage][4]+'   ·   '+Math.ceil(cutTarget(stage)/36).toLocaleString('en-US')+' m² to clear'
  $('stageCard').hidden=false;stageMessage=5.2
-}
-const canTrim=()=>!won&&done[stage]<zoneSize[stage]&&done[stage]>=zoneSize[stage]*.97
-function finishEdges(){
- if(mode!=='play'||!canTrim())return
- if(plowing||hp(1)<=0){message('Fit a working mowing deck to finish the edges');return}
- let trimmed=0
- pen.fillStyle='#afe16c'
- for(let id=0;id<mask.length;id++){
-  if(parcels[id]!==stage||mask[id]<11)continue
-  let i=id%N,j=Math.floor(id/N)
-  if(hasSnow()&&buried((j>>1)*sw+(i>>1)))continue
-  cutCell(id);bits[id>>3]|=1<<(id&7);pen.fillRect(i,j,1,1);trimmed++
- }
- count+=trimmed;done[stage]+=trimmed;collectGrass(trimmed);gridTex.needsUpdate=true;dirty=true
- if(done[stage]<zoneSize[stage])message('Clear snow or wait for the thaw to finish the edges')
 }
 function nextPatch(){
  if(won)return
@@ -80,7 +83,6 @@ function nextPatch(){
  }
  if(loc){waypoint=loc;persist();if(mode==='atlas')begin();message('Follow the arrow to uncut grass')}
 }
-$('edgeTrim').onclick=finishEdges
 $('findGrass').onclick=nextPatch
 
 const prizes=[[-36,-13],[-14,-32],[-49,-41],[-8,-11],[12,-17],[36,-33],[49,-10],[19,-43],[-36,10],[-48,40],[-17,30],[-10,12],[11,18],[49,22],[35,41],[7,42],[-89,-21],[-104,-65],[-65,-84],[-31,-67],[-69,-39],[20,-60],[49,-80],[100,-79],[84,-35],[68,-16],[-19,87],[-92,14],[-60,31],[-88,80],[-40,64],[70,14],[53,67],[8,89],[99,39],[83,82],[-131,-105],[124,-108],[-120,105],[130,103],[26,100],[-41,-80],[-144,-54],[86,-117],[140,-58],[-143,61],[73,114],[141,49]]

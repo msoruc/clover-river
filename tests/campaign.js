@@ -27,7 +27,7 @@ keys.w=true;for(let i=0;i<60;i++)step(1/60)
 assert(count>0&&mower.position.z<homeZ)
 assert(done.slice(1).every(n=>!n))
 keys={};speed=0;let first=count
-finishEdges();refield();assert.equal(count,first)
+finishPlot();refield();assert.equal(count,first)
 nextPatch();assert(waypoint&&area(...waypoint)===0)
 setClimate(1)
 for(let i=0;i<4000;i++)step(.06)
@@ -35,6 +35,7 @@ assert.equal(first,count);assert.equal(0,mow());persist()
 assert(!saveFail)
 console.log('Driving keys, HUD, permanent cut after 240 seconds, active area and nearest patch passed',count)
 `)
+const previousSaves=[]
 eval(code+`
 assert.equal(count,done[0]);assert(count>0);assert.equal(0,mow())
 assert.equal(saved.stage,0);assert.deepEqual(saved.owned,owned)
@@ -44,20 +45,40 @@ for(let s=0;s<=lastStage;s++){
  assert(!won)
  assert(done.slice(s+1).every(n=>n===0))
  nextPatch();assert(waypoint&&area(...waypoint)===s)
- // Seed the cut mask up to the last few percent to exercise the real finishing and unlock paths.
- for(let i=0;i<mask.length && done[s]<zoneSize[s]*.971;i++){
-  if(parcels[i]!==stage||mask[i]!==255)continue
+ // Stop one cell below the cutoff, then let the deck cross it in an actual simulation step.
+ const threshold=Math.ceil(zoneSize[s]*95/100)
+ assert.equal(cutTarget(s),threshold)
+ for(let i=0;i<mask.length && done[s]<threshold-1;i++){
+  if(parcels[i]!==s||mask[i]!==255)continue
   cutCell(i);bits[i>>3]|=1<<(i&7);done[s]++;count++
  }
- assert(canTrim())
- assert.equal(percent(s),97)
- let before=cash,stars=earned
- finishEdges()
- assert.equal(done[s],zoneSize[s]);step(.016)
+ const before=cash,stars=earned
+ finishPlot();hud()
+ assert.equal(stage,s);assert(!won);assert.equal(cash,before);assert.equal(earned,stars)
+ assert.equal(percent(s),94);assert.equal($('goal').textContent,'1 m² left')
+ if(s===0){
+  persist()
+  const campaign=JSON.parse(mem.cr2campaign1),cut=Buffer.from(campaign.bits,'base64')
+  let n=done[s],id=0
+  for(const percentCut of [95,97,99]){
+   for(;n<Math.ceil(zoneSize[s]*percentCut/100);id++){
+    if(parcels[id]!==s||mask[id]!==255)continue
+    cut[id>>3]|=1<<(id&7);n++
+   }
+   previousSaves.push([percentCut,{...campaign,bits:cut.toString('base64')}])
+  }
+ }
+ nextPatch()
+ mower.position.set(waypoint[0],0,waypoint[1])
+ step(.016)
+ assert.equal(done[s],zoneSize[s])
+ assert(done.slice(s+1).every(n=>n===0))
+ finishPlot() // a second check must never pay twice
  assert.equal(cash,before+plots[s][5]);assert.equal(earned,stars+2)
  assert.equal(stage,min(lastStage,s+1))
  assert.equal(won,s===lastStage)
  assert.equal(JSON.parse(mem.cr2campaign1).stage,stage)
+ assert.equal(JSON.parse(mem.cr2campaign1).won,won)
  console.log('Cleared',yards[s],zoneSize[s],'cells')
 }
 assert.equal(mode,'done');assert.equal(total,count);persist()
@@ -71,3 +92,16 @@ assert.equal(stage,0);assert(!won);assert.equal(count,0)
 assert.equal(cash,balanceBefore);assert.equal(round,levelBefore+1)
 console.log('Victory reload and voluntary new campaign passed')
 `)
+
+// An older save may be anywhere in the former manual cleanup range.
+for(const [percentCut,prior] of previousSaves){
+ mem.cr2campaign1=JSON.stringify(prior)
+ eval(code+`
+ assert.equal(stage,1);assert.equal(done[0],zoneSize[0]);assert.equal(done[1],0)
+ assert.equal(cash,prior.cash+600);assert.equal(earned,prior.earned+2);assert.equal(cargo,prior.cargo)
+ assert.equal($('nextField').textContent,'Apple Row')
+ `)
+ const advanced=JSON.parse(mem.cr2campaign1)
+ assert.equal(advanced.stage,1);assert.equal(advanced.cash,prior.cash+600)
+ console.log('Automatically advanced saved village at',percentCut+'%')
+}

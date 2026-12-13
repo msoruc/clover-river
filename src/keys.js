@@ -24,7 +24,6 @@ onkeydown=e=>{
  if(['mix','ambience','levelRadio','levelTitle','fmVolume','summitPin','engineVoice','cycle','weather','graphics'].includes(e.target?.id)&&k.startsWith('arrow'))return
  if(k===' '||k==='tab'||k==='enter'||k.startsWith('arrow'))e.preventDefault()
  if(e.repeat)return
- if(k==='z'&&mode==='play'){finishEdges();return}
  if(k==='g'&&['play','atlas'].includes(mode)){nextPatch();return}
  if(k==='i'&&mode==='play'){toggleDash();return}
  if(k==='l'){cycleLights();return}

@@ -46,9 +46,11 @@ function mow(){
 }
 function hud(){
  let j=nowArea(),pct=percent(j)
- $('yard').textContent=(j+1)+' / '+plots.length+'   '+yards[j];$('val').textContent=pct+'%';$('fill').style.width=pct+'%'
- $('goal').textContent=won?'Complete':Math.ceil((zoneSize[j]-done[j])/36).toLocaleString('en-US')+' m² left'
- $('edgeTrim').hidden=!canTrim()
+ $('yard').textContent=(j+1)+' / '+plots.length+'   '+yards[j]
+ $('val').textContent=pct+'%'
+ $('targetPct').textContent=won?'':' / '+clearPercent+'%'
+ $('fill').style.width=min(100,100*done[j]/cutTarget(j))+'%'
+ $('goal').textContent=won?'Complete':Math.ceil(max(0,cutTarget(j)-done[j])/36).toLocaleString('en-US')+' m² left'
  $('stars').textContent='★ '+balance()
  $('wxLabel').textContent=weatherName();$('watch').textContent=(flakeRate>.04?'❄  ':rainfall>.1?'☂  ':cloudiness>.48?'☁  ':night>.5?'☾  ':'☀  ')+labelTime()
  $('alt').textContent=Math.round(mower.position.y)+' m  ·  '+(Math.round(100*incline(mower.position.x,mower.position.z,yaw)))+'% grade';$('session').textContent='Drive time  '+Math.floor(elapsed/60)+':'+String(Math.floor(elapsed%60)).padStart(2,'0')
@@ -113,7 +115,7 @@ function showMap(){
  drawMap($('bigMap').getContext('2d'),true)
  $('mapTitle').textContent='Stage '+(stage+1)+' / '+plots.length
  $('regions').innerHTML=plots.map(([w,n,s,name,desc],i)=>'<div class="item"><div class="flex between"><b>'+name+'</b><span>'+(i>stage?'Locked':percent(i)+'%')+'</span></div><div class="track"><div style="width:'+percent(i)+'%"></div></div></div>').join('')
- $('pinHelp').textContent=plots[stage][4]+'. Gold shows the current boundary. Light green is cut. Select a spot to mark it.'
+ $('pinHelp').textContent=plots[stage][4]+'. Gold marks the boundary. Light green is cut. '+(won?'Valley cleared.':'Mow '+clearPercent+'% to advance.')+' Click to mark a spot.'
  $('clearPin').hidden=!waypoint
  $('summitPin').value=String(peaks.findIndex(([x,z])=>waypoint&&waypoint[0]===x&&waypoint[1]===z))
 }
@@ -188,7 +190,7 @@ function state(s){
   $('weather').value=climate;$('graphics').value=quality;let end=s==='done',opt=s==='options'
   $('caption').textContent='Clover River Highlands 8  /  Season '+round
   $('result').textContent=opt?'Game settings':end?'Valley cleared!':'Paused'
-  $('detail').textContent=end?'You cleared all seven stages. Explore the whole valley or start another campaign with your equipment and earnings.':'Cut grass stays cut. Press G to find an uncut patch. At 97%, press Z to trim the remaining edges. Clear the whole stage to unlock more land.'
+  $('detail').textContent=end?'You cleared all seven stages. Explore the whole valley or start another campaign with your equipment and earnings.':'Mow '+clearPercent+'% to clear a stage. The remaining edges are trimmed automatically and stay cut. Press G to find uncut grass.'
   $('again').textContent=opt?'Back　↵':'Resume　↵';$('leave').hidden=opt;$('refresh').hidden=!won||opt
   for(let id of ['help','soundControls','credit','cycleline'])$(id).hidden=end
   $('cycle').value=cycle;$('dawn').hidden=end||opt||time>=7&&time<18

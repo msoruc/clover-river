@@ -1,6 +1,8 @@
-Clear the village green to open Apple Row. Seven stages take you through the valley to the beacons on the coast. Grass stays cut until you choose a new campaign after finishing all seven stages.
+### Automatic stage completion
 
-Press **G** to find grass, **Z** to finish accessible edges at 97%, and **I** to hide the dashboard. Open **P → Engine** to choose the individual field recordings, softer cab sound or the original mower recording.
+Mow 95% of a stage to open the next area. The last patches are trimmed automatically, even if snow covers them. The dashboard now counts down to the 95% goal. You no longer need to press Z.
+
+Campaigns saved at 95–99% advance as soon as you open the update. You keep your equipment and clippings, and receive the usual clearing bonus and two stars once. Clearing Beacon Coast this way completes the campaign.
 
 **Downloads**
 

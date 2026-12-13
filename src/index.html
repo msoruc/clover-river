@@ -199,7 +199,7 @@ h2{font-size:36px;letter-spacing:-1px;margin:8px 0}p{margin:8px 0 20px;color:#d6
 #hud header{display:contents}
 #progress{position:absolute;left:var(--pad);top:var(--pad);width:206px;padding:12px 14px}
 #yard{font-size:11px;letter-spacing:1px;color:#e7ffbd}
-#val{font-size:24px}#goal{font-size:12px}
+#val{font-size:24px}#targetPct{font-size:12px;color:#d2e5ca}#goal{font-size:12px}
 #hud .track{height:4px;margin-top:5px}
 #hud #funds{position:absolute;top:var(--pad);right:var(--pad);min-width:93px;display:flex;gap:9px;align-items:center;padding:9px 13px}
 #funds .label{margin:0;font-size:10px}#stars{font-size:15px;margin:0}
@@ -224,20 +224,18 @@ h2{font-size:36px;letter-spacing:-1px;margin:8px 0}p{margin:8px 0 20px;color:#d6
 #mini{right:var(--pad);bottom:var(--pad);width:clamp(110px,13vw,171px);border:3px solid #172d27b8;border-radius:13px}
 #winterBar{top:calc(var(--pad) + 94px);left:var(--pad);width:166px;padding:9px 12px}
 #winterBar strong,#swapTool{font-size:12px}
-#edgeTrim{position:absolute;top:calc(var(--pad) + 92px);left:var(--pad);padding:9px 15px;border-radius:10px;background:var(--lime);color:#10251d;font-size:13px}
-#winterBar:not([hidden])~#edgeTrim{top:calc(var(--pad) + 211px)}
 #stageCard{position:absolute;top:23%;left:50%;transform:translateX(-50%);padding:21px 32px;text-align:center;background:#0c261fee!important;z-index:5}
 #stageCard span{font-size:11px;letter-spacing:1.3px;color:var(--gold)}#nextField{font-size:29px;margin:6px 0}#nextTask{font-size:13px;color:#eef4dc}
 #findGrass{background:#2e5c4e;color:#f4ffe6;border-radius:9px;padding:10px 14px;margin:0 0 12px;font-size:13px}
-#hud.minimal>*:not(#compass):not(#stageCard):not(#edgeTrim){display:none!important}
+#hud.minimal>*:not(#compass):not(#stageCard){display:none!important}
 #hud.minimal #progress,#hud.minimal #funds{display:none}
 @media(max-width:960px),(max-height:630px){
- #hud #dash{zoom:.82;left:53%}#hud #progress,#hud #funds,#hud #economy,#hud #speed,#hud #toolStack,#hud #winterBar,#hud #edgeTrim{zoom:.82}
+ #hud #dash{zoom:.82;left:53%}#hud #progress,#hud #funds,#hud #economy,#hud #speed,#hud #toolStack,#hud #winterBar{zoom:.82}
  #hud #progress{width:199px}
 }
 @media(max-height:535px){
  #hud #winterBar{zoom:.7}#hud #economy,#hud #speed{zoom:.74}
- #hud #shopLink{display:none}#hud #edgeTrim{zoom:.7}
+ #hud #shopLink{display:none}
 }
 </style></head><body><div id="ui">
 <section id="home">
@@ -264,7 +262,7 @@ h2{font-size:36px;letter-spacing:-1px;margin:8px 0}p{margin:8px 0 20px;color:#d6
  <div class="flex between" id="dealerSound"><div id="kind"></div><button id="listen">▶  Hear engine</button></div><div class="flex between"><h2 id="vehicleName"></h2><div class="flex"><button class="arr" id="prev">‹</button><button class="arr" id="next">›</button></div></div>
  <p id="story"></p><div id="specs"></div><div id="dealNote"></div>
  <div class="flex between"><button class="cta" id="buy"></button><button class="ghost" id="dismiss">Back</button></div></section>
- <div id="hud" hidden><div id="economy" class="card"><div class="flex between"><div id="bank"></div><div id="load"></div></div><div class="track"><div id="loadbar"></div></div><button id="sell"></button><button id="shopLink"></button></div><header><div class="card" id="progress"><div class="label" id="yard"></div><div class="flex between"><span id="val"></span><span id="goal"></span></div><div class="track"><div id="fill"></div></div></div><button class="card" id="funds"><div id="stars"></div><div class="label">U　Upgrade</div></button></header>
+ <div id="hud" hidden><div id="economy" class="card"><div class="flex between"><div id="bank"></div><div id="load"></div></div><div class="track"><div id="loadbar"></div></div><button id="sell"></button><button id="shopLink"></button></div><header><div class="card" id="progress"><div class="label" id="yard"></div><div class="flex between"><span><span id="val"></span><span id="targetPct"></span></span><span id="goal"></span></div><div class="track"><div id="fill"></div></div></div><button class="card" id="funds"><div id="stars"></div><div class="label">U　Upgrade</div></button></header>
 <div id="toolStack">
 <button id="foldGear" title="T   Fold in for narrow gaps">
 <svg width="30" height="21" viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17h18v4H8z"/><path d="M2 6l7 4-7 4M32 6l-7 4 7 4" class="chevs"/><path d="M11 13V3h12v10M14 9h6"/></svg>
@@ -286,7 +284,7 @@ h2{font-size:36px;letter-spacing:-1px;margin:8px 0}p{margin:8px 0 20px;color:#d6
 <button id="lampSwitch" title="L   Toggle automatic or constant headlights"><svg width="22" height="16" viewBox="0 0 26 18" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M12 2C29 2 29 16 12 16Q8 9 12 2ZM1 6l6-2M1 11l6-2M1 16l6-2"/></svg><span id="lampLabel">Auto</span><i>L</i></button>
 <button id="checkup" title="Service mower (H)"><span class="flex between"><span><b id="keyH">H</b> <span id="maintLabel">Condition</span></span><b id="healthPct"></b></span><div class="track"><div id="healthFill"></div></div></button></div><div id="damageFx"></div>
 <div id="stageCard" hidden class="card"><span id="stageOver"></span><div id="nextField"></div><div id="nextTask"></div></div>
-<button id="edgeTrim" hidden>Z　Finish edges</button><canvas id="mini" width="336" height="288"></canvas>
+<canvas id="mini" width="336" height="288"></canvas>
 <div class="pill" id="compass" hidden><span id="point">↑</span><span id="meters"></span></div>
 <div class="pill" id="hint">WASD　Drive　　Drag　Look　　C　View　　L　Lights　　Y　Weather　　P　Pause<span id="audioFlag" hidden></span></div></div>
 <div id="toast" class="pill" hidden></div>
@@ -294,7 +292,7 @@ h2{font-size:36px;letter-spacing:-1px;margin:8px 0}p{margin:8px 0 20px;color:#d6
 <div class="label">Valley map</div><h2 id="mapTitle"></h2><div id="regions"></div><select aria-label="Route to hilltop" id="summitPin"></select><button id="findGrass">G　Find uncut grass</button><p id="pinHelp">Click the map to set a waypoint.</p><div class="flex"><button class="cta" id="closeMap">Drive</button><button class="ghost" id="clearPin">Clear pin</button></div>
 </div></div></section>
 <section id="overlay" hidden><div class="card" id="dialog"><div class="label" id="caption"></div><h2 id="result"></h2><p id="detail"></p>
-<div id="help"><div><b>G / Z / I</b>Find grass / finish edges / hide dashboard</div><div><b>Mouse</b>Drag to look around / scroll to zoom / Q to reset</div><div><b>L</b>Headlights on / auto</div><div><b>T / V</b>Fold or unfold / pile snow here</div><div><b>X / J</b>Switch plow in snow / driver</div><div><b>WASD / arrows</b>Drive and turn</div><div><b>Shift / Space</b>Boost / brake</div><div><b>F / E / B</b>Find market / sell / buy mowers</div><div><b>U / O / H</b>Upgrades / paint / repairs</div><div><b>[ ] / N / K</b>Station / next song / radio on or off</div><div><b>Tab / C</b>Valley map / change view</div><div><b>P / M / R</b>Pause / mute / return to start</div></div>
+<div id="help"><div><b>G / I</b>Find grass / hide dashboard</div><div><b>Mouse</b>Drag to look around / scroll to zoom / Q to reset</div><div><b>L</b>Headlights on / auto</div><div><b>T / V</b>Fold or unfold / pile snow here</div><div><b>X / J</b>Switch plow in snow / driver</div><div><b>WASD / arrows</b>Drive and turn</div><div><b>Shift / Space</b>Boost / brake</div><div><b>F / E / B</b>Find market / sell / buy mowers</div><div><b>U / O / H</b>Upgrades / paint / repairs</div><div><b>[ ] / N / K</b>Station / next song / radio on or off</div><div><b>Tab / C</b>Valley map / change view</div><div><b>P / M / R</b>Pause / mute / return to start</div></div>
 <div id="weatherLine" class="flex between"><label for="weather">Weather　·　Y</label><select id="weather"><option value="0">Auto</option><option value="1">Clear</option><option value="2">Overcast</option><option value="3">Rain</option><option value="4">Fog</option><option value="5">Storm</option><option value="6">Snow</option></select></div><div id="videoLine" class="flex between"><label for="graphics">Graphics</label><select id="graphics"><option value="1">High · reflections</option><option value="0">Performance</option></select></div>
  <div id="cycleline"  class="flex between"><label for="cycle">Full day in real time</label><select id="cycle"><option value="120">2 minutes</option><option value="240">4 minutes</option><option value="480">8 minutes</option><option value="900">15 minutes</option></select></div>
 <div id="soundControls"><label for="mix">Mower</label><input type="range" id="mix" min="0" max="100"><span id="mixLabel"></span><button class="pill" id="quiet">Mute</button>
