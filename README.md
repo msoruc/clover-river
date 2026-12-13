@@ -1,5 +1,9 @@
 # Clover River Highlands 8
 
+Game creator · **msoruc**
+
+Open **Settings & controls → Credits** for the [third-party assets, recordings, music and licenses](CREDITS.txt).
+
 **[Play Clover River online](https://clover-river.adorableclematis2.chatgpt.site)**
 
 An offline 3D mowing game for Mac and the browser. Start on the village green with the Clover Classic and **$2,000**. Spend it in the workshop, or save it for a new mower. Sell your clippings at the yellow grass market to earn more.

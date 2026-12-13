@@ -1,10 +1,12 @@
 """Build Clover River offline using the Python standard library."""
 import argparse
 from base64 import b64encode
+from html import escape
 from io import BytesIO
 import json
 from pathlib import Path
 import plistlib
+import re
 import shutil
 import subprocess
 import tempfile
@@ -23,6 +25,49 @@ def read(name):
 
 def encode(data):
     return b64encode(data).decode('ascii')
+
+
+def menu_html():
+    """Render the bundled plain-text credits in all three editions.
+
+    Underlined headings start a section. A URL links the line directly above it.
+    """
+    text = read('CREDITS.txt')
+    creator = re.search(r'^Game creator · (.+)$', text, re.M)
+    if not creator or read('vendor/LICENSE').strip() not in text:
+        raise ValueError('Missing creator or software license')
+    groups = re.split(r'^(.+)\n-{3,}$', text, flags=re.M)
+    icons = {
+        'Vehicle models': 'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10',
+        'Landscape & textures': 'M9 20H2l4-6H3l5-7 5 7h-3l4 6H9M16 20h6l-4-7h3l-6-10-3 5',
+        'Sound effects & recordings': 'M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4',
+        'Music & radio': 'M9 17V6l11-3v12M9 10l11-3M9 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0M20 15a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+        'Software & licenses': 'M14 3H5v18h14V8zM14 3v5h5M9 12h6M9 16h5',
+    }
+    if groups[1::2] != list(icons):
+        raise ValueError('Check the headings in CREDITS.txt')
+    sections = []
+    for title, body in zip(groups[1::2], groups[2::2]):
+        paragraphs = []
+        for block in body.strip().split('\n\n'):
+            lines = []
+            for line in block.splitlines():
+                if line.startswith('https://'):
+                    label = lines.pop()
+                    lines.append(f'<a href="{escape(line)}" target="_blank" rel="noopener">{label}</a>')
+                else:
+                    lines.append(escape(line))
+            if title == 'Software & licenses':
+                lines = [' '.join(lines)]
+            elif len(lines) > 1 and not lines[0].startswith('<a') and not lines[0].endswith('.'):
+                lines[0] = f'<strong>{lines[0]}</strong>'
+            paragraphs.append('<p>' + '<br>'.join(lines) + '</p>')
+        sections.append(
+            '<details name="attributions"><summary>'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icons[title]}"/></svg>'
+            f'{escape(title)}</summary><div>{"".join(paragraphs)}</div></details>')
+    return (read('src/index.html').replace('__CREATOR__', escape(creator[1]))
+            .replace('__ATTRIBUTIONS__', '\n'.join(sections)))
 
 
 def textures():
@@ -67,7 +112,7 @@ def source():
         js = js.replace(key, value)
     (OUT / 'game.js').write_text(js.replace('__TEXTURES__', '{}'), encoding='utf-8')
     lib = '/*\n' + read('vendor/LICENSE') + '*/\n' + read('vendor/three.js')
-    html = read('src/index.html').replace('/*LIB*/', lib)
+    html = menu_html().replace('/*LIB*/', lib)
     html = html.replace('/*MENU*/', read('src/menu.css'))
     return html.replace('/*GAME*/', js.replace('__TEXTURES__', textures()))
 

@@ -16,7 +16,7 @@ let cfg = WKWebViewConfiguration()
 cfg.mediaTypesRequiringUserActionForPlayback = []
 class Navigation: NSObject, WKUIDelegate {
  func webView(_ webView: WKWebView, createWebViewWith config: WKWebViewConfiguration, for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
-  if action.navigationType == .linkActivated, let url = action.request.url, url.scheme == "https", let host=url.host, ["sketchfab.com","commons.wikimedia.org","creativecommons.org"].contains(host) { NSWorkspace.shared.open(url) }
+  if action.navigationType == .linkActivated, let url = action.request.url, url.scheme == "https", let host=url.host, ["sketchfab.com","commons.wikimedia.org","creativecommons.org","polyhaven.com","incompetech.com"].contains(host) { NSWorkspace.shared.open(url) }
   return nil
  }
 }

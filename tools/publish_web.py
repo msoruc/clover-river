@@ -21,7 +21,12 @@ def git(*args, env=None):
 def check():
     page = (SITE / 'index.html').read_text()
     assert VERSION in page and 'id="freeDoor"' in page and 'id="damageRate"' in page
-    assert (SITE / 'credits.txt').read_text().startswith((ROOT / 'CREDITS.txt').read_text())
+    credits = (ROOT / 'CREDITS.txt').read_text()
+    assert (SITE / 'credits.txt').read_text() == credits
+    panel = page.split('<section id="credit"', 1)[1].split('</section>', 1)[0]
+    assert '<h3>msoruc</h3>' in panel.split('<details', 1)[0]
+    assert panel.count('<details') == 5
+    assert sorted(re.findall(r'href="(https://[^"]+)"', panel)) == sorted(re.findall(r'https://\S+', credits))
     sources = page
     for f in (SITE / 'media').glob('*.js'):
         sp.run(['node', '--check', f], check=True)

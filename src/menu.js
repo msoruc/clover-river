@@ -6,6 +6,16 @@ function menuSection(section){
   $(id).hidden=id!==section
   $('tab-'+id).setAttribute('aria-pressed',String(id===section))
  }
+ if(section==='credit'){
+  const pane=$('credit')
+  pane.scrollTop=0
+  for(const group of pane.querySelectorAll('details')){
+   group.open=false
+   group.ontoggle=()=>{
+    if(group.open)group.scrollIntoView({block:'start',inline:'nearest'})
+   }
+  }
+ }
 }
 for(const id of sections)$('tab-'+id).onclick=()=>menuSection(id)
 

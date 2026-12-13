@@ -21,6 +21,7 @@ onkeydown=e=>{
  let k=e.key.toLowerCase()
  if(switchingField)return
  const typing=e.target?.tagName
+ if(!$('credit').hidden&&e.target?.closest?.('#credit')&&k!=='escape')return
  if(mode==='setup'||!$('overlay').hidden||mode==='home'){
   if(k==='tab'||(typing==='SELECT'&&k!=='escape')||
     (typing==='INPUT'&&k.startsWith('arrow'))||

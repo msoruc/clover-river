@@ -11,7 +11,7 @@ from zipfile import ZipFile
 import wave
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from build import ROOT, VERSION, read, textures
+from build import ROOT, VERSION, menu_html, read, textures
 
 parser = argparse.ArgumentParser()
 parser.add_argument('output', type=Path, help='Dedicated static web output directory')
@@ -116,7 +116,7 @@ game = save('game.js', js)
 lib = save('three.js', '/*\n' + read('vendor/LICENSE') + '*/\n' + read('vendor/three.js'))
 boot = read('web/boot.js').replace('__FILES__', json.dumps(files)).replace('__IMAGES__',json.dumps(list(images.values()))).replace('__GAME__', json.dumps(game))
 loader = save('load.js', boot)
-html = read('src/index.html').split('<script>/*LIB*/')[0]
+html = menu_html().split('<script>/*LIB*/')[0]
 html = sub(html, '/*MENU*/', read('src/menu.css') + '\n' + read('web/site.css'))
 html = sub(html, '<title>Clover River Highlands 8</title>', read('web/meta.html'))
 html = sub(html, '<body><div id="ui">', '<body>' + read('web/welcome.html') + '<div id="ui" hidden>')
@@ -131,7 +131,7 @@ html += f'<script src="{lib}" defer></script><script src="{loader}" defer></scri
 (out / 'index.html').write_text(html)
 for name in ['valley.jpg','clover.svg']:
     (out / name).write_bytes((ROOT / 'web' / name).read_bytes())
-(out / 'credits.txt').write_text(read('CREDITS.txt')+'\n\n'+read('vendor/LICENSE'))
+(out / 'credits.txt').write_text(read('CREDITS.txt'))
 # Retire obsolete content hashes only in this exporter's media directory.
 for file in assets.iterdir():
     if re.fullmatch(r'[A-Za-z0-9]+-[0-9a-f]{12}\.[a-z0-9]+',file.name) and file.name not in html+js+boot:

@@ -23,7 +23,7 @@ header{position:absolute;top:3.2vh;left:2.4vw;right:2.4vw;display:flex;justify-c
 h2{font-size:36px;letter-spacing:-1px;margin:8px 0}p{margin:8px 0 20px;color:#d6e5d6;font-weight:500}
 #actions{justify-content:center;margin-top:19px}#help{font-size:14px;text-align:left;line-height:1.85;color:#d5e8dc}#help b{color:white;display:inline-block;width:135px}
 #mix{accent-color:var(--lime);width:135px}#soundControls{font-size:14px;border-top:1px solid #ffffff26;padding-top:13px;margin-top:14px}
-#credit{color:#c3d8cf;font-size:11px;font-weight:500;line-height:1.45;margin-top:18px}#credit a{color:inherit;pointer-events:auto}#again{min-width:140px}
+#again{min-width:140px}
 #garage{position:absolute;left:5.5vw;top:50%;transform:translateY(-50%);width:min(365px,41vw);padding:24px}#garage h2{margin:5px 0 12px}#swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
 .chip{height:52px;border-radius:12px;box-shadow:inset 0 -6px #0002;border:3px solid transparent;font-size:14px;text-shadow:0 1px 4px #000}.chip.sel{border-color:white}.chip.locked{opacity:.65}#paintNote{font-size:14px;min-height:40px}
 @media(max-width:1050px){#hint{font-size:11px}#chooser{margin-bottom:3vh}.cta,.ghost{font-size:15px;padding:12px 17px}#go{min-width:137px}#dialog{zoom:.9}}
@@ -57,7 +57,7 @@ h2{font-size:36px;letter-spacing:-1px;margin:8px 0}p{margin:8px 0 20px;color:#d6
 #cycleline{font-size:14px;margin-top:10px}
 #dialog{max-height:96vh;overflow:auto;pointer-events:auto;padding:24px}
 #dialog h2{font-size:30px}#dialog p{font-size:14px;margin-bottom:10px}#help{line-height:1.65}
-#credit{margin-top:13px}
+
 #dialog #actions{flex-wrap:wrap}#progress .label{font-size:11px}
 #gearHint{display:block;margin:12px 0;color:#ffd978;font-size:13px}
 #cycleline button{padding:7px 10px;background:#235147;border-radius:10px}
@@ -97,7 +97,7 @@ h2{font-size:36px;letter-spacing:-1px;margin:8px 0}p{margin:8px 0 20px;color:#d6
 #soundControls input{width:100%;accent-color:var(--lime);margin:0}#quiet{grid-column:4;grid-row:1/3;text-align:center;padding:9px 7px}
 #dealerSound{margin:13px 0 6px;gap:5px}#dealerSound #kind{margin:0;font-size:10px;letter-spacing:1.2px}
 #listen{background:#ffffff10;border:1px solid #ffffff3a;border-radius:8px;font-size:12px;padding:8px 10px;white-space:nowrap;color:var(--lime)}
-#listen:hover{background:#ffffff22}#credit{margin-top:11px}#actions{margin-top:12px}#help{line-height:1.53}
+#listen:hover{background:#ffffff22}#actions{margin-top:12px}#help{line-height:1.53}
 #alt{display:block;margin-top:2px}#rows{max-height:58vh;overflow-y:auto;padding-right:5px;scrollbar-width:thin;scrollbar-color:#92a995 transparent}#workshop{width:clamp(416px,41vw,503px)}#regions{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}#atlasBox .item{font-size:12px;margin:5px 0}#atlasBox{grid-template-columns:1.45fr 1fr}#atlasBox .item .flex{gap:5px}#atlasBox .item .flex b{max-width:95px}#dealer #dealNote{margin:5px 0 14px;min-height:30px}#logo i{font-size:.24em}
 #groups{display:flex;gap:5px;background:#03161596;border-radius:9px;padding:4px;margin:10px 0 13px}#groups button{flex:1;font-size:13px;padding:9px 3px;background:none;color:#d3e2d0;border-radius:7px}#groups button.chosen{color:#10251f;background:#cbe5a5}#summitPin{border:1px solid #ffffff35;border-radius:9px;background:#214339;font:inherit;font-size:13px;color:white;padding:8px;width:100%;margin-top:10px;pointer-events:auto}
 #workshop .sectionLabel{font-size:10px}#atlasBox #regions{column-gap:14px}#atlasBox .item{font-size:11px;line-height:1.2}#mapTitle{font-size:22px}
@@ -346,124 +346,19 @@ h2{font-size:36px;letter-spacing:-1px;margin:8px 0}p{margin:8px 0 20px;color:#d6
 <label for="engineVoice">Engine</label><select id="engineVoice" style="grid-column:2/5;min-width:0;width:100%"><option value="field">Field · individual engines</option><option value="cab">Cab · softer engines</option><option value="original">Original · one mower recording</option></select></div>
 </div>
   <div id="help" class="pane" tabindex="0" hidden><div><kbd>W A S D</kbd><span>Drive and steer</span></div><div><kbd>Shift / Space</kbd><span>Boost / brake</span></div><div><kbd>G / Tab</kbd><span>Find grass / map</span></div><div><kbd>F / E</kbd><span>Route to market / sell</span></div><div><kbd>B / U</kbd><span>Dealership / upgrades</span></div><div><kbd>H / O</kbd><span>Repairs / paint</span></div><div><kbd>T / L</kbd><span>Fold deck / lights</span></div><div><kbd>Y / J</kbd><span>Weather / driver</span></div><div><kbd>X / V</kbd><span>Plow / drop snow</span></div><div><kbd>C / Q</kbd><span>Change view / center</span></div><div><kbd>Mouse</kbd><span>Drag to look, scroll to zoom</span></div><div><kbd>[ ] / N / K</kbd><span>Station / skip / radio</span></div><div><kbd>I / M</kbd><span>Hide HUD / mute</span></div><div><kbd>P / Esc</kbd><span>Pause or resume</span></div><div><kbd>R</kbd><span>Return to start</span></div></div>
-  <div id="credit" class="pane" tabindex="0" hidden><h3>Credits &amp; licenses</h3>“WWS Lawnmower” · Leena Ahonen · Work With Sounds / Werstas<br><a href="https://commons.wikimedia.org/wiki/File:WWS_Lawnmower.ogg" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a> · Edited, looped and mixed for this game<br>Additional sounds by ElevenLabs · Poly Haven CC0 models and textures<details style="pointer-events:auto"><summary style="cursor:pointer;color:#daf996">3D model credits and licenses</summary><div style="max-height:94px;overflow:auto;background:#0b1a17;padding:8px">Vehicle models adapted from Sketchfab via Objaverse. Edits include mesh cleanup, scaling, optimization, material adjustments and working mower attachments. The modified Simplicity asset remains under CC BY-NC-SA 4.0 for noncommercial use. Other vehicle assets are CC BY 4.0.<br><a href="https://sketchfab.com/3d-models/simplicity-3414-s-9fadf8cf832a490eb7c6910b0da2ba8e" target="_blank">Simplicity 3414 S</a> · jap333 · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a><br><a href="https://sketchfab.com/3d-models/3d-scan-lawn-mower-295ac67a3bbb4f9f9fa4cc798c8173b1" target="_blank">3d scan lawn mower</a> · BoostedZ6 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/john-deere-8360r-1907e419342049c6905168791d9b8f63" target="_blank">John Deere 8360r</a> · Miamux02 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/john-deere-trekker-9rx-d1d7db9b4f424b6583b315eb5edc9deb" target="_blank">John Deere Trekker 9RX</a> · Daan van Leeuwen · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/lawn-mower-primop-8d90f5ef122749adbd37f36545c6b78d" target="_blank">Lawn Mower, PrimoP</a> · Raymotion · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/john-deere-cts-combine-9edb72613ddf4a2cafe82cf844824d49" target="_blank">John Deere CTS Combine</a> · OwenNielsen · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a></div></details><details id="songsCredit" style="pointer-events:auto"><summary style="cursor:pointer;color:#daf996">Music and field recordings</summary><div style="white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;max-height:126px;overflow:auto;user-select:text;-webkit-user-select:text;background:#0b1a17;padding:8px">HIGHLANDS 8 MUSIC AND FIELD RECORDINGS
-
-Dawn on Clover River
-Original instrumental menu theme generated for this game with ElevenLabs Music v2.
-
-Engine sounds are interpretations for the six vehicles. These field recordings do not necessarily depict the same makes or models.
-The following Work With Sounds recordings are licensed under Creative Commons Attribution 4.0 International.
-https://creativecommons.org/licenses/by/4.0/
-Edits include selecting excerpts, converting to mono, filtering, adjusting levels, creating crossfaded loops, varying playback speed and blending layers.
-
-1. Clover Classic
-WWS TractorUrsusC328engine by Work With Sounds / Museum of Municipal Engineering
-https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC328engine.ogg
-
-2. Swift Z
-WWS Lawnmower by Leena Ahonen for Work With Sounds / Werstas
-https://commons.wikimedia.org/wiki/File:WWS_Lawnmower.ogg
-
-3. Fieldmaster
-WWS JohnDeereTractor by Sami Laaksonen for Work With Sounds / Werstas
-https://commons.wikimedia.org/wiki/File:WWS_JohnDeereTractor.ogg
-
-4. Summit X8
-WWS TractorUrsusC342engine by Work With Sounds / Museum of Municipal Engineering
-https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC342engine.ogg
-
-5. Brook EV
-WWS Ventilationfan by Work With Sounds / Technical Museum of Slovenia
-https://commons.wikimedia.org/wiki/File:WWS_Ventilationfan.ogg
-
-6. Titan R12
-Lawnmover diesel by stephan, PDSounds 286, public domain
-https://commons.wikimedia.org/wiki/File:Lawnmover_diesel.ogg
-
-Impact sound
-Clunk noise - machinery by Secretlondon
-https://commons.wikimedia.org/wiki/File:Clunk_noise_-_machinery.ogg
-The trimmed, faded and resampled impact effect remains under CC BY-SA 3.0.
-https://creativecommons.org/licenses/by-sa/3.0/
-
-CLOVER RADIO
-Music by Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons By Attribution 4.0 License
-https://creativecommons.org/licenses/by/4.0/
-https://incompetech.com/music/royalty-free/licenses/
-The tracks have been level matched and re-encoded for offline playback.
-
-88.3 Creekside
-“Porch Blues” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Porch%20Blues.mp3
-“Whiskey on the Mississippi” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Whiskey%20on%20the%20Mississippi.mp3
-“Daily Beetle” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Daily%20Beetle.mp3
-
-94.5 Sunwheel
-“Funkorama” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funkorama.mp3
-“Funk Game Loop” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funk%20Game%20Loop.mp3
-“Local Forecast” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Local%20Forecast.mp3
-
-101.7 Blue Hour
-“George Street Shuffle” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/George%20Street%20Shuffle.mp3
-“Night on the Docks - Sax” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20on%20the%20Docks%20-%20Sax.mp3
-“Lobby Time” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lobby%20Time.mp3
-
-107.1 Afterlight
-“Digital Lemonade” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Digital%20Lemonade.mp3
-“Electrodoodle” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Electrodoodle.mp3
-“Laser Groove” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Laser%20Groove.mp3
-
-89.7 Snowline
-“Winter Chimes” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Winter%20Chimes.mp3
-“Gymnopedie No 1” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3
-“Touching Moments One - Pulse” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Touching%20Moments%20One%20-%20Pulse.mp3
-
-96.3 Daybreak
-“Carefree” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3
-“Life of Riley” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Life%20of%20Riley.mp3
-“Beachfront Celebration” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Beachfront%20Celebration.mp3
-
-99.1 Redline
-“Motivator” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Motivator.mp3
-“Riptide” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Riptide.mp3
-“Take the Lead” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Take%20the%20Lead.mp3
-
-104.3 Haywire
-“Adventure Meme” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Adventure%20Meme.mp3
-“Monkeys Spinning Monkeys” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3
-“The Builder” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Builder.mp3
-
-Additional menu music
-“Wholesome” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3
-“Windswept” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Windswept.mp3
-“Frozen Star” Kevin MacLeod (incompetech.com)
-https://incompetech.com/music/royalty-free/mp3-royaltyfree/Frozen%20Star.mp3</div></details></div>
+  <section id="credit" class="pane" aria-label="Credits" tabindex="0" hidden>
+   <div class="creatorLine">
+    <div><div class="eyebrow">Game creator</div><h3>__CREATOR__</h3></div>
+    <svg aria-hidden="true" viewBox="0 0 48 48" fill="currentColor">
+     <g transform="rotate(14 24 24)">
+      <path id="creditLeaf" d="M23 22C17 22 6 20 7 14Q7 9 13 10Q14 4 19 6Q25 7 23 22"/>
+      <use href="#creditLeaf" transform="rotate(90 24 23)"/><use href="#creditLeaf" transform="rotate(180 24 23)"/><use href="#creditLeaf" transform="rotate(270 24 23)"/>
+     </g>
+    </svg>
+   </div>
+   <h4>Third-party assets &amp; audio</h4>
+   __ATTRIBUTIONS__
+  </section>
   <footer><div><i id="saveLight"></i><span id="menuSave"></span></div><span><kbd>Esc</kbd> Back</span></footer>
  </article>
 </div>
