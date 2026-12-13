@@ -1,8 +1,6 @@
-### Automatic stage completion
+### Starting cash for new players
 
-Mow 95% of a stage to open the next area. The last patches are trimmed automatically, even if snow covers them. The dashboard now counts down to the 95% goal. You no longer need to press Z.
-
-Campaigns saved at 95–99% advance as soon as you open the update. You keep your equipment and clippings, and receive the usual clearing bonus and two stars once. Clearing Beacon Coast this way completes the campaign.
+Every new local profile starts with **$2,000** and the Clover Classic. Press **U** to buy an upgrade right away. Returning players keep their saved balances, including when starting another campaign.
 
 **Downloads**
 

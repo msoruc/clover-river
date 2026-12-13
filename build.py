@@ -48,7 +48,7 @@ def textures():
 
 def source():
     default = json.loads(read('default.json'))
-    if (default['owned'] != [0] or default['cash'] or default['cargo'] or
+    if (default['owned'] != [0] or default['cash'] != 2000 or default['cargo'] or
             default['stage'] or 'bits' in default or 'audioPrefs' in default):
         raise ValueError('The release must start with a new campaign')
     models = [54, 15, 179, 169, 20, 170]

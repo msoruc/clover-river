@@ -1,6 +1,6 @@
 # Clover River Highlands 8
 
-An offline 3D mowing game for Mac and the browser. Start on the village green with a small ride-on, sell your clippings at the yellow grass market and upgrade your mower as you clear the valley.
+An offline 3D mowing game for Mac and the browser. Start on the village green with the Clover Classic and **$2,000**. Spend it in the workshop, or save it for a new mower. Sell your clippings at the yellow grass market to earn more.
 
 ![The Clover Classic on the village green, facing the market](docs/clover-village.jpg)
 

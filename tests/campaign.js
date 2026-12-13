@@ -6,7 +6,8 @@ let code=require('fs').readFileSync(__dirname+'/../dist/game.js','utf8')
 code=code.replace(/new T.WebGLRenderer\(.*\)/,'{shadowMap:{},setPixelRatio(){},setSize(){},setRenderTarget(){},render(){}}').replace("requestAnimationFrame(frame)\n","")
 const mem={};global.localStorage={setItem:(k,v)=>mem[k]=v,getItem:k=>mem[k]||null}
 eval(code+`
-assert.deepStrictEqual(owned,[0]);assert.equal(cash,0);assert.equal(unit,0);assert.equal(cargo,0)
+assert.deepStrictEqual(owned,[0]);assert.equal(cash,2000);assert.equal(unit,0);assert.equal(cargo,0)
+assert($('starsTotal').innerHTML.includes('$2,000'))
 assert.equal(stage,0)
 assert.equal(count,0)
 assert(!clearPose(24,30,0))
@@ -34,9 +35,13 @@ for(let i=0;i<4000;i++)step(.06)
 assert.equal(first,count);assert.equal(0,mow());persist()
 assert(!saveFail)
 console.log('Driving keys, HUD, permanent cut after 240 seconds, active area and nearest patch passed',count)
+// Spend part of the starting cash before reloading this profile.
+assert(buy(1,'cash'));assert.equal(cash,2000-priceCash(0,1,0))
 `)
 const previousSaves=[]
 eval(code+`
+assert.equal(up[1],1);assert.equal(cash,2000-priceCash(0,1,0))
+console.log('New player cash and saved purchase passed')
 assert.equal(count,done[0]);assert(count>0);assert.equal(0,mow())
 assert.equal(saved.stage,0);assert.deepEqual(saved.owned,owned)
 state('play')
@@ -65,7 +70,8 @@ for(let s=0;s<=lastStage;s++){
     if(parcels[id]!==s||mask[id]!==255)continue
     cut[id>>3]|=1<<(id&7);n++
    }
-   previousSaves.push([percentCut,{...campaign,bits:cut.toString('base64')}])
+   // A returning player with an empty wallet also keeps their saved balance.
+   previousSaves.push([percentCut,{...campaign,cash:percentCut===95?0:campaign.cash,bits:cut.toString('base64')}])
   }
  }
  nextPatch()
