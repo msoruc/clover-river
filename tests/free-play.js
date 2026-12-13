@@ -46,10 +46,17 @@ module.exports=function testFreePlay(source,mem){
   collectGrass(capacity()*36)
   assert(cash>oldMoney);assert.equal(cargo,0);tradeHud()
   state('pause');assert(!$('editField').hidden)
+  // Model the native details elements in the headless menu.
+  const groups=Array.from({length:5},()=>({open:false,scrollIntoView(){this.scrolled=true}}))
+  $('credit').querySelectorAll=selector=>{assert.equal(selector,'details');return groups}
   for(const id of sections){
    $('tab-'+id).onclick()
    assert(sections.every(p=>$(p).hidden===(p!==id)))
   }
+  groups[2].open=true;groups[2].ontoggle();assert(groups[2].scrolled)
+  $('credit').scrollTop=120
+  $('tab-worldPanel').onclick();$('tab-credit').onclick()
+  assert.equal($('credit').scrollTop,0);assert(groups.every(g=>!g.open))
   mowedCells=count
   $('refresh').onclick();$('noReset').onclick();assert.equal(count,mowedCells)
   $('editField').onclick();$('assetRange').oninput({target:{value:'37'}});enterField()
