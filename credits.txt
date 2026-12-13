@@ -1,22 +1,12 @@
 Clover River Highlands 8
-The plow panels, folding joints, guide posts and hydraulic rams were modeled in Blender for this game.
+Game creator · msoruc
 
-Additional audio generated with ElevenLabs Sound Effects. Edited, equalized, looped and mixed for Clover River Highlands 8.
+Third-party assets & audio
 
-Poly Haven CC0 assets adapted and optimized for the game
-https://polyhaven.com/license
-https://polyhaven.com/a/rock_07
-https://polyhaven.com/a/grass_bermuda_01
-https://polyhaven.com/a/fir_tree_01
-https://polyhaven.com/a/tree_small_02
-https://polyhaven.com/a/grass_ground
-https://polyhaven.com/a/leafy_grass
-https://polyhaven.com/a/aerial_grass_rock
-https://polyhaven.com/a/metal_plate
-https://polyhaven.com/a/bark_brown_02
-https://polyhaven.com/a/kiara_1_dawn
+Vehicle models
+--------------
 
-Vehicle models adapted from Sketchfab via Objaverse. Edits include mesh cleanup, scaling, optimization, material adjustments and working mower attachments. The modified Simplicity asset remains under CC BY-NC-SA 4.0 for noncommercial use. Other vehicle assets are CC BY 4.0.
+Vehicle models from Sketchfab via Objaverse. We cleaned up the meshes, adjusted scale and materials, optimized the models and added working mower attachments. The modified Simplicity model remains under CC BY-NC-SA 4.0 for noncommercial use.
 
 Simplicity 3414 S by jap333
 https://sketchfab.com/3d-models/simplicity-3414-s-9fadf8cf832a490eb7c6910b0da2ba8e
@@ -48,149 +38,170 @@ https://sketchfab.com/3d-models/john-deere-cts-combine-9edb72613ddf4a2cafe82cf84
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
 
+The plow panels, folding joints, guide posts and hydraulic rams were modeled in Blender for this game.
 
-HIGHLANDS 8 MUSIC AND FIELD RECORDINGS
+Landscape & textures
+--------------------
 
-Dawn on Clover River
-Original instrumental menu theme generated for this game with ElevenLabs Music v2.
+Models and textures from Poly Haven, adapted and optimized for the game.
+Poly Haven · CC0
+https://polyhaven.com/license
 
-Engine sounds are interpretations for the six vehicles. These field recordings do not necessarily depict the same makes or models.
-The following Work With Sounds recordings are licensed under Creative Commons Attribution 4.0 International.
+Rock 07
+https://polyhaven.com/a/rock_07
+Grass Bermuda 01
+https://polyhaven.com/a/grass_bermuda_01
+Fir Tree 01
+https://polyhaven.com/a/fir_tree_01
+Tree Small 02
+https://polyhaven.com/a/tree_small_02
+Grass Ground
+https://polyhaven.com/a/grass_ground
+Leafy Grass
+https://polyhaven.com/a/leafy_grass
+Aerial Grass Rock
+https://polyhaven.com/a/aerial_grass_rock
+Metal Plate
+https://polyhaven.com/a/metal_plate
+Bark Brown 02
+https://polyhaven.com/a/bark_brown_02
+Kiara 1 Dawn
+https://polyhaven.com/a/kiara_1_dawn
+
+Sound effects & recordings
+--------------------------
+
+Recordings may differ from the vehicles shown. We trimmed, filtered and mixed mono samples into crossfaded loops at varying speeds.
+
+Work With Sounds recordings
+Creative Commons Attribution 4.0 International
 https://creativecommons.org/licenses/by/4.0/
-Edits include selecting excerpts, converting to mono, filtering, adjusting levels, creating crossfaded loops, varying playback speed and blending layers.
 
-1. Clover Classic
+Clover Classic
 WWS TractorUrsusC328engine by Work With Sounds / Museum of Municipal Engineering
 https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC328engine.ogg
 
-2. Swift Z
-WWS Lawnmower by Leena Ahonen for Work With Sounds / Werstas
+Swift Z and the “Original” engine option
+WWS Lawnmower
 https://commons.wikimedia.org/wiki/File:WWS_Lawnmower.ogg
+Recorded by Leena Ahonen for Work With Sounds / Werstas
 
-3. Fieldmaster
+Fieldmaster
 WWS JohnDeereTractor by Sami Laaksonen for Work With Sounds / Werstas
 https://commons.wikimedia.org/wiki/File:WWS_JohnDeereTractor.ogg
 
-4. Summit X8
+Summit X8
 WWS TractorUrsusC342engine by Work With Sounds / Museum of Municipal Engineering
 https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC342engine.ogg
 
-5. Brook EV
+Brook EV
 WWS Ventilationfan by Work With Sounds / Technical Museum of Slovenia
 https://commons.wikimedia.org/wiki/File:WWS_Ventilationfan.ogg
 
-6. Titan R12
+Titan R12
 Lawnmover diesel by stephan, PDSounds 286, public domain
 https://commons.wikimedia.org/wiki/File:Lawnmover_diesel.ogg
 
 Impact sound
 Clunk noise - machinery by Secretlondon
 https://commons.wikimedia.org/wiki/File:Clunk_noise_-_machinery.ogg
-The trimmed, faded and resampled impact effect remains under CC BY-SA 3.0.
+Trimmed, faded and resampled. The edited effect retains its license.
+CC BY-SA 3.0
 https://creativecommons.org/licenses/by-sa/3.0/
 
-CLOVER RADIO
+Additional sound effects
+Generated with ElevenLabs Sound Effects. Edited, equalized, looped and mixed for Clover River Highlands 8.
+
+Music & radio
+-------------
+
+Dawn on Clover River
+Original instrumental menu theme generated for this game with ElevenLabs Music v2.
+
+Clover Radio and additional menu music
 Music by Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons By Attribution 4.0 License
+Creative Commons Attribution 4.0 International
 https://creativecommons.org/licenses/by/4.0/
+Incompetech music licenses
 https://incompetech.com/music/royalty-free/licenses/
-The tracks have been level matched and re-encoded for offline playback.
+Tracks were level matched and re-encoded for offline playback.
 
 88.3 Creekside
-“Porch Blues” Kevin MacLeod (incompetech.com)
+“Porch Blues”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Porch%20Blues.mp3
-“Whiskey on the Mississippi” Kevin MacLeod (incompetech.com)
+“Whiskey on the Mississippi”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Whiskey%20on%20the%20Mississippi.mp3
-“Daily Beetle” Kevin MacLeod (incompetech.com)
+“Daily Beetle”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Daily%20Beetle.mp3
 
 94.5 Sunwheel
-“Funkorama” Kevin MacLeod (incompetech.com)
+“Funkorama”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funkorama.mp3
-“Funk Game Loop” Kevin MacLeod (incompetech.com)
+“Funk Game Loop”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funk%20Game%20Loop.mp3
-“Local Forecast” Kevin MacLeod (incompetech.com)
+“Local Forecast”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Local%20Forecast.mp3
 
 101.7 Blue Hour
-“George Street Shuffle” Kevin MacLeod (incompetech.com)
+“George Street Shuffle”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/George%20Street%20Shuffle.mp3
-“Night on the Docks - Sax” Kevin MacLeod (incompetech.com)
+“Night on the Docks - Sax”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20on%20the%20Docks%20-%20Sax.mp3
-“Lobby Time” Kevin MacLeod (incompetech.com)
+“Lobby Time”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lobby%20Time.mp3
 
 107.1 Afterlight
-“Digital Lemonade” Kevin MacLeod (incompetech.com)
+“Digital Lemonade”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Digital%20Lemonade.mp3
-“Electrodoodle” Kevin MacLeod (incompetech.com)
+“Electrodoodle”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Electrodoodle.mp3
-“Laser Groove” Kevin MacLeod (incompetech.com)
+“Laser Groove”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Laser%20Groove.mp3
 
 89.7 Snowline
-“Winter Chimes” Kevin MacLeod (incompetech.com)
+“Winter Chimes”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Winter%20Chimes.mp3
-“Gymnopedie No 1” Kevin MacLeod (incompetech.com)
+“Gymnopedie No 1”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3
-“Touching Moments One - Pulse” Kevin MacLeod (incompetech.com)
+“Touching Moments One - Pulse”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Touching%20Moments%20One%20-%20Pulse.mp3
 
 96.3 Daybreak
-“Carefree” Kevin MacLeod (incompetech.com)
+“Carefree”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3
-“Life of Riley” Kevin MacLeod (incompetech.com)
+“Life of Riley”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Life%20of%20Riley.mp3
-“Beachfront Celebration” Kevin MacLeod (incompetech.com)
+“Beachfront Celebration”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Beachfront%20Celebration.mp3
 
 99.1 Redline
-“Motivator” Kevin MacLeod (incompetech.com)
+“Motivator”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Motivator.mp3
-“Riptide” Kevin MacLeod (incompetech.com)
+“Riptide”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Riptide.mp3
-“Take the Lead” Kevin MacLeod (incompetech.com)
+“Take the Lead”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Take%20the%20Lead.mp3
 
 104.3 Haywire
-“Adventure Meme” Kevin MacLeod (incompetech.com)
+“Adventure Meme”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Adventure%20Meme.mp3
-“Monkeys Spinning Monkeys” Kevin MacLeod (incompetech.com)
+“Monkeys Spinning Monkeys”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3
-“The Builder” Kevin MacLeod (incompetech.com)
+“The Builder”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Builder.mp3
 
 Additional menu music
-“Wholesome” Kevin MacLeod (incompetech.com)
+“Wholesome”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3
-“Windswept” Kevin MacLeod (incompetech.com)
+“Windswept”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Windswept.mp3
-“Frozen Star” Kevin MacLeod (incompetech.com)
+“Frozen Star”
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Frozen%20Star.mp3
 
+Software & licenses
+-------------------
+
 3D graphics powered by Three.js
-The MIT License
-
-Copyright © 2010-2023 three.js authors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
 
 The MIT License
 
