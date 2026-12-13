@@ -1,12 +1,16 @@
 # Clover River Highlands 8
 
+**[Play Clover River online](https://clover-river.adorableclematis2.chatgpt.site)**
+
 An offline 3D mowing game for Mac and the browser. Start on the village green with the Clover Classic and **$2,000**. Spend it in the workshop, or save it for a new mower. Sell your clippings at the yellow grass market to earn more.
 
 ![The Clover Classic on the village green, facing the market](docs/clover-village.jpg)
 
 ## Play
 
-Download a build from [Releases](https://github.com/msoruc/clover-river/releases/latest). Extract **Clover-River-Mac.zip** for the standalone Apple silicon app, or **Clover-River-Offline.zip** to open the game in a WebGL browser. The app uses an ad hoc signature and is not notarized. If your Mac blocks the app, the HTML game is also playable offline.
+Open the [browser game](https://clover-river.adorableclematis2.chatgpt.site) in a WebGL browser. No account or installation is needed. Use WASD with a keyboard or the steering buttons and pedals on a touch screen. Each browser saves locally, with separate slots for the campaign and Free Play. The web, Mac and downloaded HTML editions have independent saves.
+
+For offline play, download a build from [Releases](https://github.com/msoruc/clover-river/releases/latest). Extract **Clover-River-Mac.zip** for the standalone Apple silicon app, or **Clover-River-Offline.zip** to open the game in a WebGL browser. The app uses an ad hoc signature and is not notarized. If your Mac blocks the app, the HTML game is also playable offline.
 
 Your progress is stored locally. Reopen the same edition in the same browser or app to continue. Clearing browser data clears both of that browser's saves.
 
@@ -72,6 +76,17 @@ node tests/campaign.js
 On macOS with the Xcode command line tools installed, run `python3 build.py --mac` to include an ad hoc signed app for the build machine's architecture. Builds go into `dist/`. The game uses bundled media, Three.js and native WebKit on the Mac. The Python build has no third-party package dependencies.
 
 The module order is in `src/order.txt`. Stage boundaries, payouts and save handling are in `src/state.js`. Landscape and mowing logic live in `src/places.js`, `src/grass.js` and `src/play.js`. The field layout and menus are in `src/layout.js` and `src/menu.js`. The Free Play tests check all density steps, collisions, switching modes and save isolation. The campaign tests simulate a drive, save and reload, then seed near-complete cut maps to exercise every unlock and the final replay.
+
+### Build the website
+
+The public website uses the same game sources and clean starting profile. To export the site and preview it on your own computer, run the following commands from the repository root.
+
+```sh
+python3 web/build_web.py dist/site
+python3 -m http.server 8431 --bind 127.0.0.1 --directory dist/site
+```
+
+Open `http://127.0.0.1:8431/` in a WebGL browser. Use a dedicated output directory. The exporter replaces generated media files there as their content hashes change. It writes the meshes, textures, engine samples and songs as separate files. Music loads on demand. Deploy the whole generated directory as one static site, including `credits.txt`.
 
 ## Releases and credits
 
