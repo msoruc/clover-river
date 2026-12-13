@@ -237,12 +237,14 @@ h2{font-size:36px;letter-spacing:-1px;margin:8px 0}p{margin:8px 0 20px;color:#d6
  #hud #winterBar{zoom:.7}#hud #economy,#hud #speed{zoom:.74}
  #hud #shopLink{display:none}
 }
+/*MENU*/
 </style></head><body><div id="ui">
 <section id="home">
 <button class="pill" id="driverHome">J　Driver</button><div id="homeTunes"><button id="prevTheme" title="Previous menu song">‹</button><button id="themeButton" title="Toggle menu music">♪  Dawn on Clover River</button><button id="nextTheme" title="Next menu song">›</button></div><div id="logo">Clover<br>River<i>HIGHLANDS 8</i></div>
 <div id="valley"><div class="label">CAMPAIGN　 /　 SEVEN STAGES</div><p id="status"></p></div>
-<div class="flex"><button class="cta" id="go">Explore　↵</button><button class="ghost" id="custom">Workshop</button></div>
-<button id="shopDoor">B　Mower dealership　→</button><button class="pill" id="settings">Settings &amp; controls</button><div class="pill" id="starsTotal"></div>
+<div class="flex" id="modeButtons"><button class="cta" id="go">Start campaign</button><button id="freeDoor" class="ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-3-3-4-5-6-5a5 5 0 1 0 0 10c4 0 8-10 12-10a5 5 0 1 1 0 10c-2 0-3-2-6-5Z"/></svg>Free Play</button></div>
+<div id="homeLinks" class="flex"><button id="custom">Workshop</button>
+<button id="shopDoor">Mower dealership　→</button></div><button class="pill" id="settings">Settings &amp; controls</button><div class="pill" id="starsTotal"></div>
 </section>
 <section class="card" id="locker" hidden>
 <div class="flex between"><div class="label">Driver　 /　 Workwear</div><b id="fitCash"></b></div>
@@ -291,17 +293,60 @@ h2{font-size:36px;letter-spacing:-1px;margin:8px 0}p{margin:8px 0 20px;color:#d6
 <section id="atlas" hidden><div id="atlasBox" class="card"><canvas width="672" height="576" id="bigMap"></canvas><div>
 <div class="label">Valley map</div><h2 id="mapTitle"></h2><div id="regions"></div><select aria-label="Route to hilltop" id="summitPin"></select><button id="findGrass">G　Find uncut grass</button><p id="pinHelp">Click the map to set a waypoint.</p><div class="flex"><button class="cta" id="closeMap">Drive</button><button class="ghost" id="clearPin">Clear pin</button></div>
 </div></div></section>
-<section id="overlay" hidden><div class="card" id="dialog"><div class="label" id="caption"></div><h2 id="result"></h2><p id="detail"></p>
-<div id="help"><div><b>G / I</b>Find grass / hide dashboard</div><div><b>Mouse</b>Drag to look around / scroll to zoom / Q to reset</div><div><b>L</b>Headlights on / auto</div><div><b>T / V</b>Fold or unfold / pile snow here</div><div><b>X / J</b>Switch plow in snow / driver</div><div><b>WASD / arrows</b>Drive and turn</div><div><b>Shift / Space</b>Boost / brake</div><div><b>F / E / B</b>Find market / sell / buy mowers</div><div><b>U / O / H</b>Upgrades / paint / repairs</div><div><b>[ ] / N / K</b>Station / next song / radio on or off</div><div><b>Tab / C</b>Valley map / change view</div><div><b>P / M / R</b>Pause / mute / return to start</div></div>
-<div id="weatherLine" class="flex between"><label for="weather">Weather　·　Y</label><select id="weather"><option value="0">Auto</option><option value="1">Clear</option><option value="2">Overcast</option><option value="3">Rain</option><option value="4">Fog</option><option value="5">Storm</option><option value="6">Snow</option></select></div><div id="videoLine" class="flex between"><label for="graphics">Graphics</label><select id="graphics"><option value="1">High · reflections</option><option value="0">Performance</option></select></div>
- <div id="cycleline"  class="flex between"><label for="cycle">Full day in real time</label><select id="cycle"><option value="120">2 minutes</option><option value="240">4 minutes</option><option value="480">8 minutes</option><option value="900">15 minutes</option></select></div>
-<div id="soundControls"><label for="mix">Mower</label><input type="range" id="mix" min="0" max="100"><span id="mixLabel"></span><button class="pill" id="quiet">Mute</button>
+<section id="overlay" hidden>
+<div id="playMenu" class="fieldWindow" role="dialog" aria-labelledby="result" aria-modal="true">
+ <aside>
+  <div id="caption" class="eyebrow"></div><h2 id="result">Paused</h2>
+  <svg class="panorama" viewBox="0 0 320 112" aria-hidden="true">
+   <defs>
+    <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#588e8a"/><stop offset=".68" stop-color="#f8d58c"/></linearGradient>
+    <path id="firTree" d="M0 0L-11 0 -5-9 -9-9 -4-18 -6-18 0-33 6-18 4-18 9-9 5-9 11 0Z"/>
+   </defs>
+   <path fill="url(#dusk)" d="M0 0h320v112H0z"/>
+   <circle fill="#fff2bf" cx="219" cy="43" r="23"/>
+   <path fill="#f9e2b2" opacity=".5" d="M60 29h69l-9-2-16-1-7-3-14 2zm181-9h56l-12-2-7-3-21 2z"/>
+   <path fill="#769c85" d="M0 35l47 21 54-23 10 4 14-3 52 22 9-3 9 4 46-12 27-12 52 15v64H0Z"/>
+   <path fill="#427b70" d="M0 42q56 24 111 11t93 15q50-20 116-21v65H0Z"/>
+   <path fill="#b4c86b" d="M0 61Q67 49 151 69T320 58v54H0Z"/>
+   <path fill="#659852" d="M0 94Q82 75 158 74T320 56v56H0Z"/>
+   <path fill="#f9dc8b" d="M179 72c48 12-48 8-59 22s52 7 42 18h31c-2-15-67-9-64-18s94-15 50-22"/>
+   <g fill="#285f4b"><path d="M0 65q50-2 134 19L0 100ZM320 66q-56-2-133 31l133 11Z"/>
+    <use href="#firTree" transform="translate(47 74) scale(.89)"/><use href="#firTree" transform="translate(72 78) scale(.55)"/>
+    <use href="#firTree" transform="translate(239 82) scale(.65)"/><use href="#firTree" transform="translate(256 81)"/>
+   </g>
+   <g fill="#113f34">
+    <use href="#firTree" transform="translate(5 91) scale(2.6)"/><use href="#firTree" transform="translate(29 93) scale(1.8)"/><use href="#firTree" transform="translate(54 97) scale(1.2)"/>
+    <use href="#firTree" transform="translate(273 101) scale(1.5)"/><use href="#firTree" transform="translate(298 99) scale(2.3)"/><use href="#firTree" transform="translate(318 89) scale(1.7)"/>
+    <path d="M0 82q81 9 126 30H0Zm320-5q-80 11-115 35h115Z"/>
+   </g>
+  </svg>
+  <div class="flex between" id="placeLine"><strong id="placeName"></strong><time id="fieldTime"></time></div>
+  <div class="cutTrack"><div id="menuFill"></div></div>
+  <div class="flex between" id="meterLine"><span id="machineName"></span><b id="cutReadout"></b></div>
+  <div id="standardActions">
+   <button id="again" class="startBtn">Resume</button>
+   <div class="flex"><button class="lineBtn" id="pauseShop">Workshop</button><button class="lineBtn" id="leave">Main menu</button></div>
+  </div>
+  <div id="confirmReset" hidden><p id="askReset"></p><div class="flex"><button class="lineBtn" id="noReset">Cancel</button><button class="lineBtn" id="yesReset"></button></div></div>
+ </aside>
+ <article>
+  <nav aria-label="Settings"><button id="tab-worldPanel">Game</button><button id="tab-soundPanel">Audio</button><button id="tab-help">Controls</button><button id="tab-credit">Credits</button></nav>
+  <div id="worldPanel" class="pane">
+   <h3>World settings</h3>
+<div id="weatherLine" class="flex between"><label for="weather">Weather</label><select id="weather"><option value="0">Auto</option><option value="1">Clear</option><option value="2">Overcast</option><option value="3">Rain</option><option value="4">Fog</option><option value="5">Storm</option><option value="6">Snow</option></select></div><div id="videoLine" class="flex between"><label for="graphics">Graphics</label><select id="graphics"><option value="1">High · reflections</option><option value="0">Performance</option></select></div>
+ <div id="cycleline"  class="flex between"><label for="cycle">Day length</label><select id="cycle"><option value="120">2 minutes</option><option value="240">4 minutes</option><option value="480">8 minutes</option><option value="900">15 minutes</option></select></div>
+
+   <div id="fieldTools"><button id="editField">Edit asset density</button><button id="refresh" hidden>New campaign</button><button id="dawn" hidden>Skip to sunrise</button></div>
+   <p id="detail"></p>
+  </div>
+  <div id="soundPanel" class="pane" hidden><h3>Sound mix</h3><div id="soundControls"><label for="mix">Mower</label><input type="range" id="mix" min="0" max="100"><span id="mixLabel"></span><button class="pill" id="quiet">Mute</button>
 <label for="ambience">Outdoors</label><input type="range" id="ambience" min="0" max="100"><span id="ambienceLabel"></span>
 <label for="levelRadio">Radio</label><input type="range" id="levelRadio" min="0" max="100"><span id="levelRadioPct"></span><span></span>
 <label for="levelTitle">Menu</label><input type="range" id="levelTitle" min="0" max="100"><span id="levelTitlePct"></span><span></span>
 <label for="engineVoice">Engine</label><select id="engineVoice" style="grid-column:2/5;min-width:0;width:100%"><option value="field">Field · individual engines</option><option value="cab">Cab · softer engines</option><option value="original">Original · one mower recording</option></select></div>
-<div class="flex" id="actions"><button class="ghost" id="dawn" hidden>Sunrise</button><button id="again" class="cta"></button><button class="ghost" id="leave">Home</button><button class="ghost" id="refresh" hidden>New campaign</button></div>
-<div id="credit">“WWS Lawnmower” · Leena Ahonen · Work With Sounds / Werstas<br><a href="https://commons.wikimedia.org/wiki/File:WWS_Lawnmower.ogg" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a> · Edited, looped and mixed for this game<br>Additional sounds by ElevenLabs · Poly Haven CC0 models and textures<details style="pointer-events:auto"><summary style="cursor:pointer;color:#daf996">3D model credits and licenses</summary><div style="max-height:94px;overflow:auto;background:#0b1a17;padding:8px">Vehicle models adapted from Sketchfab via Objaverse. Edits include mesh cleanup, scaling, optimization, material adjustments and working mower attachments. The modified Simplicity asset remains under CC BY-NC-SA 4.0 for noncommercial use. Other vehicle assets are CC BY 4.0.<br><a href="https://sketchfab.com/3d-models/simplicity-3414-s-9fadf8cf832a490eb7c6910b0da2ba8e" target="_blank">Simplicity 3414 S</a> · jap333 · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a><br><a href="https://sketchfab.com/3d-models/3d-scan-lawn-mower-295ac67a3bbb4f9f9fa4cc798c8173b1" target="_blank">3d scan lawn mower</a> · BoostedZ6 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/john-deere-8360r-1907e419342049c6905168791d9b8f63" target="_blank">John Deere 8360r</a> · Miamux02 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/john-deere-trekker-9rx-d1d7db9b4f424b6583b315eb5edc9deb" target="_blank">John Deere Trekker 9RX</a> · Daan van Leeuwen · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/lawn-mower-primop-8d90f5ef122749adbd37f36545c6b78d" target="_blank">Lawn Mower, PrimoP</a> · Raymotion · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/john-deere-cts-combine-9edb72613ddf4a2cafe82cf844824d49" target="_blank">John Deere CTS Combine</a> · OwenNielsen · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a></div></details><details id="songsCredit" style="pointer-events:auto"><summary style="cursor:pointer;color:#daf996">Music and field recordings</summary><div style="white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;max-height:126px;overflow:auto;user-select:text;-webkit-user-select:text;background:#0b1a17;padding:8px">HIGHLANDS 8 MUSIC AND FIELD RECORDINGS
+</div>
+  <div id="help" class="pane" tabindex="0" hidden><div><kbd>W A S D</kbd><span>Drive and steer</span></div><div><kbd>Shift / Space</kbd><span>Boost / brake</span></div><div><kbd>G / Tab</kbd><span>Find grass / map</span></div><div><kbd>F / E</kbd><span>Route to market / sell</span></div><div><kbd>B / U</kbd><span>Dealership / upgrades</span></div><div><kbd>H / O</kbd><span>Repairs / paint</span></div><div><kbd>T / L</kbd><span>Fold deck / lights</span></div><div><kbd>Y / J</kbd><span>Weather / driver</span></div><div><kbd>X / V</kbd><span>Plow / drop snow</span></div><div><kbd>C / Q</kbd><span>Change view / center</span></div><div><kbd>Mouse</kbd><span>Drag to look, scroll to zoom</span></div><div><kbd>[ ] / N / K</kbd><span>Station / skip / radio</span></div><div><kbd>I / M</kbd><span>Hide HUD / mute</span></div><div><kbd>P / Esc</kbd><span>Pause or resume</span></div><div><kbd>R</kbd><span>Return to start</span></div></div>
+  <div id="credit" class="pane" tabindex="0" hidden><h3>Credits &amp; licenses</h3>“WWS Lawnmower” · Leena Ahonen · Work With Sounds / Werstas<br><a href="https://commons.wikimedia.org/wiki/File:WWS_Lawnmower.ogg" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a> · Edited, looped and mixed for this game<br>Additional sounds by ElevenLabs · Poly Haven CC0 models and textures<details style="pointer-events:auto"><summary style="cursor:pointer;color:#daf996">3D model credits and licenses</summary><div style="max-height:94px;overflow:auto;background:#0b1a17;padding:8px">Vehicle models adapted from Sketchfab via Objaverse. Edits include mesh cleanup, scaling, optimization, material adjustments and working mower attachments. The modified Simplicity asset remains under CC BY-NC-SA 4.0 for noncommercial use. Other vehicle assets are CC BY 4.0.<br><a href="https://sketchfab.com/3d-models/simplicity-3414-s-9fadf8cf832a490eb7c6910b0da2ba8e" target="_blank">Simplicity 3414 S</a> · jap333 · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a><br><a href="https://sketchfab.com/3d-models/3d-scan-lawn-mower-295ac67a3bbb4f9f9fa4cc798c8173b1" target="_blank">3d scan lawn mower</a> · BoostedZ6 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/john-deere-8360r-1907e419342049c6905168791d9b8f63" target="_blank">John Deere 8360r</a> · Miamux02 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/john-deere-trekker-9rx-d1d7db9b4f424b6583b315eb5edc9deb" target="_blank">John Deere Trekker 9RX</a> · Daan van Leeuwen · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/lawn-mower-primop-8d90f5ef122749adbd37f36545c6b78d" target="_blank">Lawn Mower, PrimoP</a> · Raymotion · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/john-deere-cts-combine-9edb72613ddf4a2cafe82cf844824d49" target="_blank">John Deere CTS Combine</a> · OwenNielsen · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a></div></details><details id="songsCredit" style="pointer-events:auto"><summary style="cursor:pointer;color:#daf996">Music and field recordings</summary><div style="white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;max-height:126px;overflow:auto;user-select:text;-webkit-user-select:text;background:#0b1a17;padding:8px">HIGHLANDS 8 MUSIC AND FIELD RECORDINGS
 
 Dawn on Clover River
 Original instrumental menu theme generated for this game with ElevenLabs Music v2.
@@ -419,7 +464,26 @@ https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Windswept.mp3
 “Frozen Star” Kevin MacLeod (incompetech.com)
 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Frozen%20Star.mp3</div></details></div>
+  <footer><div><i id="saveLight"></i><span id="menuSave"></span></div><span><kbd>Esc</kbd> Back</span></footer>
+ </article>
+</div>
+<div id="freeMenu" class="fieldWindow" role="dialog" aria-labelledby="setupHeading" aria-modal="true" hidden>
+ <aside>
+  <div class="eyebrow">Clover River　 /　 Highlands</div><h2 id="setupHeading">Free Play</h2>
+  <canvas id="fieldPreview" width="672" height="576" aria-label="Preview of your field"></canvas>
+  <div class="flex between" id="mapLegend"><span>Trees &amp; rocks</span><span>Landmarks</span><span>Markets</span></div>
+ </aside>
+ <article>
+  <div class="flex between" id="sliderTitle"><label for="assetRange">Asset density</label><output for="assetRange" id="assetValue"></output></div>
+  <input type="range" id="assetRange" min="0" max="100" step="1" value="50">
+  <div id="presets"><button id="preset0">0%</button><button id="preset25">25%</button><button id="preset50">50%</button><button id="preset75">75%</button><button id="preset100">100%</button></div>
+  <div class="flex between" id="rangeLabels"><span>Grass only</span><span>Full valley</span></div>
+  <div id="sceneSummary"><h3 id="assetTitle"></h3><div id="assetCounts"></div><div id="riverNote"></div></div>
+  <p id="fieldNote"></p>
+  <div class="flex" id="freeActions"><button id="cancelField" class="lineBtn">Back</button><button id="launchField" class="startBtn">Start Free Play</button></div>
+ </article>
 </div></section>
+<div id="loadingField" hidden role="status"></div>
 </div>
 <script>/*LIB*/</script>
 <script>

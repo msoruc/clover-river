@@ -1,0 +1,76 @@
+/* The two game modes share a field sheet sized for the smallest Mac window. */
+#modeButtons button{min-width:146px;display:flex;align-items:center;justify-content:center;gap:10px}
+#freeDoor svg{width:23px;height:23px;fill:none;stroke:var(--lime);stroke-width:2.1}
+#homeLinks{gap:18px;margin-top:20px;width:fit-content}
+#homeLinks button{background:none;margin:0;padding:4px 0;border:none;border-radius:0;font-size:14px;text-shadow:0 1px 5px #071d16}
+#homeLinks #custom{padding-right:18px;border-right:1px solid #fff5}
+#homeLinks button:hover{color:var(--lime)}
+#ui #overlay,#loadingField{position:absolute;inset:0;z-index:18;pointer-events:auto;display:grid;place-items:center;overflow:auto;background:radial-gradient(ellipse,#102c256b,#061d1ce0);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+#loadingField{z-index:22;background:#102e28;font-size:23px}
+.fieldWindow{--bright:#dcff80;--muted:#a8bdb3;--rule:#dae9db23;display:grid;grid-template-columns:350px 1fr;width:864px;min-height:482px;overflow:hidden;background:#102522;border:1px solid #ebffec29;border-radius:22px;box-shadow:0 26px 95px #04191777;line-height:1.35;color:#f9f9eb;font-size:15px;font-weight:600;letter-spacing:0}
+.fieldWindow button{transition:background .15s,color .15s}
+.fieldWindow button:hover,.fieldWindow button:active{transform:none}
+.fieldWindow :focus-visible{outline:2px solid var(--bright);outline-offset:2px}
+.fieldWindow aside,.fieldWindow article{display:flex;flex-direction:column;min-width:0;padding:31px}
+.fieldWindow aside{background:linear-gradient(145deg,#285347,#173c34 56%,#16362f);border-right:1px solid var(--rule)}
+.fieldWindow article{padding:29px 34px 24px}
+.fieldWindow .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--bright);font-weight:750}
+.fieldWindow h2{font-size:41px;line-height:1.12;letter-spacing:-.042em;margin:7px 0 20px;font-weight:800}
+.fieldWindow h3,#sliderTitle label{font-size:23px;letter-spacing:-.025em;font-weight:730;margin:0}
+.panorama{display:block;border-radius:11px;width:100%}
+#placeLine{margin-top:18px;font-size:17px;letter-spacing:-.02em}
+#fieldTime,#meterLine,#mapLegend{color:#c1d4c6;font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:0}
+#meterLine{margin-bottom:23px}
+#cutReadout{color:var(--bright)}
+.cutTrack{height:5px;background:#081e1b96;border-radius:6px;overflow:hidden;margin:10px 0 8px}
+#menuFill{background:var(--bright);height:100%;border-radius:inherit}
+#standardActions,#confirmReset,#freeActions{margin-top:auto}
+.fieldWindow .startBtn,.fieldWindow .lineBtn{border-radius:11px;min-height:45px;width:100%;padding:11px 7px;font-size:15px;font-weight:710;line-height:1.2}
+.fieldWindow .startBtn{background:var(--bright);font-size:17px;color:#122b25;font-weight:800;min-height:51px}
+.fieldWindow .startBtn:hover{background:#eaffb0}
+.fieldWindow .lineBtn,#fieldTools button,#soundControls #quiet{border:1px solid #d9f0de42;background:#ccebd406;color:#edf9ee;font-size:14px}
+.fieldWindow .lineBtn:hover,#fieldTools button:hover,#soundControls #quiet:hover{background:#dfffee18}
+#standardActions>.flex:not(:has(button:not([hidden]))){display:none}
+#standardActions>.flex{margin-top:10px}
+#confirmReset p{margin-top:0}
+#confirmReset #yesReset{color:#ffdb92}
+.fieldWindow nav,#presets{display:flex;gap:5px;border-radius:12px;background:#071a18;padding:5px}
+.fieldWindow nav button,#presets button{flex:1;color:#b5c9bf;text-align:center;padding:10px 0;border-radius:8px;font-size:14px;font-weight:700}
+.fieldWindow nav button:hover,#presets button:hover{color:white;background:#1b3530}
+.fieldWindow nav button[aria-pressed=true],#presets button[aria-pressed=true]{color:var(--bright);background:#285044;box-shadow:inset 0 1px 0 #ebfff615}
+.fieldWindow .pane{margin:24px 0 17px;overflow:auto;max-height:325px;scrollbar-color:#709183 transparent}
+.fieldWindow .pane>h3{margin-bottom:10px}
+#worldPanel>.flex{margin:0;min-height:55px;border-bottom:1px solid var(--rule);font-size:15px;color:#dae6dd}
+.fieldWindow select{color:#eef7e9!important;border:1px solid #d0f2dd2b!important;background-color:#203d35!important;width:195px;min-height:35px;font:inherit!important;font-size:14px!important;border-radius:8px;cursor:pointer;padding:5px 9px;pointer-events:auto}
+#fieldTools{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+#fieldTools button,#soundControls #quiet{border-radius:9px;padding:8px 11px;font-size:13px}
+#fieldTools #editField{color:var(--bright)}
+#detail,#fieldNote{font-weight:500;font-size:14px;color:#bcd0c5;line-height:1.5;margin:13px 0 0}
+#playMenu footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding-top:16px;margin-top:auto;color:var(--muted);font-size:13px}
+#saveLight,#mapLegend span:before{content:"";display:inline-block;border-radius:50%;width:7px;height:7px;vertical-align:middle;margin-right:8px;background:var(--bright)}
+.fieldWindow kbd{background:#ffffff0d;border:1px solid #d8fbe637;border-bottom-width:2px;border-radius:6px;font:650 12px/1.25 "Avenir Next",Helvetica,sans-serif;padding:2px 7px;color:#e6eee3;margin-right:5px}
+#playMenu #soundControls{grid-template-columns:74px 1fr 40px 84px;margin:0;gap:18px 11px;align-items:center;font-size:14px;padding:18px 0 0}
+#soundControls span{text-align:right;color:#d1e9cd;font-variant-numeric:tabular-nums}
+#playMenu #help,#playMenu #credit{margin:21px 0 14px;font-size:14px;line-height:1.6;font-weight:500;padding-right:8px}
+#playMenu #credit{font-size:13px}
+#credit details{padding:9px 0;margin-top:6px;border-top:1px solid var(--rule)}
+#help>div{display:grid;grid-template-columns:125px auto;padding:6px 0;border-bottom:1px solid var(--rule)}
+#help kbd{justify-self:start;align-self:center}
+#fieldPreview{width:100%;border-radius:12px;box-shadow:0 0 0 1px #d3efd447,0 5px 30px #091f1833;margin:auto}
+#mapLegend{margin-top:17px;font-size:11px;gap:4px}
+#mapLegend span:before{margin-right:5px;background:#75b486}
+#mapLegend span:nth-child(2):before{background:#e18d67}
+#mapLegend span:last-child:before{background:#ffd75f}
+#freeMenu article{padding-block:31px}
+#sliderTitle output{color:var(--bright);font-size:33px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#assetRange{background:linear-gradient(var(--bright),var(--bright)) no-repeat #39584e;appearance:none;-webkit-appearance:none;height:7px;border-radius:8px;width:calc(100% - 8px);margin:19px 4px 26px;accent-color:var(--bright)}
+#assetRange::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#f3ffdb;border:4px solid #b8e658;box-shadow:0 2px 9px #071a188c}
+#assetRange::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f3ffdb;border:4px solid #b8e658}
+#rangeLabels{color:var(--muted);font-size:12px;margin:7px 2px 0}
+#sceneSummary{margin-top:18px;padding:15px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:14px;line-height:1.6;color:#d9e5d8;font-variant-numeric:tabular-nums}
+#sceneSummary h3{color:#f8ffed;font-size:19px;margin-bottom:3px}
+#fieldNote{margin-bottom:18px}
+#freeActions #cancelField{max-width:108px;min-height:51px}
+@media(max-width:920px),(max-height:550px){.fieldWindow{zoom:.88}}
+@media(max-width:790px),(max-height:490px){.fieldWindow{zoom:.8}}
+@media(max-width:704px){.fieldWindow{width:94vw;zoom:1;grid-template-columns:1fr;margin:10px auto}.fieldWindow aside,.fieldWindow article{padding:20px}.panorama{display:none}#fieldPreview{max-width:240px}#playMenu footer{margin-top:10px}.fieldWindow h2{font-size:30px;margin-bottom:10px}}

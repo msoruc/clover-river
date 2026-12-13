@@ -1,5 +1,5 @@
 const THREE=require('../vendor/three.js'),assert=require('assert')
-const ctx=new Proxy({},{get:(t,p)=>p==='createImageData'?((w,h)=>({data:new Uint8ClampedArray(w*h*4)})):(p==='createRadialGradient'||p==='createLinearGradient')?()=>({addColorStop(){}}):()=>{}}),el={getContext:()=>ctx,style:{},replaceChildren(){},appendChild(){}}
+const ctx=new Proxy({},{get:(t,p)=>p==='createImageData'?((w,h)=>({data:new Uint8ClampedArray(w*h*4)})):(p==='createRadialGradient'||p==='createLinearGradient')?()=>({addColorStop(){}}):()=>{}}),el={getContext:()=>ctx,style:{},setAttribute(k,v){this[k]=v},focus(){},replaceChildren(){},appendChild(){}}
 let dom={}
 Object.assign(global,{window:global,requestAnimationFrame(){},THREE,document:{getElementById:x=>dom[x]??={...el},createElement:()=>({...el}),body:{prepend(){}}},innerWidth:1120,innerHeight:700,devicePixelRatio:1})
 let code=require('fs').readFileSync(__dirname+'/../dist/game.js','utf8')
@@ -111,3 +111,6 @@ for(const [percentCut,prior] of previousSaves){
  assert.equal(advanced.stage,1);assert.equal(advanced.cash,prior.cash+600)
  console.log('Automatically advanced saved village at',percentCut+'%')
 }
+
+// Run the same built game in a new document for each field switch.
+require('./free-play.js')(code,mem)

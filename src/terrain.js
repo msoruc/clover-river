@@ -5,7 +5,7 @@ function hill(x,z){
  let h=2.9+1.43*sin(x*.073+cos(z*.055))+.78*sin(z*.111+x*.054)+.43*sin(z*.137-x*.153)+1.09*cos(x*.066-z*.102)
  for(let [a,b,r,s] of peaks)h+=r*Math.exp(-((x-a)**2+(z-b)**2)/(s*s))
  // Keep markets on level pads and the approaches to bridges smooth.
- let keep=smoothStep(9,42,abs(z))*smoothStep(0,27,min(W-abs(x),H-abs(z)))
+ let keep=(hasRiver?smoothStep(9,42,abs(z)):1)*smoothStep(0,27,min(W-abs(x),H-abs(z)))
  for(let [a,b] of depots)keep*=smoothStep(8,29,hypot(x-a,z-b+3))
  return max(.02,h)*keep
 }
@@ -48,7 +48,7 @@ function slope(x,z){return new T.Vector3(altitude(x-.65,z)-altitude(x+.65,z),1.3
 const axisUp=new T.Vector3(0,1,0),lean=new T.Quaternion(),heading=new T.Quaternion()
 function seatMower(a){
  let p=mower.position
- p.y=altitude(p.x,p.z)+(abs(p.z)<6.4?.035:.015)
+ p.y=altitude(p.x,p.z)+(hasRiver&&abs(p.z)<6.4?.035:.015)
  if(bankCells.size&&!['home','options','locker','garage','workshop','dealer'].includes(mode)){
   let s=sin(a),c=cos(a),lift=0
   for(let u of [-.66,.66])for(let v of [-.74,.74])lift+=bankHeight(p.x+c*u+s*v,p.z-s*u+c*v)

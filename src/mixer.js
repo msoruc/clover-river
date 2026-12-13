@@ -158,7 +158,7 @@ function soundTick(){
  rev(engineRack,v,cut,boosting,run)
  modulate(worldRack.grass,.06*cut*(.46+.54*v),.87+.18*v+cut*.066,.051)
  // Wind and wildlife yield to precipitation. River volume follows distance from the bank.
- let w=worldRack.tracks,near=clamp((23-abs(mower.position.z))/17,0,1)
+ let w=worldRack.tracks,near=hasRiver?clamp((23-abs(mower.position.z))/17,0,1):0
  near=near*near*(3-2*near)
  modulate(worldRack.scrape,plowing?.41*snowLoad:0,.462+.177*v,.068)
  modulate(worldRack.windNoise,flakeRate*(.105+v*.05),.68+.053*sin(clock*.6),.47)

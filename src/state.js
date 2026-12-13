@@ -11,6 +11,7 @@ const plots=[
 ]
 const yards=plots.map(v=>v[3]),lastStage=plots.length-1
 function area(x,z){
+ if(freePlay)return lastStage
  x=abs(x)
  for(let i=0;i<lastStage;i++)if(x<=plots[i][0]&&z>=plots[i][1]&&z<=plots[i][2])return i
  return lastStage
@@ -43,10 +44,10 @@ function nearbyStageEdge(x,z){
  return stage<lastStage&&min(w-abs(x),z-n,s-z)<.22
 }
 const clearPercent=95
-const cutTarget=j=>Math.ceil(zoneSize[j]*clearPercent/100)
+const cutTarget=j=>freePlay?zoneSize[j]:Math.ceil(zoneSize[j]*clearPercent/100)
 
 function finishPlot(){
- if(won||!zoneSize[stage]||done[stage]<cutTarget(stage))return
+ if(freePlay||won||!zoneSize[stage]||done[stage]<cutTarget(stage))return
  const old=stage,bonus=plots[old][5]
  // Mulch the last patches, even under snow. Only grass cut by the player fills the hopper.
  // Update the same mask, map and save bits used by normal mowing before changing stages.
@@ -81,18 +82,14 @@ function nextPatch(){
   const x=(id%N+.5)/R-W,z=(Math.floor(id/N)+.5)/R-H,d=(x-p.x)**2+(z-p.z)**2
   if(d<best){best=d;loc=[x,z]}
  }
+ if(!loc&&freePlay){message('All grass cut. Reset the grass from the pause menu.');return}
  if(loc){waypoint=loc;persist();if(mode==='atlas')begin();message('Follow the arrow to uncut grass')}
 }
 $('findGrass').onclick=nextPatch
 
-const prizes=[[-36,-13],[-14,-32],[-49,-41],[-8,-11],[12,-17],[36,-33],[49,-10],[19,-43],[-36,10],[-48,40],[-17,30],[-10,12],[11,18],[49,22],[35,41],[7,42],[-89,-21],[-104,-65],[-65,-84],[-31,-67],[-69,-39],[20,-60],[49,-80],[100,-79],[84,-35],[68,-16],[-19,87],[-92,14],[-60,31],[-88,80],[-40,64],[70,14],[53,67],[8,89],[99,39],[83,82],[-131,-105],[124,-108],[-120,105],[130,103],[26,100],[-41,-80],[-144,-54],[86,-117],[140,-58],[-143,61],[73,114],[141,49]]
-const obstacles=[[-49,-15,1.6],[-23,-21,1.3],[-14,-10,1.42],[-44,-30,1.51],[-23,-39,1.6],[-8,-39,1.1],
- [14,-29,1.56],[24,-29,1.56],[44,-29,1.56],[14,-10,1.56],[24,-10,1.56],[44,-10,1.56],[36,-20,1.18],[48,-40,1.55],
- [-46,12,1.21],[-25,14,1.35],[-47,26,1.58],[-26,28,1.56],[-13,23,1.28],[-38,36,1.26],[-8,40,1.44],
- [10,10,1.4],[23,17,1.3],[38,13,1.49],[15,31,1.25],[33,30,1.45],[46,37,1.57],[24,41,1.3]]
-const depots=[[0,19],[8,-15],[-75,-49],[74,-51],[-75,47],[74,51],[-131,-43],[122,-43],[-124,45],[125,43]]
 const legacy=__IMPORT__
-const saved=get('campaign1',null),initial=6,thresholds=[10,35,65,90],zoneSize=Array(plots.length).fill(0),done=zoneSize.slice()
+const saveKey=freePlay?'free1':'campaign1'
+const saved=get(saveKey,null),initial=6,thresholds=[10,35,65,90],zoneSize=Array(plots.length).fill(0),done=zoneSize.slice()
 if(!saved)for(const [k,value] of Object.entries(legacy.audioPrefs||{}))if(get(k,null)===null)put(k,value)
 const models=[
  ['Clover Classic',0,1100,6.7,1.425,2.05,'Ride-on','Vintage Simplicity 3414 S with a compact deck.',0xb34823],
@@ -102,6 +99,12 @@ const models=[
  ['Brook EV',23500,2380,10.2,2.05,2.48,'Robotic mower','PrimoP robotic mower with a low profile.',0x487375],
  ['Titan R12',127000,8600,12.6,4.05,1.62,'Forage harvester','John Deere CTS with a wide grass pickup reel.',0x366c26]
 ].map(([name,cost,tank,base,r,turn,type,desc,color])=>({name,cost,tank,base,r,turn,type,desc,color}))
+// Free Play starts with stock machines. Only appearance and display preferences carry across.
+if(freePlay&&!saved){
+ const story=get('campaign1',legacy)
+ Object.assign(legacy,{owned:models.map((_,i)=>i),unit:story.unit,operator:story.operator,
+   finishes:story.finishes,quality:story.quality,cycle:story.cycle})
+}
 let cash=saved?.cash??legacy.cash,cargo=saved?.cargo??legacy.cargo,owned=saved?.owned||legacy.owned.slice(),unit=saved?.unit??legacy.unit,quality=saved?.quality??legacy.quality,preview=unit
 const kits=models.map((m,i)=>Array.from({length:15},(_,j)=>(saved||legacy).kits?.[i]?.[j]||0))
 const finishes=saved?.finishes||legacy.finishes||models.map((m,i)=>i===legacy.unit?-1:-1)
@@ -135,7 +138,7 @@ function upgrades(){
  return rows
 }
 let mode='home',clock=0,time=saved?.time??legacy.time,cycle=saved?.cycle||legacy.cycle,elapsed=saved?.elapsed??legacy.elapsed,view=0,speed=0,yaw=saved?.yaw??legacy.yaw,camYaw=yaw,keys={},count=0,total=0,prizeList=[],timer=0,energy=100,boosting=false,overheated=false,rise=0,night=0,level=2
-let stage=clamp(saved?.stage??0,0,lastStage)
+let stage=freePlay?lastStage:clamp(saved?.stage??0,0,lastStage)
 let collected=new Set(saved?.found||legacy.found),earned=saved?.earned??legacy.earned,round=saved?.round||legacy.round,won=saved?.won??legacy.won??false,waypoint=saved?saved.pin:(legacy.pin||null)
 const points=()=>earned,balance=()=>earned-spent
 let saveAt=elapsed,dirty=false,saveFail=false
@@ -145,7 +148,7 @@ function persist(){
  try{
  const parts=[]
  for(let i=0;i<bits.length;i+=8192)parts.push(String.fromCharCode(...bits.subarray(i,i+8192)))
- localStorage.setItem('cr2campaign1',JSON.stringify({mapV:3,stage,compact:tightState,operator:operatorSave(),snow:saveSnow(),weather:saveWeather(),condition:fleetHealth,cash,cargo,owned,unit,quality,kits,spent,finishes,climate,bits:btoa(parts.join('')),x:p.x,z:p.z,yaw,elapsed,time,cycle,up,earned,found:[...collected],round,won,pin:waypoint}))
+ localStorage.setItem('cr2'+saveKey,JSON.stringify({mapV:3,density:freePlay?density:undefined,stage,compact:tightState,operator:operatorSave(),snow:saveSnow(),weather:saveWeather(),condition:fleetHealth,cash,cargo,owned,unit,quality,kits,spent,finishes,climate,bits:btoa(parts.join('')),x:p.x,z:p.z,yaw,elapsed,time,cycle,up,earned,found:[...collected],round,won,pin:waypoint}))
  saveAt=elapsed;dirty=false;saveFail=false
  }catch{if(!saveFail)message('Save unavailable • Keep the game open');saveFail=true}
 }

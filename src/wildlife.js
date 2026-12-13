@@ -1,6 +1,6 @@
 const bugs=group(scene),butterflies=group(scene)
-for(let i=0;i<54;i++)halo(bugs,rand()*24-12,.5+rand()*1.3,rand()*29-14.5,.35,.95,0xffed74)
-for(let i=0;i<20;i++){
+for(let i=0;i<Math.round(.54*density);i++)halo(bugs,rand()*24-12,.5+rand()*1.3,rand()*29-14.5,.35,.95,0xffed74)
+for(let i=0;i<Math.round(.2*density);i++){
  let b=group(butterflies);b.userData={x:rand()*186-93,z:rand()*150-75}
  for(let s of [-1,1]){
   let wing=group(b);ball(wing,dark,s*.122,0,0,.155,.031,.14);ball(wing,[0xffac16,0xffedef,0x56caff][i%3],s*.122,.014,0,.13,.03,.116)

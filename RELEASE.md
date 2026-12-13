@@ -1,6 +1,11 @@
-### Starting cash for new players
+### Free Play and the new pause menu
 
-Every new local profile starts with **$2,000** and the Clover Classic. Press **U** to buy an upgrade right away. Returning players keep their saved balances, including when starting another campaign.
+Choose **Free Play** on the main menu to drive any of the six mowers across the whole valley. Your campaign has a separate save.
+
+- Set **Asset density** from **0%** for grass only to **100%** for the complete landscape. The map previews each change.
+- The river, road and bridges appear together at 50%. If the layout has no markets, sell anywhere with **E** or let a full hopper sell automatically.
+- Press **P** or **Esc** to see your field progress, open the workshop, or switch between Game, Audio, Controls and Credits.
+- Choose **Edit asset density** to update the field while keeping cut grass. **Reset grass** regrows the lawn and restores the stars after confirmation.
 
 **Downloads**
 

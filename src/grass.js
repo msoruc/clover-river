@@ -223,7 +223,7 @@ function makeGrass(){
   let lawn=new T.Mesh(chunk,material);lawn.receiveShadow=true;greenSurface.add(lawn)
  }
  for(let [x,z,r,kind] of obstacles){
-  level=area(x,z);let bed=group(decor)
+  let bed=group(decor)
   flowerbed(bed,x,z,r,kind)
  }
  let pattern=group(field),petal=new T.IcosahedronGeometry(1,0)
@@ -249,20 +249,19 @@ function seedField(){
  zoneSize.fill(0);done.fill(0);total=count=0
  for(let j=0;j<Z;j++)for(let i=0;i<N;i++){
   let x=(i+.5)/R-W,z=(j+.5)/R-H,id=i+j*N,zone=area(x,z),c=groundColors[zone],ok=true
-  if(abs(z)<6){c=atBridge(x)?0xcb8854:0x36a5c5;ok=false}
-  else if(abs(x)<2.35){c=0xe3bf84;ok=false}
+  if(hasRiver&&abs(z)<6){c=atBridge(x)?0xcb8854:0x36a5c5;ok=false}
+  else if(hasRiver&&abs(x)<2.35){c=0xe3bf84;ok=false}
   else if(depots.some(([u,v])=>abs(u-x)<5.1&&z>v-10.5&&z<v+3.6)){c=0xffb632;ok=false}
   else if(blocked[id]){c=0x555635;ok=false}
   if(ok){zoneSize[zone]++;total++;if(isDone(id)){done[zone]++;count++;c=clipped}}
   parcels[id]=zone;mask[id]=ok?(isDone(id)?1:255):0
   let shade=ok&&c!==clipped?.81+.015*altitude(x,z):1
-  d[id*4]=(c>>16)*shade;d[id*4+1]=((c>>8)&255)*shade;d[id*4+2]=(c&255)*shade;d[id*4+3]=abs(z)<6?0:255
+  d[id*4]=(c>>16)*shade;d[id*4+1]=((c>>8)&255)*shade;d[id*4+2]=(c&255)*shade;d[id*4+3]=hasRiver&&abs(z)<6?0:255
  }
  pen.putImageData(im,0,0);gridTex.needsUpdate=turfMap.needsUpdate=true
- petals.clear();blossoms.count=min(150,total-count);let obj=new T.Object3D();seed=133
- for(let i=0;i<150;i++){
+ petals.clear();blossoms.count=min(Math.round(1.5*density),total-count);let obj=new T.Object3D();seed=133
+ for(let i=0;i<blossoms.count;i++){
   let id=0
-  if(total-count<=i)break
   do{id=Math.floor(rand()*N*Z)}while(mask[id]!==255||petals.has(id))
   obj.position.set((id%N+.5)/R-W,0,(Math.floor(id/N)+.5)/R-H);obj.position.y=altitude(obj.position.x,obj.position.z)
   obj.rotation.y=rand()*pi;obj.scale.setScalar(.58+.23*rand());obj.updateMatrix()
@@ -274,7 +273,7 @@ const tireMarks=new T.InstancedMesh(new T.PlaneGeometry(.37,.19),new T.MeshBasic
 tireMarks.frustumCulled=false;scene.add(tireMarks);tireMarks.count=0
 let lastX=-1e3,lastZ=0,tread=0
 function track(x,z){
- if(hypot(x-lastX,z-lastZ)<.21||abs(z)<7.1)return
+ if(hypot(x-lastX,z-lastZ)<.21||(hasRiver&&abs(z)<7.1))return
  lastX=x;lastZ=z
  for(let j of [-1,1]){
  let m=new T.Matrix4().makeRotationY(yaw).multiply(new T.Matrix4().makeRotationX(-pi/2))

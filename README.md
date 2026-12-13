@@ -8,7 +8,21 @@ An offline 3D mowing game for Mac and the browser. Start on the village green wi
 
 Download a build from [Releases](https://github.com/msoruc/clover-river/releases/latest). Extract **Clover-River-Mac.zip** for the standalone Apple silicon app, or **Clover-River-Offline.zip** to open the game in a WebGL browser. The app uses an ad hoc signature and is not notarized. If your Mac blocks the app, the HTML game is also playable offline.
 
-Your progress is stored locally. Reopen the same edition in the same browser or app to continue. Clearing browser data also clears that browser's campaign.
+Your progress is stored locally. Reopen the same edition in the same browser or app to continue. Clearing browser data clears both of that browser's saves.
+
+## Free Play
+
+Choose **Free Play** beside the campaign button. The entire valley is open, with all six stock mowers available at the dealership. Free Play has its own money, machines, upgrades and mowing progress. There are no stage targets.
+
+Set **Asset density** in 1% steps, or use one of the five presets. The preview shows the layout before you drive.
+
+- **0%** leaves a continuous lawn across all six hills. Sell clippings anywhere with **E**. If there are no markets, a full hopper sells automatically.
+- **1–99%** adds groups of trees, rocks, landmarks, stars and markets. The river, road and bridges appear together at 50%.
+- **100%** uses the complete campaign landscape without stage fences.
+
+Press **P** or **Esc**, then choose **Edit asset density** to change the layout. Previously cut grass stays short. **Reset grass** restores the lawn and stars after confirmation and keeps your equipment and earnings. **Main menu** returns to the campaign selection.
+
+![Free Play preview at 50% asset density](docs/free-play.jpg)
 
 ## The campaign
 
@@ -42,7 +56,9 @@ Each cleared stage opens more land. Cut grass stays short when the weather chang
 | K / [ / ] / N | Radio power / previous station / next station / skip |
 | P / M / R | Pause and settings / mute / return to village |
 
-In the pause menu, choose **Field** for individual engines, **Cab** for softer sound or **Original** for one lawnmower recording on every vehicle.
+Press **P** or **Esc** to pause. Use the **Game**, **Audio**, **Controls** and **Credits** tabs. Under **Audio**, choose **Field** for individual engines, **Cab** for softer sound or **Original** for one lawnmower recording on every vehicle.
+
+![Pause screen with field progress, world settings and workshop access](docs/pause.jpg)
 
 ## Build and test
 
@@ -55,7 +71,7 @@ node tests/campaign.js
 
 On macOS with the Xcode command line tools installed, run `python3 build.py --mac` to include an ad hoc signed app for the build machine's architecture. Builds go into `dist/`. The game uses bundled media, Three.js and native WebKit on the Mac. The Python build has no third-party package dependencies.
 
-The module order is in `src/order.txt`. Stage boundaries, payouts and save handling are in `src/state.js`. Landscape and mowing logic live in `src/places.js`, `src/grass.js` and `src/play.js`. The campaign tests simulate a drive, save and reload, then seed near-complete cut maps to exercise every unlock and the final replay.
+The module order is in `src/order.txt`. Stage boundaries, payouts and save handling are in `src/state.js`. Landscape and mowing logic live in `src/places.js`, `src/grass.js` and `src/play.js`. The field layout and menus are in `src/layout.js` and `src/menu.js`. The Free Play tests check all density steps, collisions, switching modes and save isolation. The campaign tests simulate a drive, save and reload, then seed near-complete cut maps to exercise every unlock and the final replay.
 
 ## Releases and credits
 

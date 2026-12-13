@@ -4,7 +4,7 @@ function lamp(x,z){
  cyl(world,wood,x,1,z,.1,2.12);cyl(world,dark,x,2,z,.25,.14)
  cyl(lampGroup,cream,x,2.32,z,.19,.55);peak(world,dark,x,2.74,z,.36,.4);halo(glows,x,2.31,z,3.3,.9)
 }
-for(let j of [-1,1]){
+if(density>=25)for(let j of [-1,1]){
  fence((W+.62)*j,0,H*2+1,-j*pi/2);fence(0,(H+.53)*j,W*2+1,j>0?pi:0)
 }
 function barn(x,z,a,f){
@@ -22,10 +22,15 @@ function barn(x,z,a,f){
  box(h,cream,0,4.17,3.7,4.2,.24,.35);box(h,cream,0,6,3.57,1.66,1.56,.2)
  box(h,0x38516d,0,6,3.7,1.42,1.3,.12)
 }
-barn(26,149.2,pi,0xca5141);barn(-173,21,pi/2,0xc16549)
+if(density>=35)barn(26,149.2,pi,0xca5141)
+if(density>=75)barn(-173,21,pi/2,0xc16549)
+if(density<40)world.remove(house)
+if(density<65){world.remove(mill);fan.visible=false}
+if(hasRiver){
 for(let j of [-1,1]){
  box(world,0xb99863,0,-.18,j*6,336,.37,.3)
  for(let k=-167;k<168;k++){
+  if((k*37+11*j+17000)%100>=density)continue
   if(bridges.some(b=>abs(k-b)<8.1))continue
   if(rand()<.58)ball(world,0x98a590,k,.04,j*5.86,.43+rand()*.36,.13+rand()*.25,.41)
   for(let l=0;l<4;l++)peak(world,rand()>.5?0x719c2e:0x87b335,k+rand()*.6,.18,j*(5.6+rand()*.36),.097,.48+rand()*.5).rotation.z=rand()*.46
@@ -44,11 +49,13 @@ for(let x of bridges){
   for(let k of [-1,1])lamp(x+j*7.21,k*6.2)
  }
 }
-for(let x of [-39.65,-32.35]){
+}
+if(density>=40)for(let x of [-39.65,-32.35]){
  halo(glows,x,2.26,-145.85,5,.58)
  box(glows,0xffbb51,x,2.3,-146.78,2.09,1.92,.037).material=lampMat
 }
-makeDepots();makeOutskirts();landmarks();bake(lampGroup).material=lampMat
+makeDepots();plantHorizon();landmarks()
+if(lampGroup.children.length)bake(lampGroup).material=lampMat
 // Keep contiguous objects in local draw groups so whole stretches of river bank can be culled.
 {
  let cells=new Map()
@@ -65,27 +72,12 @@ makeDepots();makeOutskirts();landmarks();bake(lampGroup).material=lampMat
  }
 }
 const balloon=group(scene)
-function makeOutskirts(){
- seed=763
- for(let s of [-1,1])for(let j of [-1,1]){
- for(let i=0;i<14;i++){
- let x,z
- for(let attempt=0;attempt<90;attempt++){
- x=s*(7+rand()*99);z=j*(12+rand()*78)
- if((abs(x)>59||abs(z)>51)&&!depots.some(([u,v])=>hypot(x-u,z-v)<15)&&!prizes.some(([u,v])=>hypot(x-u,z-v)<5)&&!obstacles.some(([u,v])=>hypot(x-u,z-v)<8))break
- }
- obstacles.push([x,z,1.27+rand()*.49])
- }
- }
- // The outer four districts have denser wooded gullies and open summits.
- for(let [i,o] of obstacles.entries())o.push(i%9===3?'rock':o[1]<0||i%3===2?'fir':'oak')
- for(let i=0;i<156;i++)for(let n=0;n<150;n++){
-  let x=rand()*322-161,z=rand()*274-137,r=1.18+rand()*.59
-  if(abs(x)<114&&abs(z)<98||abs(z)<12||abs(x)<6||depots.some(([a,b])=>hypot(x-a,z-b+4)<15)||prizes.some(([a,b])=>hypot(x-a,z-b)<6)||obstacles.some(([a,b])=>hypot(x-a,z-b)<8))continue
-  obstacles.push([x,z,r,i%5===1?'rock':z<0||i%4===2?'fir':'oak']);break
- }
+function plantHorizon(){
+ seed=horizonSeed
  for(let j of [-1,1])for(let k=0;k<28;k++){
-  tree(scene,k*12-162,j*154,1.1+rand()*.64,true);tree(scene,j*178,k*10-137,1.45,true)
+  const treeSize=1.1+rand()*.64
+  if((k*11+7*j+28)%28<density*.28)tree(scene,k*12-162,j*154,treeSize,true)
+  if((k*13+5*j+28)%28<density*.28)tree(scene,j*178,k*10-137,1.45,true)
  }
 }
 function ridges(){

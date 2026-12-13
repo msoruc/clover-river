@@ -7,25 +7,27 @@ function collectGrass(n){
  let limit=capacity()*36
  if(cargo>=limit)return
  cargo=min(limit,cargo+Math.round(n*(hp(1)<35?.75:1)*(1+(unit===2?.22*up[6]:unit===5?.32*up[5]:0))))
+ if(cargo===limit&&!depots.length){sell();return}
  if(cargo===limit){routeMarket();message('Hopper full • Excess grass is mulched. Follow the arrow.')}
 }
 function routeMarket(){
+ if(!depots.length)return sell()
  waypoint=nearest().slice();persist()
  if(mode==='atlas')showMap()
  else message('Route set • Follow the arrow to the grass market')
 }
 function sell(){
- if(depotDist(nearest())>saleRadius()){routeMarket();return false}
+ if(depots.length&&depotDist(nearest())>saleRadius()){routeMarket();return false}
  if(cargo<36){message('Collect at least 1 L of grass to sell');return false}
  let price=payout()
  cash+=price;cargo%=36
- if(waypoint&&hypot(waypoint[0]-nearest()[0],waypoint[1]-nearest()[1])<1)waypoint=null
+ if(depots.length&&waypoint&&hypot(waypoint[0]-nearest()[0],waypoint[1]-nearest()[1])<1)waypoint=null
  persist();message('Sold '+money(price)+'   •   B   Shop mowers')
  chime(880);setTimeout(()=>chime(1175),100)
  return true
 }
 function tradeHud(){
- let dist=depotDist(nearest()),onPad=dist<=saleRadius(),full=cargo>=capacity()*36
+ let dist=depots.length?depotDist(nearest()):0,onPad=dist<=saleRadius(),full=cargo>=capacity()*36
  $('bank').textContent=money(cash)
  $('load').textContent=litres()+' / '+capacity()+' L'
  $('loadbar').style.width=min(100,100*cargo/(36*capacity()))+'%'
@@ -76,5 +78,5 @@ function upgradeFromDealer(){
 $('buy').onclick=upgradeFromDealer;$('dismiss').onclick=closeDealer
 $('prev').onclick=()=>browse(-1);$('next').onclick=()=>browse(1)
 $('shopLink').onclick=$('shopDoor').onclick=openDealer
-$('sell').onclick=()=>depotDist(nearest())<=saleRadius()?sell():routeMarket()
+$('sell').onclick=()=>!depots.length||depotDist(nearest())<=saleRadius()?sell():routeMarket()
 $('graphics').onchange=e=>{quality=Number(e.target.value);window.faster=!quality;size();persist();e.target.blur()}

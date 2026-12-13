@@ -68,6 +68,7 @@ def source():
     (OUT / 'game.js').write_text(js.replace('__TEXTURES__', '{}'), encoding='utf-8')
     lib = '/*\n' + read('vendor/LICENSE') + '*/\n' + read('vendor/three.js')
     html = read('src/index.html').replace('/*LIB*/', lib)
+    html = html.replace('/*MENU*/', read('src/menu.css'))
     return html.replace('/*GAME*/', js.replace('__TEXTURES__', textures()))
 
 

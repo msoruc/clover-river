@@ -8,7 +8,7 @@ function drainNoise(x,z){
 function buildDrainage(){
  for(let j=1;j<hz-1;j++)for(let i=1;i<hx-1;i++){
   const id=i+j*hx,x=i*.5-W,z=j*.5-H
-  if(abs(z)<6.35)continue
+  if(hasRiver&&abs(z)<6.35)continue
   const grade=hypot(elevation[id-1]-elevation[id+1],elevation[id-hx]-elevation[id+hx])
   const u=x*.86+z*.52,v=z*.86-x*.52
   const basin=drainNoise(u*.235+3.41,v*.316+14.12)*.54+drainNoise(x*.76,z*.83)*.31+drainNoise(u*1.67,v*1.75)*.15
@@ -101,7 +101,7 @@ const rainLanding=`
   pool=smoothstep(-.024,.03,floodLevel(h.z));
   float grass=texture2D(cover,uv).r*(1.-pool);
   point.y=dot(h.xy,vec2(65280.,255.))/1500.+.034+grass*(.12+.14*randomDrop.z);
-  if(abs(point.z)<6.33){
+  if(hasRiver&&abs(point.z)<6.33){
    float pier=min(min(abs(abs(point.x)-36.),abs(abs(point.x)-80.)),abs(point.x));
    pier=min(pier,abs(abs(point.x)-135.));
    point.y=pier<7.2?.042:-.112;
@@ -172,7 +172,7 @@ function placeRain(){
 // Throw fine droplets out from the wheel tracks only where the tires actually meet water.
 function standingWater(x,z){
  const id=snowIndex(x,z)
- if(abs(z)<6.4||puddles<.06||(hasSnow()&&buried(id)))return 0
+ if((hasRiver&&abs(z)<6.4)||puddles<.06||(hasSnow()&&buried(id)))return 0
  const i=clamp(Math.round((x+W)*2),0,hx-1),j=clamp(Math.round((z+H)*2),0,hz-1)
  return smoothStep(-.027,.064,heights[4*(i+j*hx)+2]/255-.815+.231*puddles)
 }

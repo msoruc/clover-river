@@ -1,6 +1,7 @@
 scene
 storage
 state
+layout
 finishes
 sun
 shapes
@@ -28,6 +29,7 @@ play
 market
 garage
 orbit
+menu
 keys
 weather
 winter

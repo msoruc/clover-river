@@ -33,8 +33,8 @@ function step(dt){
  if(!energy)overheated=true
  elapsed+=dt;time=(time+dt*24/cycle)%24
  prizes.forEach(([x,z],i)=>{
- if(!landOpen(x,z)||collected.has(i)||hypot(p.x-x,p.z-z)>reach())return
- collected.add(i);reward('Star found')
+ if(!landOpen(x,z)||collected.has(prizeIDs[i])||hypot(p.x-x,p.z-z)>reach())return
+ collected.add(prizeIDs[i]);reward('Star found')
  })
  if(waypoint&&hypot(p.x-waypoint[0],p.z-waypoint[1])<2.32){waypoint=null;message('Waypoint reached')}
  if(n)finishPlot()
@@ -62,7 +62,7 @@ function draw(dt){
  }
  for(let [i,g] of prizeList.entries()){
   g.rotation.y=clock*1.7+i;g.position.y=altitude(g.position.x,g.position.z)+1.25+.19*sin(clock*3+g.position.x)
-  g.visible=landOpen(...prizes[i])&&!collected.has(i)&&!menu
+  g.visible=landOpen(...prizes[i])&&!collected.has(prizeIDs[i])&&!menu
  if(g.visible){
   let [x,z]=prizes[i],d=hypot(x-p.x,z-p.z),pull=reach()>1.75?clamp((reach()+2.5-d)/2.5,0,1):0
   g.position.x=x+(p.x-x)*pull*.8;g.position.z=z+(p.z-z)*pull*.8
@@ -101,12 +101,13 @@ function draw(dt){
 let bladeView=0,nextHud=0,last=performance.now()
 function frame(t){
  let dt=(t-last)/1000
- if(mode==='play'||dt>=(['pause','options','atlas'].includes(mode)?.08:.031)){draw(clamp(dt,0,.085));last=t}
+ if(mode==='play'||dt>=(['pause','options','atlas','setup'].includes(mode)?.08:.031)){draw(clamp(dt,0,.085));last=t}
  requestAnimationFrame(frame)
 }
 for(let m=0;m<6;m++)machineParts(m);makeGrass();seedField();markPlot();dropStars();fit(unit);initRain();syncSnow(true);
 mower.position.set(saved?.x??legacy.x,0,saved?.z??legacy.z);ensureClear()
-window.faster=!quality;if(!quality)size();syncVolume();state('home')
+window.faster=!quality;if(!quality)size();syncVolume()
+if(freePlay){begin();persist()}else state('home')
 // Older campaigns can already be past the new target when loaded.
 finishPlot()
 requestAnimationFrame(frame)

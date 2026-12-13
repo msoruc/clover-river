@@ -90,7 +90,7 @@ function spreadSnow(count,x,z,rx,rz,s,c){
  let r=hypot(rx,rz),samples=[],sum=0
  for(let j=max(0,Math.floor((z+H-r)*3));j<min(sh,Math.ceil((z+H+r)*3));j++){
   let b=(j+.5)/3-H
-  if(abs(b)<6.12)continue
+  if(hasRiver&&abs(b)<6.12)continue
   for(let i=max(0,Math.floor((x+W-r)*3));i<min(sw,Math.ceil((x+W+r)*3));i++){
    let a=(i+.5)/3-W,dx=a-x,dz=b-z,u=(dx*c-dz*s)/rx,v=(dx*s+dz*c)/rz,id=i+j*sw
    let weight=1-u*u-v*v+.045*sin(a*5.14+b*3.62)+.025*cos(b*11.3-a*3.8)
@@ -102,7 +102,7 @@ function spreadSnow(count,x,z,rx,rz,s,c){
  if(!samples.length){
   // Spill at the nearest bank rather than losing the load off the edge of the world.
   let px=clamp(x,-W+rx,W-rx),pz=clamp(z,-H+rz,H-rz)
-  if(abs(pz)<6.2+rz)pz=(mower.position.z<0?-1:1)*(6.2+rz)
+  if(hasRiver&&abs(pz)<6.2+rz)pz=(mower.position.z<0?-1:1)*(6.2+rz)
   if(hypot(px-x,pz-z)>.01){spreadSnow(count,px,pz,rx,rz,s,c);return}
   stackCell(snowIndex(px,pz),count);return
  }
@@ -143,7 +143,7 @@ function clearSnow(dt,dist){
   let rx=abs(w*cs)+abs(h*sn),rz=abs(w*sn)+abs(h*cs)
   for(let j=max(0,Math.floor((z+H-rz)*3));j<min(sh,Math.ceil((z+H+rz)*3));j++){
    let b=(j+.5)/3-H-z
-   if(abs(b+z)<6.05)continue
+   if(hasRiver&&abs(b+z)<6.05)continue
    for(let i=max(0,Math.floor((x+W-rx)*3));i<min(sw,Math.ceil((x+W+rx)*3));i++){
     let id=j*sw+i
     if(snowMap[id]||(!bankMass[id]&&snowDepth<.015))continue

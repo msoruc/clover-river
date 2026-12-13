@@ -20,7 +20,7 @@ for(let [a,b] of depots){
  barriers.push([a,b-7.6,5.05,2.85],[a+4.54,b-4.16,.19,.19],[a-4.54,b-4.16,.19,.19])
 }
 let edge=-W
-for(let a of bridges.concat(W+7)){
+if(hasRiver)for(let a of bridges.concat(W+7)){
  let end=a-7
  barriers.push([(end+edge)*.5,0,(end-edge)*.5,6.46])
  edge=a+7
@@ -60,7 +60,7 @@ function ensureClear(){
   search:for(let ring=1;ring<=80;ring++){
    for(let i=0;i<40;i++){
     let x=p.x+sin(i*pi/20)*.25*ring,z=p.z+cos(i*pi/20)*.25*ring
-    if(abs(p.z)>6&&p.z*z<0)continue
+    if(hasRiver&&abs(p.z)>6&&p.z*z<0)continue
     if(clearPose(x,z,yaw,boxes)){p.set(x,0,z);break search}
    }
   }

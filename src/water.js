@@ -59,10 +59,11 @@ fragmentShader:`uniform float uTime,uNight,live,rain,haze;uniform sampler2D refl
  #include <colorspace_fragment>
  }`})
 const water=new T.Mesh(new T.PlaneGeometry(365,12.5,455,38),lakeM)
-water.rotation.x=-pi/2;water.position.y=surface;scene.add(water)
+water.visible=hasRiver;water.rotation.x=-pi/2;water.position.y=surface;scene.add(water)
 const aim=new T.Vector3(),axisY=new T.Vector3(0,1,0)
 let lastWater=-20
 function riverPass(){
+ if(!hasRiver)return
  lakeU.uTime.value=clock;lakeU.uNight.value=night;lakeU.uSun.value.copy(sun.position).sub(sun.target.position).normalize()
  lakeU.live.value=quality&&abs(camera.position.z)<37&&(camera.position.z*camera.getWorldDirection(aim).z<0||abs(camera.position.z)<13)?1:0
  if(!lakeU.live.value)return
@@ -95,7 +96,7 @@ function roughen(m,strength){
   diffuseColor.rgb*=mix(.68,1.,smoothstep(0.,1.,terrainP.y));`)
  }
 }
-roughen(world.children[0].material,.61)
+if(world.children.length)roughen(world.children[0].material,.61)
 const marketLamp=new T.SpotLight(0xffddab,0,16,.88,.67,1.65)
 scene.add(marketLamp,marketLamp.target)
 function marketLighting(p,dx,dz,L){

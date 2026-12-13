@@ -11,7 +11,7 @@ function dropStars(){
  }
 }
 function nowArea(){return stage}
-function percent(j){return Math.floor(100*done[j]/zoneSize[j])}
+function percent(j){return zoneSize[j]?Math.floor(100*done[j]/zoneSize[j]):0}
 function reward(info){
  earned++;dirty=true;energy=min(100,energy+30);chime(704);setTimeout(()=>chime(940),110)
  message(info+'　+1 ★　·　U to upgrade')
@@ -36,7 +36,7 @@ function mow(){
  }
  if(!n)return 0
  collectGrass(n)
- for(let j=0;j<yards.length;j++)for(let v of thresholds)if(previous[j]*100<zoneSize[j]*v&&done[j]*100>=zoneSize[j]*v)reward(yards[j]+'  '+v+'%')
+ for(let j=0;j<yards.length;j++)for(let v of thresholds)if(previous[j]*100<zoneSize[j]*v&&done[j]*100>=zoneSize[j]*v)reward((freePlay?'Free Play':yards[j])+'  '+v+'%')
  for(let k=0;k<min(n,2);k++){
   let b=flakes[next++%flakes.length],v=1+rand()*2.5
   let xx=x+cs*(q[1]-.15),zz=z-sn*(q[1]-.15);b.visible=true;b.position.set(xx,altitude(xx,zz)+.34,zz)
@@ -46,11 +46,11 @@ function mow(){
 }
 function hud(){
  let j=nowArea(),pct=percent(j)
- $('yard').textContent=(j+1)+' / '+plots.length+'   '+yards[j]
+ $('yard').textContent=freePlay?'Free Play  ·  '+density+'% assets':(j+1)+' / '+plots.length+'   '+yards[j]
  $('val').textContent=pct+'%'
- $('targetPct').textContent=won?'':' / '+clearPercent+'%'
+ $('targetPct').textContent=won||freePlay?'':' / '+clearPercent+'%'
  $('fill').style.width=min(100,100*done[j]/cutTarget(j))+'%'
- $('goal').textContent=won?'Complete':Math.ceil(max(0,cutTarget(j)-done[j])/36).toLocaleString('en-US')+' m² left'
+ $('goal').textContent=won||freePlay&&count===total?'Complete':Math.ceil(max(0,cutTarget(j)-done[j])/36).toLocaleString('en-US')+' m² left'
  $('stars').textContent='★ '+balance()
  $('wxLabel').textContent=weatherName();$('watch').textContent=(flakeRate>.04?'❄  ':rainfall>.1?'☂  ':cloudiness>.48?'☁  ':night>.5?'☾  ':'☀  ')+labelTime()
  $('alt').textContent=Math.round(mower.position.y)+' m  ·  '+(Math.round(100*incline(mower.position.x,mower.position.z,yaw)))+'% grade';$('session').textContent='Drive time  '+Math.floor(elapsed/60)+':'+String(Math.floor(elapsed%60)).padStart(2,'0')
@@ -72,7 +72,7 @@ function drawMap(c,large){
  c.fillStyle='#3caac6';c.fillRect(0,0,N,Z);c.drawImage(map,0,0);if(snowDepth>0){c.save();c.globalAlpha=snowDepth;c.drawImage(snowSheet,0,0,N,Z);c.restore()}
  if(bankCells.size)c.drawImage(bankSheet,0,0,N,Z)
  c.save();c.translate(N/2,Z/2);c.scale(R,R)
- for(let x of bridges){c.fillStyle='#e9bc81';c.fillRect(x-7,-6.25,14,12.5)}
+ if(hasRiver)for(let x of bridges){c.fillStyle='#e9bc81';c.fillRect(x-7,-6.25,14,12.5)}
  for(let [x,z,r,spread,name] of peaks){
  c.lineWidth=.46;c.strokeStyle='#fff6c466'
  for(let j=1;j<4;j++){c.beginPath();c.arc(x,z,j*spread*.21,0,pi*2);c.stroke()}
@@ -82,7 +82,7 @@ function drawMap(c,large){
  c.fillStyle=kind==='rock'?'#777666':'#164a3c';c.beginPath();c.arc(x,z,r+.18,0,pi*2);c.fill()
  }
  for(let i=0;i<prizes.length;i++){
- if(collected.has(i)||!landOpen(...prizes[i]))continue
+ if(collected.has(prizeIDs[i])||!landOpen(...prizes[i]))continue
  let [x,z]=prizes[i];c.beginPath()
  for(let j=0;j<10;j++){let a=j*pi/5,r=(j%2?.51:1)*(large?3.1:4.4/scale);c.lineTo(x+sin(a)*r,z-cos(a)*r)}
  c.closePath();c.strokeStyle='#825a12';c.lineWidth=.59;c.stroke();c.fillStyle='#ffdb41';c.fill()
@@ -113,16 +113,16 @@ $('summitPin').onchange=e=>{
 }
 function showMap(){
  drawMap($('bigMap').getContext('2d'),true)
- $('mapTitle').textContent='Stage '+(stage+1)+' / '+plots.length
- $('regions').innerHTML=plots.map(([w,n,s,name,desc],i)=>'<div class="item"><div class="flex between"><b>'+name+'</b><span>'+(i>stage?'Locked':percent(i)+'%')+'</span></div><div class="track"><div style="width:'+percent(i)+'%"></div></div></div>').join('')
- $('pinHelp').textContent=plots[stage][4]+'. Gold marks the boundary. Light green is cut. '+(won?'Valley cleared.':'Mow '+clearPercent+'% to advance.')+' Click to mark a spot.'
+ $('mapTitle').textContent=freePlay?'Free Play':'Stage '+(stage+1)+' / '+plots.length
+ $('regions').innerHTML=freePlay?'<div class="item">'+density+'% assets　·　'+percent(stage)+'% cut</div>':plots.map(([w,n,s,name,desc],i)=>'<div class="item"><div class="flex between"><b>'+name+'</b><span>'+(i>stage?'Locked':percent(i)+'%')+'</span></div><div class="track"><div style="width:'+percent(i)+'%"></div></div></div>').join('')
+ $('pinHelp').textContent=freePlay?'The whole valley is open. Light green shows cut grass. Click to mark a spot.':plots[stage][4]+'. Gold marks the boundary. Light green is cut. '+(won?'Valley cleared.':'Mow '+clearPercent+'% to advance.')+' Click to mark a spot.'
  $('clearPin').hidden=!waypoint
  $('summitPin').value=String(peaks.findIndex(([x,z])=>waypoint&&waypoint[0]===x&&waypoint[1]===z))
 }
 function message(t){$('toast').hidden=false;$('toast').textContent=t;timer=2.6}
 function titles(){
  $('status').innerHTML='Stage '+(stage+1)+' / '+plots.length+'　·　'+yards[stage]+'<br>'+percent(stage)+'% cleared　·　'+labelTime()
- $('go').textContent=elapsed?'Continue　↵':'Start mowing　↵'
+ $('go').textContent=elapsed?'Continue':'Start campaign'
  $('starsTotal').innerHTML='<b>★</b>　'+balance()+'　 ·　'+money(cash)
 }
 let equipmentTab=0
@@ -177,7 +177,8 @@ function state(s){
  mode=s;menuAudio();keys={};nextHud=0;nextMap=0;$('toast').hidden=true
  for(let id of ['home','garage','workshop','atlas','locker'])$(id).hidden=s!==id
  $('hud').hidden=s!=='play'
- $('overlay').hidden=!['done','pause','options'].includes(s)
+ $('overlay').hidden=!['done','pause','options','setup'].includes(s)
+ $('playMenu').hidden=s==='setup';$('freeMenu').hidden=s!=='setup'
  if(s==='home')titles();$('dealer').hidden=s!=='dealer'
  if(s==='dealer')showOffer()
  if(s==='atlas')showMap()
@@ -186,31 +187,27 @@ function state(s){
  if(s==='workshop'){
   equipmentTab=up.slice(0,7).every((v,j)=>v===bounds[j])?2:0;workshop();$('return').textContent=returnTo==='play'?'Resume　↵':'Back　↵'
  }
- if(!$('overlay').hidden){
-  $('weather').value=climate;$('graphics').value=quality;let end=s==='done',opt=s==='options'
-  $('caption').textContent='Clover River Highlands 8  /  Season '+round
-  $('result').textContent=opt?'Game settings':end?'Valley cleared!':'Paused'
-  $('detail').textContent=end?'You cleared all seven stages. Explore the whole valley or start another campaign with your equipment and earnings.':'Mow '+clearPercent+'% to clear a stage. The remaining edges are trimmed automatically and stay cut. Press G to find uncut grass.'
-  $('again').textContent=opt?'Back　↵':'Resume　↵';$('leave').hidden=opt;$('refresh').hidden=!won||opt
-  for(let id of ['help','soundControls','credit','cycleline'])$(id).hidden=end
-  $('cycle').value=cycle;$('dawn').hidden=end||opt||time>=7&&time<18
- }
+ if(!$('overlay').hidden&&s!=='setup')renderMenu(s)
 }
 function begin(){
  if(mode==='locker'){closeLocker();return}
  if(mode==='garage'){state('workshop');return}
+ if(mode==='setup'){enterField();return}
  if(mode==='options'){state('home');return}
  if(mode==='workshop'&&returnTo!=='play'){state(returnTo);return}
  if(mode==='play')return
  let fresh=mode==='home'||mode==='done'||!engineStarted
  state('play');playEngine(fresh);camYaw=yaw
- if(fresh)message(snowing?'X   Fit plow    ·    V   Leave a pile    ·    T   Fold in':'G   Find grass　·　Tab   Map　·　I   Hide dashboard　·　P   Help')
+ if(fresh)message(snowing?'X   Fit plow    ·    V   Leave a pile    ·    T   Fold in':'G   Find grass　·　Tab   Map　·　I   Hide dashboard　·　P   Pause')
 }
-function home(){fit(unit);state('home')}
+function home(){
+ if(freePlay){switchField(null);return}
+ fit(unit);state('home')
+}
 function refield(){
- if(!won)return
- stage=0;round++;won=false;collected.clear();bits.fill(0);seedField();markPlot();mower.position.set(homeX,0,homeZ);yaw=camYaw=0;ensureClear();tread=0;tireMarks.count=0;waypoint=null
- persist();begin();message('Season '+round+'   ·   Fresh lawns and stars')
+ if(!won&&!freePlay)return
+ stage=freePlay?lastStage:0;round++;won=false;collected.clear();bits.fill(0);seedField();markPlot();mower.position.set(homeX,0,homeZ);yaw=camYaw=0;ensureClear();tread=0;tireMarks.count=0;waypoint=null
+ persist();begin();message(freePlay?'Free Play   ·   Fresh grass':'Season '+round+'   ·   Fresh lawns and stars')
 }
 
 function toggleDash(){
