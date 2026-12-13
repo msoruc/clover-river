@@ -1,0 +1,31 @@
+{
+  "mapV": 3,
+  "stage": 0,
+  "found": [],
+  "cash": 0,
+  "cargo": 0,
+  "unit": 0,
+  "owned": [
+    0
+  ],
+  "quality": 1,
+  "elapsed": 0,
+  "time": 9.6,
+  "cycle": 480,
+  "climate": 0,
+  "earned": 0,
+  "spent": 0,
+  "round": 1,
+  "x": -6.6,
+  "z": 31,
+  "yaw": 0,
+  "won": false,
+  "finishes": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ]
+}

@@ -1,0 +1,50 @@
+name: Publish Clover River
+on:
+  push:
+    branches: [main]
+    paths:
+      - VERSION
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clover-release-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the offline and Mac editions
+        run: python3 build.py --mac
+      - name: Test campaign, save and unlock logic
+        run: node tests/campaign.js
+      - name: Verify both downloads
+        run: |
+          unzip -tq dist/Clover-River-Offline.zip
+          ditto -x -k dist/Clover-River-Mac.zip "$RUNNER_TEMP/check"
+          codesign --verify --strict --deep "$RUNNER_TEMP/check/Clover River Highlands 8.app"
+          (cd dist && shasum -a 256 *.zip > SHA256SUMS.txt)
+      - name: Create a versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(cat VERSION)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists. Bump VERSION for new builds."
+            exit 0
+          fi
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Clover River $version" \
+            --notes-file RELEASE.md dist/Clover-River-Mac.zip dist/Clover-River-Offline.zip dist/SHA256SUMS.txt

@@ -1,0 +1,431 @@
+<!doctype html><html lang="en"><head><meta charset=utf-8><title>Clover River Highlands 8</title>
+<style>
+*{box-sizing:border-box;user-select:none}body{margin:0;overflow:hidden;background:#86cbe3;color:#fffdf2;font:650 16px/1.25 "Avenir Next",Helvetica,sans-serif;--lime:#dcff57;--night:#0c2924;--gold:#ffcf55}canvas{display:block}#ui{position:absolute;inset:0;pointer-events:none}button,input{pointer-events:auto;cursor:pointer}button{color:inherit;font:inherit;background:none;border:0;padding:0;transition:transform .18s,background .2s}button:hover{transform:translateY(-2px)}button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid white} [hidden]{display:none!important}
+#home{position:absolute;inset:0;background:linear-gradient(90deg,#061f21ed 0,#06201ece 15%,#0c2c2361 37%,transparent 61%),linear-gradient(0deg,#07231c66,transparent 21%);padding-left:6.3vw;display:flex;flex-direction:column;justify-content:center}
+#logo{margin:0 0 6.5vh -.4vw;letter-spacing:-.051em;font-weight:1000;font-size:min(10.2vw,15vh);line-height:.78;transform:rotate(-5deg) skew(-9deg);transform-origin:left;color:#ffffeb;text-shadow:0 .055em 0 #18402e,0 .075em 0 #143529,0 .10em .18em #001a1a8c;-webkit-text-stroke:.022em #ffffeb}
+#logo span{display:block;padding-left:.57em;color:var(--lime);font-size:1.19em;-webkit-text-stroke:.022em var(--lime)}
+#logo svg{vertical-align:top;width:.6em;height:.6em;margin-left:.13em;transform:rotate(24deg);fill:var(--lime);filter:drop-shadow(0 4px 0 #143529)}
+.flex{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.pill,.card{background:#0b2926e8;box-shadow:0 4px 20px #06150c26,inset 0 1px #ffffff26;border-radius:17px}.pill{padding:10px 16px;border-radius:22px}.pill:hover,.ghost:hover{background:#21473c}
+#chooser{width:clamp(260px,30vw,380px);margin-bottom:3.6vh}
+.label{font-size:12px;letter-spacing:.16em;font-weight:800;text-transform:uppercase;color:#d2e5ca}#levelName{font-weight:850;font-size:clamp(19px,2.2vw,34px);margin:8px 0}#levelNote{color:#eff3db;font-size:14px}
+.arr{border-radius:50%;width:34px;height:34px;background:#ffffff25;text-align:center;font:bold 23px/30px Helvetica}.arr:hover{background:#ffffff55}
+.cta,.ghost{font-size:17px;font-weight:850;padding:15px 23px;border-radius:14px} .cta{color:#132c24;background:var(--lime);box-shadow:0 4px 0 #9ebd33,0 8px 24px #11251440}.cta:hover{background:#eeff98}.ghost{background:#10352edb;box-shadow:inset 0 0 0 1px #ffffff42}
+#go{min-width:165px}.hotkey{background:#00160519;font-size:14px;border-radius:5px;display:inline-block;padding:1px 5px;margin-left:12px}
+#settings{position:absolute;right:3vw;top:4vh}#starsTotal{position:absolute;right:3vw;bottom:4vh}#starsTotal b,#stars{color:var(--gold)}
+#hud{position:absolute;inset:0}.card{padding:15px 20px}
+header{position:absolute;top:3.2vh;left:2.4vw;right:2.4vw;display:flex;justify-content:space-between;align-items:flex-start}
+#progress{width:clamp(218px,23vw,300px)}#val,#timer,#km{font-weight:900;font-size:30px;letter-spacing:-.045em;font-variant-numeric:tabular-nums}#stars{letter-spacing:2px;font-size:19px;margin-top:2px}#goal{font-size:12px;color:#d5e7d5}
+.track{background:#ffffff2c;height:7px;border-radius:8px;margin-top:5px;overflow:hidden}.track div{height:100%;background:var(--lime);transition:width .14s}
+#speed{position:absolute;bottom:3.5vh;left:2.4vw;width:152px}#speed .label{font-size:10px}#power{color:var(--lime);font-size:12px;letter-spacing:1px}#energy{width:100%}
+#mini{position:absolute;right:2.4vw;bottom:3.5vh;width:clamp(104px,12vw,154px);border:5px solid #102f28;border-radius:15px;background:#a5db66;box-shadow:0 6px 25px #07140850}
+#hint,#toast{position:absolute;left:50%;transform:translateX(-50%);bottom:3.5vh;white-space:nowrap;font-size:13px}#toast{bottom:auto;top:13%;color:var(--lime);font-size:16px}
+#overlay{position:absolute;inset:0;background:#01151266;display:grid;place-items:center;backdrop-filter:blur(6px)}#dialog{background:#0b2926f7;width:min(480px,86vw);padding:30px;text-align:center;border-radius:26px}
+h2{font-size:36px;letter-spacing:-1px;margin:8px 0}p{margin:8px 0 20px;color:#d6e5d6;font-weight:500}
+#actions{justify-content:center;margin-top:19px}#help{font-size:14px;text-align:left;line-height:1.85;color:#d5e8dc}#help b{color:white;display:inline-block;width:135px}
+#mix{accent-color:var(--lime);width:135px}#soundControls{font-size:14px;border-top:1px solid #ffffff26;padding-top:13px;margin-top:14px}
+#credit{color:#c3d8cf;font-size:11px;font-weight:500;line-height:1.45;margin-top:18px}#credit a{color:inherit;pointer-events:auto}#again{min-width:140px}
+#garage{position:absolute;left:5.5vw;top:50%;transform:translateY(-50%);width:min(365px,41vw);padding:24px}#garage h2{margin:5px 0 12px}#swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.chip{height:52px;border-radius:12px;box-shadow:inset 0 -6px #0002;border:3px solid transparent;font-size:14px;text-shadow:0 1px 4px #000}.chip.sel{border-color:white}.chip.locked{opacity:.65}#paintNote{font-size:14px;min-height:40px}
+@media(max-width:1050px){#hint{font-size:11px}#chooser{margin-bottom:3vh}.cta,.ghost{font-size:15px;padding:12px 17px}#go{min-width:137px}#dialog{zoom:.9}}
+@media(max-height:590px),(max-width:850px){#dialog{zoom:.79}#hint{display:none}#progress,#speed,#settings,#starsTotal,header>.card{zoom:.84}#garage{zoom:.88}#chooser{width:265px}}
+#valley{margin-bottom:4.6vh}#valley h2{font-size:clamp(24px,2.8vw,48px);margin-bottom:7px}#valley p{font-size:14px;line-height:1.6;color:#f5f8df;margin:0}#valley .label{color:var(--lime)}
+#mini{width:clamp(160px,18vw,239px);border-radius:14px;cursor:pointer;pointer-events:auto}
+#timeline{position:absolute;top:3.2vh;left:50%;transform:translateX(-50%);text-align:center;padding:10px 19px;line-height:1.3}
+#watch{font-size:19px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+#timeline small{font-size:11px;font-weight:600;color:#deebd7}
+#stars{color:var(--gold);font-size:24px;line-height:1;letter-spacing:0}#funds{padding:13px 18px;min-width:125px;text-align:center}#funds .label{font-size:10px;margin-top:7px;color:var(--lime)}
+#hint{font-size:12px;left:47%}
+#toast{top:21%;font-size:14px}#goal{letter-spacing:0;color:#ffdf7b}
+#atlas{position:absolute;inset:0;display:grid;place-items:center;background:#071f1cd9;backdrop-filter:blur(5px)}
+#atlasBox{width:min(90vw,141vh);display:grid;grid-template-columns:1.75fr 1fr;align-items:center;padding:22px;gap:2vw;background:#082421fa;border-radius:24px}
+#bigMap{width:100%;cursor:crosshair;border-radius:12px;pointer-events:auto;border:1px solid #efffc96b}
+#atlasBox .item{margin:11px 0 15px;font-size:14px}#atlasBox p{font-size:13px;line-height:1.6;margin-bottom:14px}
+#atlasBox .track{height:5px}#atlasBox .track div{background:#d2fc5d}
+#mapTitle{font-size:clamp(23px,2.5vw,38px);margin:6px 0 0}
+#workshop{position:absolute;left:4.3vw;top:50%;transform:translateY(-50%);width:clamp(350px,40vw,490px);padding:25px;background:#092723f5;max-height:95vh;overflow:auto;pointer-events:auto}
+#workshop h2{font-size:30px;margin:5px 0 11px}#credits{color:var(--gold);font-size:22px}#workshop p{font-size:13px;margin:0 0 10px;color:#e0eadf;line-height:1.45}
+#rows{margin-bottom:14px}
+.up{padding:13px 0;border-top:1px solid #ffffff30}
+.up b{font-size:16px;display:block}.up small{color:#d6e6cf;font-size:13px;font-variant-numeric:tabular-nums}
+.up button{font-size:15px;font-weight:900;background:var(--lime);color:#0c271a;border-radius:10px;padding:10px 12px;min-width:79px}
+.up button:disabled{color:#f6e997;background:#28473d;cursor:default;transform:none}
+.lv{font-size:12px;color:var(--lime);letter-spacing:3px;padding-left:10px}
+#workshop .cta,#workshop .ghost,#atlasBox button,#dialog .cta,#dialog .ghost{padding:12px 18px;font-size:15px}
+#compass{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);padding:8px 14px;font-size:14px;background:#123642dd;color:#f0f9ff}
+#point{display:inline-block;color:#59ecff;font-size:19px;line-height:1;margin-right:9px}
+#engineVoice,#cycle{background:#1f473a;font:inherit;color:#efffe1;padding:6px;border:1px solid #ffffff26;border-radius:8px;pointer-events:auto}
+#cycleline{font-size:14px;margin-top:10px}
+#dialog{max-height:96vh;overflow:auto;pointer-events:auto;padding:24px}
+#dialog h2{font-size:30px}#dialog p{font-size:14px;margin-bottom:10px}#help{line-height:1.65}
+#credit{margin-top:13px}
+#dialog #actions{flex-wrap:wrap}#progress .label{font-size:11px}
+#gearHint{display:block;margin:12px 0;color:#ffd978;font-size:13px}
+#cycleline button{padding:7px 10px;background:#235147;border-radius:10px}
+@media(max-width:1060px){#hint{font-size:10px}#atlasBox .item{margin:6px 0 10px}#timeline{zoom:.84}}
+@media(max-height:600px){#workshop{zoom:.82;max-height:115vh}#atlasBox{zoom:.84;width:min(95vw,139vh)}#atlasBox p{margin-bottom:6px}#dialog{max-height:118vh}#valley h2{font-size:24px}}
+#economy{position:absolute;left:2.4vw;top:calc(3.2vh + 119px);padding:12px 16px;width:186px}
+#bank{font-size:21px;letter-spacing:-.5px;color:#ffe49c}#load{font-size:12px}#sell,#shopLink{font-size:12px;display:block;margin-top:9px;text-align:left;color:#c9e7dc}#sell.here{color:var(--lime);font-size:14px}
+#dealer{pointer-events:auto;position:absolute;left:4.9vw;top:50%;transform:translateY(-50%);width:clamp(320px,36vw,415px);padding:24px;background:#09241ff7;max-height:96vh;overflow:auto}
+#dealer h2{font-size:32px;letter-spacing:-1px;line-height:1.05}#kind{font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:24px 0 7px;color:#c7dcaf}
+#wallet{font-size:22px;color:#ffde78;font-weight:900}#dealer p{font-size:14px;line-height:1.45;min-height:40px;margin:8px 0 15px}
+#specs{margin-bottom:16px}#specs>div{padding:10px 0;border-top:1px solid #ffffff24;font-size:15px}#specs b{color:var(--lime)}
+#buy:disabled{background:#4a665b;color:#e5efec;box-shadow:none;cursor:default}#buy,#dismiss{padding:12px 17px;font-size:15px}#dealNote{min-height:40px;font-size:13px;color:#ffdc82}
+#videoLine{font-size:14px;margin-top:8px}#graphics{color:white;pointer-events:auto;padding:6px 10px;border-radius:8px;border:1px solid #ffffff32;font:inherit;background:#234a3f}
+#shopDoor{display:block;margin-top:20px;background:#102e26bd;border:1px solid #ffffff42;padding:10px 17px;border-radius:14px;width:fit-content;font-size:14px}
+#atlasBox .item{font-size:13px;margin:10px 0}#atlasBox .track{height:4px;margin-top:3px}
+#mapTitle{font-size:26px}#atlasBox{max-height:95vh;overflow:auto;pointer-events:auto}
+#regions{display:grid;grid-template-columns:1fr;gap:0}#help{font-size:13px}#dialog{padding:19px}
+@media(max-height:650px){#dealer{zoom:.8;max-height:113vh}#atlasBox .item{margin:6px 0}#atlasBox{max-height:113vh}#economy{zoom:.84;top:calc(3vh + 118px)}#dialog{zoom:.75;max-height:125vh}}
+@media(max-width:850px){#economy{zoom:.81}}
+:root body{--lime:#d2ef96;--gold:#ffce72;font-family:"Helvetica Neue",Helvetica,sans-serif}
+#logo{transform:none;letter-spacing:-.055em;line-height:.92;font-size:clamp(68px,8.3vw,118px);font-weight:850;text-shadow:0 8px 36px #15271844;-webkit-text-stroke:0;margin:0 0 4vh -.35vw}
+#logo i{color:var(--lime);font-size:.31em;letter-spacing:.02em;vertical-align:top;line-height:1.74;margin-left:10px}
+.card,#dialog,#workshop,#dealer{border-radius:15px;background-color:#102320f2;border-color:#d3e0c333}
+#valley .label,.sectionLabel{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:750;margin-bottom:9px}
+#weather{font:inherit;padding:5px 10px;color:white;background:#234a3f;pointer-events:auto;border:1px solid #ffffff35;border-radius:8px}
+#weatherLine{font-size:14px;margin-top:7px}
+#wxLabel{display:block;letter-spacing:.02em;color:var(--lime);font-size:12px;font-weight:600;margin-top:4px}
+#workshop{padding:20px 23px;width:clamp(410px,40vw,495px)}#workshop h2{margin-bottom:5px}
+#credits{font-size:18px}.up{padding:8px 0}.up b{font-size:14px}.up small{font-size:12px}#rows{margin-bottom:9px}
+.up button{padding:9px 7px;border-radius:8px;font-size:13px;min-width:64px}.up .star{background:#ffdb8a;min-width:51px}.up button:disabled{background:#ffffff14;color:#adbaad}
+.lv{font-weight:400;font-size:10px;margin-left:7px;color:var(--gold);letter-spacing:1.5px}.pay{gap:6px}.sectionLabel{margin:12px 0 8px}
+#dialog{pointer-events:auto;overflow:auto;max-height:95vh}#dialog h2{font-size:29px}#dialog p{margin:8px 0}
+#workshop .cta,#workshop .ghost{padding:11px 21px;font-size:14px}#gearHint{font-size:12px}
+@media(max-height:690px){#workshop,#dialog{zoom:.87;max-height:109vh}}
+@media(max-width:880px),(max-height:550px){#workshop,#dealer,#dialog{zoom:.76;max-height:124vh}}
+#soundControls{display:grid;grid-template-columns:77px minmax(68px,1fr) 42px 80px;align-items:center;gap:5px 10px;text-align:left;padding-top:8px;margin-top:8px}
+#soundControls input{width:100%;accent-color:var(--lime);margin:0}#quiet{grid-column:4;grid-row:1/3;text-align:center;padding:9px 7px}
+#dealerSound{margin:13px 0 6px;gap:5px}#dealerSound #kind{margin:0;font-size:10px;letter-spacing:1.2px}
+#listen{background:#ffffff10;border:1px solid #ffffff3a;border-radius:8px;font-size:12px;padding:8px 10px;white-space:nowrap;color:var(--lime)}
+#listen:hover{background:#ffffff22}#credit{margin-top:11px}#actions{margin-top:12px}#help{line-height:1.53}
+#alt{display:block;margin-top:2px}#rows{max-height:58vh;overflow-y:auto;padding-right:5px;scrollbar-width:thin;scrollbar-color:#92a995 transparent}#workshop{width:clamp(416px,41vw,503px)}#regions{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}#atlasBox .item{font-size:12px;margin:5px 0}#atlasBox{grid-template-columns:1.45fr 1fr}#atlasBox .item .flex{gap:5px}#atlasBox .item .flex b{max-width:95px}#dealer #dealNote{margin:5px 0 14px;min-height:30px}#logo i{font-size:.24em}
+#groups{display:flex;gap:5px;background:#03161596;border-radius:9px;padding:4px;margin:10px 0 13px}#groups button{flex:1;font-size:13px;padding:9px 3px;background:none;color:#d3e2d0;border-radius:7px}#groups button.chosen{color:#10251f;background:#cbe5a5}#summitPin{border:1px solid #ffffff35;border-radius:9px;background:#214339;font:inherit;font-size:13px;color:white;padding:8px;width:100%;margin-top:10px;pointer-events:auto}
+#workshop .sectionLabel{font-size:10px}#atlasBox #regions{column-gap:14px}#atlasBox .item{font-size:11px;line-height:1.2}#mapTitle{font-size:22px}
+#logo i{font-size:.21em;display:block;letter-spacing:.22em;margin:.58em 0 0 .15em}#logo{font-size:clamp(66px,7.9vw,119px);margin-bottom:3vh}
+#dash{position:absolute;top:3.2vh;left:53.8%;transform:translateX(-50%);display:flex;align-items:flex-start;gap:9px;white-space:nowrap}
+#dash #timeline{position:static;transform:none;min-width:117px;padding:9px 12px;zoom:1}
+#watch{font-size:16px}#wxLabel{font-size:11px;margin:1px 0}#session,#alt{font-variant-numeric:tabular-nums}
+#receiver{width:290px;pointer-events:auto;padding:10px 11px;box-shadow:0 5px 20px #09191339,inset 0 1px #fff2}
+#consoleBar,#tuneRow,.vu{display:flex;align-items:center}
+#consoleBar{gap:5px}#tuneRow{gap:7px;font-weight:780;font-size:14px;color:#fffeee}
+#openList{flex:1;text-align:left;min-width:0;padding:2px 3px}
+#tuneTitle{display:block;max-width:169px;overflow:hidden;text-overflow:ellipsis;color:#d3e4d8;font-size:11.5px;margin-top:4px;font-weight:500}
+#band{font-size:10px;letter-spacing:.045em;color:color-mix(in srgb,currentColor 24%,#ffcb7a);font-weight:850;font-variant-numeric:tabular-nums}
+#fmPower,.scan{display:grid;place-items:center;width:29px;height:30px;line-height:1;border-radius:9px;background:#ffffff0d}
+.scan{font-size:23px;font-weight:500;color:#f3f7e9}
+#fmPower:hover,.scan:hover{background:#ffffff27}
+.vu{height:13px;gap:2px;align-items:end}
+.vu i{width:2px;height:2px;background:#cdeb9e}
+.active .vu i{animation:level .78s alternate infinite ease-in-out}
+.active .vu i:nth-child(2){animation-delay:-.52s}.active .vu i:nth-child(3){animation-delay:-.31s}.active .vu i:nth-child(4){animation-delay:-.93s}
+@keyframes level{0%{height:3px}44%{height:10px}75%{height:5px}100%{height:13px}}
+#stationList{border-top:1px solid #ffffff2a;margin:10px 2px 0;padding:11px 3px 3px;font-size:12px;color:#eaf1de}
+#stationList .label{font-size:10px}#skipSong{font-size:12px;color:var(--lime)}
+#stationButtons{margin:9px 0}
+#stationButtons button{display:grid;align-items:center;gap:9px;grid-template-columns:40px 1fr auto;border-radius:8px;width:100%;text-align:left;padding:9px 8px}
+#stationButtons b{color:var(--tint);font-variant-numeric:tabular-nums}#stationButtons strong{font-size:13px}#stationButtons span{font-size:11px;color:#ced8ca}
+#stationButtons .selected{background:#f4ffe617;box-shadow:inset 2px 0 var(--tint)}#stationButtons button:hover{background:#fff2}
+#fmVolume{width:72%;accent-color:var(--lime)}
+#themeButton{position:absolute;left:6.3vw;bottom:4.9vh;font-weight:600;font-size:12px;color:#e7f1d7;letter-spacing:.025em;padding:6px 0}
+#quiet{grid-row:1/3}#soundControls input{accent-color:#cbed89}
+#checkup{display:block;width:100%;border-top:1px solid #ffffff32;padding-top:10px;margin-top:11px;text-align:left;font-size:12px}
+#checkup .track{height:4px}#maintLabel{font-weight:650}#checkup span>span:first-child{color:#f2f6e5}#healthPct{font-variant-numeric:tabular-nums}
+#keyH{font-size:10px;letter-spacing:.09em;color:var(--lime);margin-right:4px}
+#checkup:hover #maintLabel{color:var(--lime)}
+#healthFill{height:100%}
+#service{margin:8px 0 16px}#serviceRows{margin-bottom:10px}
+.serviceRow{display:grid;grid-template-columns:1fr 112px;gap:24px;align-items:center;border-top:1px solid #ffffff21;padding:12px 0}
+.serviceRow b{font-size:15px} .serviceRow small{font-size:11px;color:#d4dfd0;display:block;margin-top:6px;font-weight:500}
+.serviceRow .track{height:5px}.serviceRow button,#service .flex>button,#allParts,#patchKit{font-size:13px;border-radius:9px;padding:11px 10px;background:#ffcf78;color:#203025;font-weight:750}
+.serviceRow button:disabled,#service #allParts:disabled{background:#ffffff0c;color:#c2d1ba;cursor:default}
+#service #allParts,#service #patchKit{width:100%;padding:12px 8px;font-size:14px}#service #patchKit{margin-top:5px;background:#bfdf9f}
+#groups button{font-size:12px}
+#damageFx{position:absolute;inset:0;box-shadow:inset 0 0 74px 10px #f0663277;pointer-events:none;opacity:0}
+#toast{pointer-events:none}#dash{z-index:2}
+@media(max-width:1080px){#dash{zoom:.91;left:55%}#themeButton{bottom:3vh}}
+@media(max-width:905px){#dash{zoom:.81;left:55%}#timeline #session{display:none}#themeButton{bottom:1.6vh}}
+@media(max-height:610px){#themeButton{bottom:2vh}#dash{zoom:.79}#speed{zoom:.79}#economy{zoom:.76}#gearHint{font-size:11px}#checkup{margin-top:7px;padding-top:7px}}
+
+#driverHome{position:absolute;right:3vw;top:calc(4vh + 54px);background:#183332ee;color:#c8efac}
+#homeTunes{display:flex;align-items:center;gap:9px;position:absolute;bottom:4vh;left:6.3vw}
+#homeTunes button{font-size:20px;line-height:1;color:#edffde;width:29px;height:29px;border-radius:50%;background:#072a26c9}
+#homeTunes #themeButton{border-radius:20px;font-size:12px;position:static;width:auto;padding:0 12px}
+#winterBar{position:absolute;left:2.4vw;top:calc(3.2vh + 240px);width:186px;padding:12px 15px;pointer-events:auto;color:#ddf3ff}
+#winterBar strong{display:block;font-size:15px}#winterPath{display:block;font-size:12px;margin:3px 0 9px;color:#bddae6}
+#swapTool{display:block;border-radius:8px;background:#c4ebfa;color:#122b37;font-size:13px;font-weight:750;padding:9px 6px;width:100%}
+#garage{width:clamp(330px,38vw,422px);max-height:94vh;overflow:auto;background:#102320f5;pointer-events:auto}
+#swatches{grid-template-columns:repeat(5,1fr);gap:8px}.chip{height:44px;border-radius:9px;font-size:12px}
+#paintTitle{font-size:29px}#stationButtons button{padding-block:7px}
+#stationList{max-height:75vh;pointer-events:auto;overflow:auto}
+#locker{position:absolute;left:4.4vw;top:50%;transform:translateY(-50%);width:clamp(401px,40vw,480px);padding:22px;max-height:95vh;overflow:auto;pointer-events:auto}
+#fitCash{color:var(--gold);font-size:18px}#wearName{font-size:29px;margin:3px 0 12px}
+#outfits{display:grid;gap:4px;margin-bottom:14px}
+#outfits button{display:flex;align-items:center;gap:11px;height:33px;border:1px solid transparent;border-radius:7px;background:#ffffff0c;padding:0 10px;font-size:14px}
+#outfits span{height:14px;width:14px;border-radius:4px;border:1px solid #ffffff55}#outfits small{margin-left:auto;font-size:12px;font-weight:700;color:#e4d9ac}
+#outfits button.wearSelected{border-color:#cede9a;background:#dbf9ac22}#outfits .wearSelected small{color:#d8edbf}
+#colors>div{display:flex;gap:7px;align-items:center;margin:9px 0;font-size:12px;color:#c4d3cf}
+#colors strong{width:54px}
+#colors button{height:23px;width:23px;border-radius:50%;border:1px solid #ffffff30}
+#colors button.wearSelected{outline:2px solid #effedb;outline-offset:1px}
+#accessories{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#accessories button{background:#fff1;padding:11px 5px;font-size:12px;border-radius:9px}
+#fitHint{font-size:12px;font-weight:500;color:#c9d7d1;margin:13px 0}
+#locker .cta,#locker .ghost,#rotateLook{font-size:14px;padding:11px 16px}
+#locker button:disabled{opacity:.46}#rotateLook{position:absolute;bottom:5vh;left:72vw;transform:translateX(-50%);white-space:nowrap}
+#locker[hidden]+#rotateLook{display:none}
+@media(max-height:635px),(max-width:920px){#locker,#garage{zoom:.8;max-height:115vh}#winterBar{zoom:.81;top:calc(3.2vh + 245px)}#homeTunes{bottom:2vh}}
+@media(max-height:540px){#winterBar{zoom:.73;top:calc(3.2vh + 240px)}#winterPath{display:none}#winterBar strong{margin-bottom:4px}#stationList{max-height:88vh}#stationButtons button{padding:5px}#locker{zoom:.74;max-height:126vh}#shopDoor{margin-top:8px}#homeTunes{left:auto;right:3vw;bottom:calc(4vh + 60px)}}
+#toolStack{position:absolute;top:calc(3.2vh + 86px);right:2.4vw;width:145px;display:grid;gap:9px;pointer-events:auto}
+#foldGear,#bankPanel{border-radius:14px;background:#102320f2;box-shadow:0 4px 22px #1a342526;padding:13px 12px;color:#f5faee;text-align:left}
+#foldGear{display:flex;align-items:center;gap:9px;width:100%}#foldGear strong{white-space:nowrap;font-size:14px}#foldGear small{display:block;font-size:11px;color:#d3e4dc;margin-top:3px}
+#foldGear svg,#foldGear i{color:var(--lime)}#foldGear i{font:800 11px Helvetica;font-style:normal}
+#foldGear.packed{background:#274332;box-shadow:inset 0 0 0 2px #c3ee7a72}#foldGear.packed .chevs{transform-origin:center;transform:scale(.78,1)}
+#foldGear:hover,#dropBank:hover{filter:brightness(1.16)}
+#dumpLabel{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#b6d5e2}
+#bladeLoad{font-size:20px;display:block;margin:4px 0}#bankPanel .track{height:5px}
+#bladeMeter{background:#a5e9fe}#dropBank{display:block;width:100%;background:#c4ebfa;color:#153338;font-size:13px;font-weight:750;margin-top:11px;border-radius:8px;padding:8px}
+#dropBank:disabled{opacity:.57;cursor:default}
+@media(max-width:890px),(max-height:620px){#toolStack{zoom:.83}}
+@media(max-height:525px){#toolStack{zoom:.75;top:calc(3.2vh + 97px)}}
+#rotateLook{pointer-events:none;font-size:12px;padding:10px 14px}
+@media(max-width:900px){#rotateLook{font-size:10px;left:74vw}#hint{font-size:9px}}
+#lampSwitch{width:100%;display:flex;align-items:center;gap:6px;margin:10px 0 0;padding:6px 0 1px;color:#b0c4bf;font-size:12px;border-top:1px solid #ffffff22}
+#lampSwitch i{font:inherit;margin-left:auto}#lampSwitch.fogLit{color:#ffcc6e}#lampSwitch.lampLit{color:#d8f7ff}
+#groups button{font-size:11.5px;padding-inline:2px}
+@media(max-height:595px){#speed{zoom:.72}#lampSwitch{margin:4px 0}}
+/* Keep the central view and the approach to the cutting deck clear. */
+#hud{--pad:clamp(10px,1.6vw,24px)}
+#hud .card,#foldGear{background:#0b211fac;border:1px solid #ffffff29;border-radius:13px;box-shadow:0 4px 12px #08191f22;backdrop-filter:blur(15px)}
+#hud header{display:contents}
+#progress{position:absolute;left:var(--pad);top:var(--pad);width:206px;padding:12px 14px}
+#yard{font-size:11px;letter-spacing:1px;color:#e7ffbd}
+#val{font-size:24px}#goal{font-size:12px}
+#hud .track{height:4px;margin-top:5px}
+#hud #funds{position:absolute;top:var(--pad);right:var(--pad);min-width:93px;display:flex;gap:9px;align-items:center;padding:9px 13px}
+#funds .label{margin:0;font-size:10px}#stars{font-size:15px;margin:0}
+#dash{left:50%;top:var(--pad);gap:6px}#dash #timeline{padding:6px 8px;min-width:97px}
+#watch{font-size:13px}#session,#alt,#hint,#power,#tuneTitle,.vu{display:none}
+#receiver{padding:5px 6px;width:234px}
+#stationList{position:absolute;width:294px;right:0;background:#102a26fc;padding:13px;border-radius:12px;max-height:78vh;overflow:auto}
+#tuneRow{font-size:12px;gap:6px}#band{font-size:9px}
+#toolStack{right:var(--pad);top:calc(var(--pad) + 46px);width:127px;gap:5px}
+#foldGear{padding:7px 10px;gap:7px}#foldGear svg{width:22px}
+#foldGear strong,#foldGear small{font-size:11px}
+#economy{left:var(--pad);top:auto;bottom:calc(var(--pad) + 83px);padding:10px 13px;width:202px}
+#bank{font-size:16px}#load{font-size:11px}#sell,#shopLink{font-size:11px;margin-top:5px}
+#shopLink{color:#a2b9ab}#sell.here{font-size:12px}
+#speed{bottom:var(--pad);left:var(--pad);width:202px;padding:9px 13px;display:grid;align-items:center;grid-template-columns:56px 1fr;gap:5px 12px}
+#km{font-size:21px}#speed .label{font-size:8px}
+#speed>.track{grid-row:2;grid-column:1;margin-top:0}
+#speed>.flex{gap:3px}
+#speed #lampSwitch,#speed #checkup{margin:0;padding:0;border:0;font-size:11px}
+#lampSwitch svg{width:17px}#speed #checkup{grid-row:2;grid-column:2}
+#checkup .track{display:none}
+#mini{right:var(--pad);bottom:var(--pad);width:clamp(110px,13vw,171px);border:3px solid #172d27b8;border-radius:13px}
+#winterBar{top:calc(var(--pad) + 94px);left:var(--pad);width:166px;padding:9px 12px}
+#winterBar strong,#swapTool{font-size:12px}
+#edgeTrim{position:absolute;top:calc(var(--pad) + 92px);left:var(--pad);padding:9px 15px;border-radius:10px;background:var(--lime);color:#10251d;font-size:13px}
+#winterBar:not([hidden])~#edgeTrim{top:calc(var(--pad) + 211px)}
+#stageCard{position:absolute;top:23%;left:50%;transform:translateX(-50%);padding:21px 32px;text-align:center;background:#0c261fee!important;z-index:5}
+#stageCard span{font-size:11px;letter-spacing:1.3px;color:var(--gold)}#nextField{font-size:29px;margin:6px 0}#nextTask{font-size:13px;color:#eef4dc}
+#findGrass{background:#2e5c4e;color:#f4ffe6;border-radius:9px;padding:10px 14px;margin:0 0 12px;font-size:13px}
+#hud.minimal>*:not(#compass):not(#stageCard):not(#edgeTrim){display:none!important}
+#hud.minimal #progress,#hud.minimal #funds{display:none}
+@media(max-width:960px),(max-height:630px){
+ #hud #dash{zoom:.82;left:53%}#hud #progress,#hud #funds,#hud #economy,#hud #speed,#hud #toolStack,#hud #winterBar,#hud #edgeTrim{zoom:.82}
+ #hud #progress{width:199px}
+}
+@media(max-height:535px){
+ #hud #winterBar{zoom:.7}#hud #economy,#hud #speed{zoom:.74}
+ #hud #shopLink{display:none}#hud #edgeTrim{zoom:.7}
+}
+</style></head><body><div id="ui">
+<section id="home">
+<button class="pill" id="driverHome">J　Driver</button><div id="homeTunes"><button id="prevTheme" title="Previous menu song">‹</button><button id="themeButton" title="Toggle menu music">♪  Dawn on Clover River</button><button id="nextTheme" title="Next menu song">›</button></div><div id="logo">Clover<br>River<i>HIGHLANDS 8</i></div>
+<div id="valley"><div class="label">CAMPAIGN　 /　 SEVEN STAGES</div><p id="status"></p></div>
+<div class="flex"><button class="cta" id="go">Explore　↵</button><button class="ghost" id="custom">Workshop</button></div>
+<button id="shopDoor">B　Mower dealership　→</button><button class="pill" id="settings">Settings &amp; controls</button><div class="pill" id="starsTotal"></div>
+</section>
+<section class="card" id="locker" hidden>
+<div class="flex between"><div class="label">Driver　 /　 Workwear</div><b id="fitCash"></b></div>
+<h2 id="wearName"></h2><div id="outfits"></div>
+<div id="colors"></div>
+<div id="accessories"><button id="hairStyle"></button><button id="hatStyle"></button><button id="shades"></button></div>
+<p id="fitHint"></p>
+<div class="flex between"><button class="cta" id="wearIt"></button><button class="ghost" id="fitBack">Back　↵</button></div>
+</section><div class="pill" id="rotateLook">Drag to turn　·　Scroll to zoom　·　Q reset</div>
+<section class="card" id="garage"  hidden><div class="label">Workshop / Paint</div><h2 id="paintTitle"></h2><div id="swatches"></div><p id="paintNote"></p><button class="cta" id="back">Back to upgrades</button></section>
+<section id="workshop" class="card" hidden>
+<div class="flex between"><div class="label">Mower workshop</div><div id="credits"></div></div>
+<h2 id="activeName"></h2><p id="workIntro">Spend stars or cash to upgrade this mower.</p><div id="groups"><button id="shopParts">Essentials</button><button id="shopUnique">Exclusive</button><button id="shopHills">Hills</button><button id="shopLights">Lights</button><button id="shopService">Service</button></div><div id="rows"></div><div id="service" hidden><div id="serviceRows"></div><button id="allParts"></button><button id="patchKit" hidden>Free field patch · 30%</button></div>
+<div class="flex between"><button class="cta" id="return">Drive　↵</button><button class="ghost" id="driverWork">Driver</button><button class="ghost" id="paint">Paint</button></div><span id="gearHint"></span>
+</section>
+<section class="card" id="dealer" hidden><div class="flex between"><div class="label">Mower dealership</div><div id="wallet"></div></div>
+ <div class="flex between" id="dealerSound"><div id="kind"></div><button id="listen">▶  Hear engine</button></div><div class="flex between"><h2 id="vehicleName"></h2><div class="flex"><button class="arr" id="prev">‹</button><button class="arr" id="next">›</button></div></div>
+ <p id="story"></p><div id="specs"></div><div id="dealNote"></div>
+ <div class="flex between"><button class="cta" id="buy"></button><button class="ghost" id="dismiss">Back</button></div></section>
+ <div id="hud" hidden><div id="economy" class="card"><div class="flex between"><div id="bank"></div><div id="load"></div></div><div class="track"><div id="loadbar"></div></div><button id="sell"></button><button id="shopLink"></button></div><header><div class="card" id="progress"><div class="label" id="yard"></div><div class="flex between"><span id="val"></span><span id="goal"></span></div><div class="track"><div id="fill"></div></div></div><button class="card" id="funds"><div id="stars"></div><div class="label">U　Upgrade</div></button></header>
+<div id="toolStack">
+<button id="foldGear" title="T   Fold in for narrow gaps">
+<svg width="30" height="21" viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17h18v4H8z"/><path d="M2 6l7 4-7 4M32 6l-7 4 7 4" class="chevs"/><path d="M11 13V3h12v10M14 9h6"/></svg>
+<span><strong><i>T</i> <span id="foldText">Fold in</span></strong><small id="machineSpan"></small></span>
+</button>
+<div class="card" id="bankPanel" hidden><div id="dumpLabel">Push load</div><b id="bladeLoad"></b><div class="track"><div id="bladeMeter"></div></div><button id="dropBank" title="V   Leave the snow here">V　Pile here</button></div>
+</div><div id="winterBar"  class="card" hidden><strong id="toolName"></strong><span id="winterPath"></span><button id="swapTool"></button></div><div id="dash"><div id="timeline" class="card"><div id="watch"></div><small id="session"></small><small id="alt"></small><span id="wxLabel"></span></div><div id="receiver" class="card">
+ <div id="consoleBar">
+  <button id="fmPower" title="Switch radio off (K)" aria-label="Radio power"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v9m-5-6a9 9 0 1 0 10 0"/></svg></button>
+  <button id="openList" aria-expanded="false" title="Choose a station"><span id="tuneRow"><span id="band"></span><span id="tuneName"></span><span class="vu"><i></i><i></i><i></i><i></i></span></span><span id="tuneTitle"></span></button>
+  <button class="scan" id="fmLess" title="Previous station  [" aria-label="Previous station">‹</button><button class="scan" id="fmMore" title="Next station  ]" aria-label="Next station">›</button>
+ </div>
+ <div id="stationList" hidden><div class="flex between"><div class="label">Clover radio</div><button id="skipSong" title="Skip track (N)">Next song　›</button></div>
+ <div id="stationButtons"></div>
+ <div class="flex between"><label for="fmVolume">Volume</label><input type="range" min="0" max="100" id="fmVolume"></div></div>
+</div>
+</div>
+<div class="card" id="speed"><div class="flex between"><span id="km">0</span><span class="label">km/h</span></div><div id="power">⚡ SHIFT</div><div class="track"><div id="energy"></div></div>
+<button id="lampSwitch" title="L   Toggle automatic or constant headlights"><svg width="22" height="16" viewBox="0 0 26 18" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M12 2C29 2 29 16 12 16Q8 9 12 2ZM1 6l6-2M1 11l6-2M1 16l6-2"/></svg><span id="lampLabel">Auto</span><i>L</i></button>
+<button id="checkup" title="Service mower (H)"><span class="flex between"><span><b id="keyH">H</b> <span id="maintLabel">Condition</span></span><b id="healthPct"></b></span><div class="track"><div id="healthFill"></div></div></button></div><div id="damageFx"></div>
+<div id="stageCard" hidden class="card"><span id="stageOver"></span><div id="nextField"></div><div id="nextTask"></div></div>
+<button id="edgeTrim" hidden>Z　Finish edges</button><canvas id="mini" width="336" height="288"></canvas>
+<div class="pill" id="compass" hidden><span id="point">↑</span><span id="meters"></span></div>
+<div class="pill" id="hint">WASD　Drive　　Drag　Look　　C　View　　L　Lights　　Y　Weather　　P　Pause<span id="audioFlag" hidden></span></div></div>
+<div id="toast" class="pill" hidden></div>
+<section id="atlas" hidden><div id="atlasBox" class="card"><canvas width="672" height="576" id="bigMap"></canvas><div>
+<div class="label">Valley map</div><h2 id="mapTitle"></h2><div id="regions"></div><select aria-label="Route to hilltop" id="summitPin"></select><button id="findGrass">G　Find uncut grass</button><p id="pinHelp">Click the map to set a waypoint.</p><div class="flex"><button class="cta" id="closeMap">Drive</button><button class="ghost" id="clearPin">Clear pin</button></div>
+</div></div></section>
+<section id="overlay" hidden><div class="card" id="dialog"><div class="label" id="caption"></div><h2 id="result"></h2><p id="detail"></p>
+<div id="help"><div><b>G / Z / I</b>Find grass / finish edges / hide dashboard</div><div><b>Mouse</b>Drag to look around / scroll to zoom / Q to reset</div><div><b>L</b>Headlights on / auto</div><div><b>T / V</b>Fold or unfold / pile snow here</div><div><b>X / J</b>Switch plow in snow / driver</div><div><b>WASD / arrows</b>Drive and turn</div><div><b>Shift / Space</b>Boost / brake</div><div><b>F / E / B</b>Find market / sell / buy mowers</div><div><b>U / O / H</b>Upgrades / paint / repairs</div><div><b>[ ] / N / K</b>Station / next song / radio on or off</div><div><b>Tab / C</b>Valley map / change view</div><div><b>P / M / R</b>Pause / mute / return to start</div></div>
+<div id="weatherLine" class="flex between"><label for="weather">Weather　·　Y</label><select id="weather"><option value="0">Auto</option><option value="1">Clear</option><option value="2">Overcast</option><option value="3">Rain</option><option value="4">Fog</option><option value="5">Storm</option><option value="6">Snow</option></select></div><div id="videoLine" class="flex between"><label for="graphics">Graphics</label><select id="graphics"><option value="1">High · reflections</option><option value="0">Performance</option></select></div>
+ <div id="cycleline"  class="flex between"><label for="cycle">Full day in real time</label><select id="cycle"><option value="120">2 minutes</option><option value="240">4 minutes</option><option value="480">8 minutes</option><option value="900">15 minutes</option></select></div>
+<div id="soundControls"><label for="mix">Mower</label><input type="range" id="mix" min="0" max="100"><span id="mixLabel"></span><button class="pill" id="quiet">Mute</button>
+<label for="ambience">Outdoors</label><input type="range" id="ambience" min="0" max="100"><span id="ambienceLabel"></span>
+<label for="levelRadio">Radio</label><input type="range" id="levelRadio" min="0" max="100"><span id="levelRadioPct"></span><span></span>
+<label for="levelTitle">Menu</label><input type="range" id="levelTitle" min="0" max="100"><span id="levelTitlePct"></span><span></span>
+<label for="engineVoice">Engine</label><select id="engineVoice" style="grid-column:2/5;min-width:0;width:100%"><option value="field">Field · individual engines</option><option value="cab">Cab · softer engines</option><option value="original">Original · one mower recording</option></select></div>
+<div class="flex" id="actions"><button class="ghost" id="dawn" hidden>Sunrise</button><button id="again" class="cta"></button><button class="ghost" id="leave">Home</button><button class="ghost" id="refresh" hidden>New campaign</button></div>
+<div id="credit">“WWS Lawnmower” · Leena Ahonen · Work With Sounds / Werstas<br><a href="https://commons.wikimedia.org/wiki/File:WWS_Lawnmower.ogg" target="_blank">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a> · Edited, looped and mixed for this game<br>Additional sounds by ElevenLabs · Poly Haven CC0 models and textures<details style="pointer-events:auto"><summary style="cursor:pointer;color:#daf996">3D model credits and licenses</summary><div style="max-height:94px;overflow:auto;background:#0b1a17;padding:8px">Vehicle models adapted from Sketchfab via Objaverse. Edits include mesh cleanup, scaling, optimization, material adjustments and working mower attachments. The modified Simplicity asset remains under CC BY-NC-SA 4.0 for noncommercial use. Other vehicle assets are CC BY 4.0.<br><a href="https://sketchfab.com/3d-models/simplicity-3414-s-9fadf8cf832a490eb7c6910b0da2ba8e" target="_blank">Simplicity 3414 S</a> · jap333 · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a><br><a href="https://sketchfab.com/3d-models/3d-scan-lawn-mower-295ac67a3bbb4f9f9fa4cc798c8173b1" target="_blank">3d scan lawn mower</a> · BoostedZ6 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/john-deere-8360r-1907e419342049c6905168791d9b8f63" target="_blank">John Deere 8360r</a> · Miamux02 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/john-deere-trekker-9rx-d1d7db9b4f424b6583b315eb5edc9deb" target="_blank">John Deere Trekker 9RX</a> · Daan van Leeuwen · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/lawn-mower-primop-8d90f5ef122749adbd37f36545c6b78d" target="_blank">Lawn Mower, PrimoP</a> · Raymotion · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a><br><a href="https://sketchfab.com/3d-models/john-deere-cts-combine-9edb72613ddf4a2cafe82cf844824d49" target="_blank">John Deere CTS Combine</a> · OwenNielsen · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a></div></details><details id="songsCredit" style="pointer-events:auto"><summary style="cursor:pointer;color:#daf996">Music and field recordings</summary><div style="white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;max-height:126px;overflow:auto;user-select:text;-webkit-user-select:text;background:#0b1a17;padding:8px">HIGHLANDS 8 MUSIC AND FIELD RECORDINGS
+
+Dawn on Clover River
+Original instrumental menu theme generated for this game with ElevenLabs Music v2.
+
+Engine sounds are interpretations for the six vehicles. These field recordings do not necessarily depict the same makes or models.
+The following Work With Sounds recordings are licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Edits include selecting excerpts, converting to mono, filtering, adjusting levels, creating crossfaded loops, varying playback speed and blending layers.
+
+1. Clover Classic
+WWS TractorUrsusC328engine by Work With Sounds / Museum of Municipal Engineering
+https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC328engine.ogg
+
+2. Swift Z
+WWS Lawnmower by Leena Ahonen for Work With Sounds / Werstas
+https://commons.wikimedia.org/wiki/File:WWS_Lawnmower.ogg
+
+3. Fieldmaster
+WWS JohnDeereTractor by Sami Laaksonen for Work With Sounds / Werstas
+https://commons.wikimedia.org/wiki/File:WWS_JohnDeereTractor.ogg
+
+4. Summit X8
+WWS TractorUrsusC342engine by Work With Sounds / Museum of Municipal Engineering
+https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC342engine.ogg
+
+5. Brook EV
+WWS Ventilationfan by Work With Sounds / Technical Museum of Slovenia
+https://commons.wikimedia.org/wiki/File:WWS_Ventilationfan.ogg
+
+6. Titan R12
+Lawnmover diesel by stephan, PDSounds 286, public domain
+https://commons.wikimedia.org/wiki/File:Lawnmover_diesel.ogg
+
+Impact sound
+Clunk noise - machinery by Secretlondon
+https://commons.wikimedia.org/wiki/File:Clunk_noise_-_machinery.ogg
+The trimmed, faded and resampled impact effect remains under CC BY-SA 3.0.
+https://creativecommons.org/licenses/by-sa/3.0/
+
+CLOVER RADIO
+Music by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons By Attribution 4.0 License
+https://creativecommons.org/licenses/by/4.0/
+https://incompetech.com/music/royalty-free/licenses/
+The tracks have been level matched and re-encoded for offline playback.
+
+88.3 Creekside
+“Porch Blues” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Porch%20Blues.mp3
+“Whiskey on the Mississippi” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Whiskey%20on%20the%20Mississippi.mp3
+“Daily Beetle” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Daily%20Beetle.mp3
+
+94.5 Sunwheel
+“Funkorama” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funkorama.mp3
+“Funk Game Loop” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Funk%20Game%20Loop.mp3
+“Local Forecast” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Local%20Forecast.mp3
+
+101.7 Blue Hour
+“George Street Shuffle” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/George%20Street%20Shuffle.mp3
+“Night on the Docks - Sax” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20on%20the%20Docks%20-%20Sax.mp3
+“Lobby Time” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lobby%20Time.mp3
+
+107.1 Afterlight
+“Digital Lemonade” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Digital%20Lemonade.mp3
+“Electrodoodle” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Electrodoodle.mp3
+“Laser Groove” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Laser%20Groove.mp3
+
+89.7 Snowline
+“Winter Chimes” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Winter%20Chimes.mp3
+“Gymnopedie No 1” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3
+“Touching Moments One - Pulse” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Touching%20Moments%20One%20-%20Pulse.mp3
+
+96.3 Daybreak
+“Carefree” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3
+“Life of Riley” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Life%20of%20Riley.mp3
+“Beachfront Celebration” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Beachfront%20Celebration.mp3
+
+99.1 Redline
+“Motivator” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Motivator.mp3
+“Riptide” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Riptide.mp3
+“Take the Lead” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Take%20the%20Lead.mp3
+
+104.3 Haywire
+“Adventure Meme” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Adventure%20Meme.mp3
+“Monkeys Spinning Monkeys” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3
+“The Builder” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Builder.mp3
+
+Additional menu music
+“Wholesome” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3
+“Windswept” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Windswept.mp3
+“Frozen Star” Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Frozen%20Star.mp3</div></details></div>
+</div></section>
+</div>
+<script>/*LIB*/</script>
+<script>
+
+
+/*GAME*/
+</script></body></html>

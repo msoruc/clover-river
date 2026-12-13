@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>Clover River Highlands 8</string>
+<key>CFBundleName</key><string>Clover River Highlands 8</string>
+<key>CFBundleIconFile</key><string>Clover River Highlands 8</string>
+<key>CFBundleIdentifier</key><string>io.github.msoruc.cloverriver</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>8</string>
+<key>NSHighResolutionCapable</key><true/>
+</dict></plist>

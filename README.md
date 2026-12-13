@@ -1,0 +1,64 @@
+# Clover River Highlands 8
+
+An offline 3D mowing game for Mac and the browser. Start on the village green with a small ride-on, sell your clippings at the yellow grass market and upgrade your mower as you clear the valley.
+
+![The Clover Classic on the village green, facing the market](docs/clover-village.jpg)
+
+## Play
+
+Download a build from [Releases](https://github.com/msoruc/clover-river/releases/latest). Extract **Clover-River-Mac.zip** for the standalone Apple silicon app, or **Clover-River-Offline.zip** to open the game in a WebGL browser. The app uses an ad hoc signature and is not notarized. If your Mac blocks the app, the HTML game is also playable offline.
+
+Your progress is stored locally. Reopen the same edition in the same browser or app to continue. Clearing browser data also clears that browser's campaign.
+
+## The campaign
+
+Each cleared stage opens more land. Cut grass stays short when the weather changes, when a day passes and when you return to the game. At 97% you can finish the last edges with **Z**. If snow covers a patch, plow it first or wait for the thaw. At 100% you receive a cash bonus and two stars. After all seven stages you can explore the whole valley or start another campaign with your fleet and earnings.
+
+| Stage | Landscape | Clearing bonus |
+| --- | --- | ---: |
+| Clover Village | Cottages and a central green | $600 |
+| Apple Row | Orchard lanes and crates | $1,400 |
+| Mill Crossing | A turning windmill and three bridges | $2,800 |
+| Hayfield Downs | Rolling fields and straw bales | $4,800 |
+| Cedar Ridge | Wooded slopes and lookout towers | $7,200 |
+| Alpine Pass | Six summits | $11,000 |
+| Beacon Coast | Lighthouses and coastal meadows | $16,500 |
+
+![Looking down the orchard lanes in Apple Row](docs/apple-row.jpg)
+
+## Controls
+
+| Keys | Action |
+| --- | --- |
+| WASD or arrows | Drive, steer and reverse |
+| Shift / Space | Boost / brake |
+| G / Z | Find uncut grass / trim the last edges |
+| I / Tab | Hide dashboard / open map |
+| C / drag / scroll / Q | Change camera / look around / zoom / reset view |
+| F / E | Find a market / sell clippings |
+| B / U / H | Dealership / upgrades / repairs |
+| T / X / V | Fold the deck / switch to or from plow / drop snow |
+| J / O / L | Driver / paint / lights |
+| K / [ / ] / N | Radio power / previous station / next station / skip |
+| P / M / R | Pause and settings / mute / return to village |
+
+In the pause menu, choose **Field** for individual engines, **Cab** for softer sound or **Original** for one lawnmower recording on every vehicle.
+
+## Build and test
+
+Run these commands from the project folder with Python 3.10 or newer and Node.js 18 or newer installed.
+
+```sh
+python3 build.py
+node tests/campaign.js
+```
+
+On macOS with the Xcode command line tools installed, run `python3 build.py --mac` to include an ad hoc signed app for the build machine's architecture. Builds go into `dist/`. The game uses bundled media, Three.js and native WebKit on the Mac. The Python build has no third-party package dependencies.
+
+The module order is in `src/order.txt`. Stage boundaries, payouts and save handling are in `src/state.js`. Landscape and mowing logic live in `src/places.js`, `src/grass.js` and `src/play.js`. The campaign tests simulate a drive, save and reload, then seed near-complete cut maps to exercise every unlock and the final replay.
+
+## Releases and credits
+
+Updating `VERSION` on main triggers a macOS build and the campaign tests. Successful builds publish both ZIP files with checksums. See [the release notes](RELEASE.md).
+
+This is a noncommercial game. [Credits and licenses](CREDITS.txt) list the models, field recordings, textures and music. The modified Simplicity model is licensed under CC BY-NC-SA 4.0. The adapted impact recording is CC BY-SA 3.0. Other assets retain their respective licenses. The generated score and ambient sounds are bundled for use in the game. Three.js is distributed under its [MIT license](vendor/LICENSE).

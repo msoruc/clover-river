@@ -1,0 +1,156 @@
+const W=168,H=144,R=6,N=2*W*R,Z=2*H*R,bridges=[-135,-80,-36,0,36,80,135]
+// Each stage adds land around the last plot. Only the newly opened turf counts toward its goal.
+const plots=[
+ [21,9,42,'Clover Village','Cottages and a village green',600],
+ [43,7,60,'Apple Row','Orchard lanes and apple crates',1400],
+ [59,-40,68,'Mill Crossing','Waterfront lawns across three bridges',2800],
+ [82,-76,76,'Hayfield Downs','Wide pastures between haystacks',4800],
+ [112,-100,100,'Cedar Ridge','Pine woods and a lookout tower',7200],
+ [140,-122,122,'Alpine Pass','Six high summits and rocky slopes',11000],
+ [168,-144,144,'Beacon Coast','Clifftop beacons and the outer meadows',16500]
+]
+const yards=plots.map(v=>v[3]),lastStage=plots.length-1
+function area(x,z){
+ x=abs(x)
+ for(let i=0;i<lastStage;i++)if(x<=plots[i][0]&&z>=plots[i][1]&&z<=plots[i][2])return i
+ return lastStage
+}
+const parcels=new Uint8Array(N*Z)
+const buildings=[],cottages=[[-15,13,0],[15,13,0],[-16,37,pi],[16,37,pi]]
+const homeX=-6.6,homeZ=31
+const landOpen=(x,z)=>abs(x)<=plots[stage][0]&&z>=plots[stage][1]&&z<=plots[stage][2]
+const markerAt=(x,z)=>new T.Vector3(x,altitude(x,z)+.7,z)
+let cordon=null,rotors=[],stageMessage=0
+function markPlot(){
+ if(cordon){scene.remove(cordon);cordon.geometry.dispose();cordon.material.dispose();cordon=null}
+ if(stage===lastStage)return
+ const [w,n,s]=plots[stage],line=group(scene)
+ const seg=(x,z,u,v)=>{
+  let l=Math.ceil(hypot(x-u,z-v)/2.7)
+  for(let i=0;i<l;i++){
+   const a=markerAt(x+(u-x)*i/l,z+(v-z)*i/l),b=markerAt(x+(u-x)*(i+1)/l,z+(v-z)*(i+1)/l)
+   let pole=cyl(line,0x6b5032,a.x,a.y-.39,a.z,.045,.95)
+   cyl(line,0xfbf3c1,a.x,a.y+.12,a.z,.05,.14)
+   let band=box(line,0xffc955,(a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2,.028,.065,a.distanceTo(b))
+   band.lookAt(b)
+  }
+ }
+ seg(-w,n,w,n);seg(w,n,w,s);seg(w,s,-w,s);seg(-w,s,-w,n)
+ cordon=bake(line);cordon.castShadow=false;scene.add(cordon);scene.remove(line)
+}
+function nearbyStageEdge(x,z){
+ const [w,n,s]=plots[stage]
+ return stage<lastStage&&min(w-abs(x),z-n,s-z)<.22
+}
+function finishPlot(){
+ let old=stage,bonus=plots[old][5]
+ cash+=bonus;earned+=2;speed=0;keys={};waypoint=null
+ if(old===lastStage)won=true
+ else stage++
+ markPlot();persist();hud()
+ if(won){state('done');return}
+ $('stageOver').textContent='STAGE '+(old+1)+' CLEARED   ·   +'+money(bonus)+'   ·   +2 ★'
+ $('nextField').textContent=yards[stage]
+ $('nextTask').textContent=plots[stage][4]+'   ·   '+Math.ceil(zoneSize[stage]/36).toLocaleString('en-US')+' m²'
+ $('stageCard').hidden=false;stageMessage=5.2
+}
+const canTrim=()=>!won&&done[stage]<zoneSize[stage]&&done[stage]>=zoneSize[stage]*.97
+function finishEdges(){
+ if(mode!=='play'||!canTrim())return
+ if(plowing||hp(1)<=0){message('Fit a working mowing deck to finish the edges');return}
+ let trimmed=0
+ pen.fillStyle='#afe16c'
+ for(let id=0;id<mask.length;id++){
+  if(parcels[id]!==stage||mask[id]<11)continue
+  let i=id%N,j=Math.floor(id/N)
+  if(hasSnow()&&buried((j>>1)*sw+(i>>1)))continue
+  cutCell(id);bits[id>>3]|=1<<(id&7);pen.fillRect(i,j,1,1);trimmed++
+ }
+ count+=trimmed;done[stage]+=trimmed;collectGrass(trimmed);gridTex.needsUpdate=true;dirty=true
+ if(done[stage]<zoneSize[stage])message('Clear snow or wait for the thaw to finish the edges')
+}
+function nextPatch(){
+ if(won)return
+ const p=mower.position
+ let best=Infinity,loc=null
+ for(let id=0;id<mask.length;id++){
+  if(mask[id]<11||parcels[id]!==stage)continue
+  const x=(id%N+.5)/R-W,z=(Math.floor(id/N)+.5)/R-H,d=(x-p.x)**2+(z-p.z)**2
+  if(d<best){best=d;loc=[x,z]}
+ }
+ if(loc){waypoint=loc;persist();if(mode==='atlas')begin();message('Follow the arrow to uncut grass')}
+}
+$('edgeTrim').onclick=finishEdges
+$('findGrass').onclick=nextPatch
+
+const prizes=[[-36,-13],[-14,-32],[-49,-41],[-8,-11],[12,-17],[36,-33],[49,-10],[19,-43],[-36,10],[-48,40],[-17,30],[-10,12],[11,18],[49,22],[35,41],[7,42],[-89,-21],[-104,-65],[-65,-84],[-31,-67],[-69,-39],[20,-60],[49,-80],[100,-79],[84,-35],[68,-16],[-19,87],[-92,14],[-60,31],[-88,80],[-40,64],[70,14],[53,67],[8,89],[99,39],[83,82],[-131,-105],[124,-108],[-120,105],[130,103],[26,100],[-41,-80],[-144,-54],[86,-117],[140,-58],[-143,61],[73,114],[141,49]]
+const obstacles=[[-49,-15,1.6],[-23,-21,1.3],[-14,-10,1.42],[-44,-30,1.51],[-23,-39,1.6],[-8,-39,1.1],
+ [14,-29,1.56],[24,-29,1.56],[44,-29,1.56],[14,-10,1.56],[24,-10,1.56],[44,-10,1.56],[36,-20,1.18],[48,-40,1.55],
+ [-46,12,1.21],[-25,14,1.35],[-47,26,1.58],[-26,28,1.56],[-13,23,1.28],[-38,36,1.26],[-8,40,1.44],
+ [10,10,1.4],[23,17,1.3],[38,13,1.49],[15,31,1.25],[33,30,1.45],[46,37,1.57],[24,41,1.3]]
+const depots=[[0,19],[8,-15],[-75,-49],[74,-51],[-75,47],[74,51],[-131,-43],[122,-43],[-124,45],[125,43]]
+const legacy=__IMPORT__
+const saved=get('campaign1',null),initial=6,thresholds=[10,35,65,90],zoneSize=Array(plots.length).fill(0),done=zoneSize.slice()
+if(!saved)for(const [k,value] of Object.entries(legacy.audioPrefs||{}))if(get(k,null)===null)put(k,value)
+const models=[
+ ['Clover Classic',0,1100,6.7,1.425,2.05,'Ride-on','Vintage Simplicity 3414 S with a compact deck.',0xb34823],
+ ['Swift Z',9500,1700,10.6,1.78,2.8,'Riding mower','Scanned riding mower with a quick-turn front deck.',0xa1211e],
+ ['Fieldmaster',34500,3600,9.4,2.59,1.88,'Utility tractor','John Deere 8360R with hinged cutting wings.',0x36694a],
+ ['Summit X8',68000,6400,13.2,3.56,1.75,'Commercial','John Deere 9RX with four crawler tracks.',0x39651f],
+ ['Brook EV',23500,2380,10.2,2.05,2.48,'Robotic mower','PrimoP robotic mower with a low profile.',0x487375],
+ ['Titan R12',127000,8600,12.6,4.05,1.62,'Forage harvester','John Deere CTS with a wide grass pickup reel.',0x366c26]
+].map(([name,cost,tank,base,r,turn,type,desc,color])=>({name,cost,tank,base,r,turn,type,desc,color}))
+let cash=saved?.cash??legacy.cash,cargo=saved?.cargo??legacy.cargo,owned=saved?.owned||legacy.owned.slice(),unit=saved?.unit??legacy.unit,quality=saved?.quality??legacy.quality,preview=unit
+const kits=models.map((m,i)=>Array.from({length:15},(_,j)=>(saved||legacy).kits?.[i]?.[j]||0))
+const finishes=saved?.finishes||legacy.finishes||models.map((m,i)=>i===legacy.unit?-1:-1)
+let up=kits[unit],spent=saved?.spent??legacy.spent??0
+const bounds=[3,3,3,3,3,2,2,3,3,3,3,1,1,1,1]
+const specific=[
+ [['Edge guard','Extra edge reach',.3,'m'],['Fine mulch','Sale premium',14,'%']],
+ [['Quick steering','Turn rate',22,'%'],['Sprint gearbox','Boost speed',10,'km/h']],
+ [['Silage press','Extra density',35,'%'],['High-lift blades','Clipping yield',22,'%']],
+ [['Wing extensions','Extra width',1.35,'m'],['Remote transfer','Sale range',20,'m']],
+ [['Regenerative drive','Boost charge',80,'%'],['Pulse collector','Star reach',5,'m']],
+ [['Twin augers','Clipping yield',32,'%'],['Bale processor','Sale premium',25,'%']]
+]
+const priceStars=(i,n)=>i>=11?[4,6,3,2][i-11]:i===5||i===6?[6,11][n]:[3,5,9][n]
+const priceCash=(id,i,n)=>i>=11?[2800,4300,1900,1250][i-11]:Math.round((i===5||i===6?[4300,9800][n]:[1350,3250,7600][n])*(1+Math.sqrt(models[id].cost/36000))/10)*10
+const model=()=>models[unit],litres=()=>Math.floor(cargo/36),money=n=>'$'+Math.floor(n).toLocaleString('en-US')
+const width=(id,k=kits[id])=>models[id].r*2+k[0]*.84+(id===0?.6*k[5]:id===3?1.35*k[5]:0)
+const capacity=(id=unit,k=kits[id])=>Math.round(models[id].tank*(1+k[4]*.32+(id===2?k[5]*.35:0)))
+const deck=()=>width(unit)/2,maxSp=()=>model().base+up[1]*1.55,reach=()=>1.75+up[2]*1.8+(unit===4?up[6]*5:0)
+const traction=()=>1-.22*up[7],brakeForce=()=>23+up[8]*8,chargeFactor=()=>1+.45*up[9],headlamp=()=>17+up[10]*6
+const payout=()=>Math.floor(litres()*(1+(unit===0?.14*up[6]:unit===5?.25*up[6]:0)))
+const saleRadius=()=>5.8+(unit===3?up[6]*20:0)
+const boostAdd=()=>3.65+(unit===1?up[6]*10/3.6:0)
+const grip=()=>model().turn*(1+(unit===1?.22*up[5]:0))
+function upgrades(){
+ const rows=[['Cutting deck',n=>width(unit,[n,...up.slice(1)]).toFixed(1)+' m'],['Engine',n=>Math.round((model().base+1.55*n)*3.6)+' km/h'],['Star magnet',n=>(1.75+n*1.8+(unit===4?5*up[6]:0)).toFixed(1)+' m'],['Turbo tank',n=>(4+2*n)+' s'],['Hopper',n=>capacity(unit,up.map((a,i)=>i===4?n:a))+' L']]
+ if(unit===4)rows[1][0]='Drive motor'
+ for(let [name,effect,inc,suffix] of specific[unit])rows.push([name,n=>'+'+Number((n*inc).toFixed(2))+' '+suffix,effect])
+ rows.push(['Hill traction',n=>Math.round(n*22)+'%','Climb penalty cut'],['Brake discs',n=>(23+8*n)+' m/s²','Braking'],['Boost recovery',n=>'+'+(45*n)+'%','Recharge'],['Work lights',n=>(17+n*6)+' m','Night range'])
+ rows.push(['Fog lights',n=>n?'Auto in fog':'Off'],['LED light bar',n=>n?'Wide +6 m':'Standard'],['Reverse lights',n=>n?'Auto in reverse':'Off'],['Amber beacon',n=>n?'Rotating':'Off'])
+ return rows
+}
+let mode='home',clock=0,time=saved?.time??legacy.time,cycle=saved?.cycle||legacy.cycle,elapsed=saved?.elapsed??legacy.elapsed,view=0,speed=0,yaw=saved?.yaw??legacy.yaw,camYaw=yaw,keys={},count=0,total=0,prizeList=[],timer=0,energy=100,boosting=false,overheated=false,rise=0,night=0,level=2
+let stage=clamp(saved?.stage??0,0,lastStage)
+let collected=new Set(saved?.found||legacy.found),earned=saved?.earned??legacy.earned,round=saved?.round||legacy.round,won=saved?.won??legacy.won??false,waypoint=saved?saved.pin:(legacy.pin||null)
+const points=()=>earned,balance=()=>earned-spent
+let saveAt=elapsed,dirty=false,saveFail=false
+function persist(){
+ if(typeof mower==='undefined')return
+ const p=mower.position
+ try{
+ const parts=[]
+ for(let i=0;i<bits.length;i+=8192)parts.push(String.fromCharCode(...bits.subarray(i,i+8192)))
+ localStorage.setItem('cr2campaign1',JSON.stringify({mapV:3,stage,compact:tightState,operator:operatorSave(),snow:saveSnow(),weather:saveWeather(),condition:fleetHealth,cash,cargo,owned,unit,quality,kits,spent,finishes,climate,bits:btoa(parts.join('')),x:p.x,z:p.z,yaw,elapsed,time,cycle,up,earned,found:[...collected],round,won,pin:waypoint}))
+ saveAt=elapsed;dirty=false;saveFail=false
+ }catch{if(!saveFail)message('Save unavailable • Keep the game open');saveFail=true}
+}
+const atBridge=x=>bridges.some(u=>abs(x-u)<7.14)
+function depotDist(d){return hypot(mower.position.x-d[0],mower.position.z-d[1])}
+function nearest(){return depots.filter(([x,z])=>landOpen(x,z)).reduce((best,o)=>depotDist(o)<depotDist(best)?o:best,depots[0])}
+function labelTime(){
+ let v=Math.floor(time*60)%1440
+ return (Math.floor(v/60)%12||12)+':'+String(v%60).padStart(2,'0')+(v>=720?' PM':' AM')
+}
