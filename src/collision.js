@@ -68,6 +68,8 @@ function ensureClear(){
  }
  seatMower(yaw)
 }
+// Re-arm after moving clear. A held throttle against one obstacle is a single Free Play hit.
+let lastContact=null
 function moveSafe(turnAngle,travel){
  const p=mower.position,boxes=drivingBoxes()
  // Bound the arc traced by the tip of the widest deck as well as forward travel.
@@ -103,9 +105,14 @@ function moveSafe(turnAngle,travel){
   }
   p.x+=lo*dx;p.z+=lo*dz;blocked=true;break
  }
+ if(lastContact&&hypot(p.x-lastContact.x,p.z-lastContact.z)>.12)lastContact=null
  if(blocked){
   if(nearbyStageEdge(p.x,p.z)){if(timer<=0)message('Mow '+clearPercent+'% of '+yards[stage]+' to expand the valley')}
-  else impact(abs(speed))
+  else if(!freePlay)impact(abs(speed))
+  else if(!lastContact&&travel){
+   lastContact={x:p.x,z:p.z}
+   impact(abs(speed))
+  }
   speed=0
   if(timer<=0&&!tightState[unit])message('T    Fold in for a narrower pass')
  }

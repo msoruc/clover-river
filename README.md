@@ -28,6 +28,10 @@ Press **P** or **Esc**, then choose **Edit asset density** to change the layout.
 
 ![Free Play preview at 50% asset density](docs/free-play.jpg)
 
+### Free Play damage
+
+The slider also sets how much condition each distinct collision costs. At 0% there is no damage, at 50% a hit costs 2.5 points, and at 100% it costs 5 points. Holding the throttle against an obstacle counts once. Move clear to register another hit. Driving, boosting and mowing cause no wear in Free Play. Switching density preserves any existing damage. Repair your mower in the workshop.
+
 ## The campaign
 
 Each cleared stage opens more land. Cut grass stays short when the weather changes, when a day passes and when you return to the game. At **95%**, the game automatically trims the remaining patches, awards the cash bonus and two stars, and opens the next stage. The dashboard shows how much grass you still need to cut to reach that target. Existing saves at or above 95% advance on load. After all seven stages you can explore the whole valley or start another campaign with your fleet and earnings.
@@ -90,6 +94,8 @@ Open `http://127.0.0.1:8431/` in a WebGL browser. Use a dedicated output directo
 
 ## Releases and credits
 
-Updating `VERSION` on main triggers a macOS build and the campaign tests. Successful builds publish both ZIP files with checksums. See [the release notes](RELEASE.md).
+Pushing a game or website change to `main` runs the release workflow. It tests the game, builds the website and verifies the media hashes before moving the `web-live` branch to the new build. The public site reads that branch on page load and keeps the same address and browser saves. Open sessions continue until reloaded. Previous hashed assets stay available to players already in the game. A failed build leaves the previous website in place.
+
+Bump `VERSION` and update `RELEASE.md` for each downloadable game release. Successful release builds publish both ZIP files with checksums. See [the release notes](RELEASE.md).
 
 This is a noncommercial game. [Credits and licenses](CREDITS.txt) list the models, field recordings, textures and music. The modified Simplicity model is licensed under CC BY-NC-SA 4.0. The adapted impact recording is CC BY-SA 3.0. Other assets retain their respective licenses. The generated score and ambient sounds are bundled for use in the game. Three.js is distributed under its [MIT license](vendor/LICENSE).

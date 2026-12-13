@@ -19,7 +19,7 @@ function renderMenu(s){
  $('machineName').textContent=model().name
  $('cutReadout').textContent=percent(stage)+'% cut'
  $('menuFill').style.width=percent(stage)+'%'
- $('detail').textContent=freePlay?'Explore the entire valley at your own pace. '+(depots.length?'Visit a market to sell grass.':'Sell anywhere with E. Full loads sell automatically.'):
+ $('detail').textContent=freePlay?(density?freeHit(density)+'% damage per hit. ':'No damage. ') +(depots.length?'Visit a market to sell grass.':'Sell anywhere with E. Full loads sell automatically.'):
   won?'All seven stages cleared. A new campaign keeps your fleet and earnings.':
   'Cut '+clearPercent+'% to advance. Press G to find the nearest patch of uncut grass.'
  $('again').textContent=options?'Back to menu':end?'Explore valley':'Resume'
@@ -81,6 +81,7 @@ function previewLayout(pct){
  $('assetRange').value=pct
  $('assetRange').style.backgroundSize=pct+'% 100%'
  $('assetTitle').textContent=pct===0?'Grass only':pct===100?'Full valley':plan.river?'River valley':'Open meadows'
+ $('damageRate').textContent=freeHit(pct)+'% damage per hit'
  $('assetCounts').textContent=plants.length+' trees & rocks   ·   '+places.length+' landmarks   ·   '+plan.depots.length+' markets'
  $('riverNote').textContent=plan.river?'River, road and bridges included':'Continuous grass across the valley'
  for(const p of [0,25,50,75,100])$('preset'+p).setAttribute('aria-pressed',String(p===pct))

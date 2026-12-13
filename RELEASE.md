@@ -1,11 +1,8 @@
-### Free Play and the new pause menu
+### Free Play damage and automatic website updates
 
-Choose **Free Play** on the main menu to drive any of the six mowers across the whole valley. Your campaign has a separate save.
-
-- Set **Asset density** from **0%** for grass only to **100%** for the complete landscape. The map previews each change.
-- The river, road and bridges appear together at 50%. If the layout has no markets, sell anywhere with **E** or let a full hopper sell automatically.
-- Press **P** or **Esc** to see your field progress, open the workshop, or switch between Game, Audio, Controls and Credits.
-- Choose **Edit asset density** to update the field while keeping cut grass. **Reset grass** regrows the lawn and restores the stars after confirmation.
+- Free Play now shows the damage per hit next to the asset density slider. An empty field causes no damage. A 50% field costs 2.5 condition points per collision, and the full valley costs 5.
+- Staying against one obstacle counts as a single hit. Driving, boosting and cutting cause no wear in Free Play. Your current mower condition stays saved when you change the layout. Campaign damage and repairs work as before.
+- The [online game](https://clover-river.adorableclematis2.chatgpt.site) follows successful GitHub builds. Reload to pick up a new version.
 
 **Downloads**
 

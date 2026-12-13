@@ -4,6 +4,18 @@ on:
     branches: [main]
     paths:
       - VERSION
+      - 'src/**'
+      - 'web/**'
+      - 'assets/**'
+      - 'audio/**'
+      - 'models/**'
+      - 'music/**'
+      - 'vendor/**'
+      - '*.json'
+      - CREDITS.txt
+      - build.py
+      - tools/publish_web.py
+      - '.github/workflows/release.yml'
   workflow_dispatch:
 
 permissions:
@@ -19,8 +31,6 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -28,13 +38,21 @@ jobs:
         run: python3 build.py --mac
       - name: Test campaign, save and unlock logic
         run: node tests/campaign.js
+      - name: Build and check the online game
+        run: |
+          python3 web/build_web.py dist/site
+          python3 tools/publish_web.py
       - name: Verify both downloads
         run: |
           unzip -tq dist/Clover-River-Offline.zip
           ditto -x -k dist/Clover-River-Mac.zip "$RUNNER_TEMP/check"
           codesign --verify --strict --deep "$RUNNER_TEMP/check/Clover River Highlands 8.app"
           (cd dist && shasum -a 256 *.zip > SHA256SUMS.txt)
+      - name: Update the public website from the tested build
+        if: github.ref == 'refs/heads/main'
+        run: python3 tools/publish_web.py --publish
       - name: Create a versioned release
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
