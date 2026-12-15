@@ -22,7 +22,7 @@ cyl(podium,standTex,0,.244,0,.95,.48)
 cyl(podium,0xc5e4bf,0,.45,0,.957,.014)
 cyl(podium,0x536260,0,.495,0,.876,.025)
 bake(podium,.67)
-function makeDriver(parent,set,seated){
+function makeDriver(parent,set,seated,torsoOnly=false){
  // Elliptic rings taper from boots to shoulders and give the face a jawline.
  for(let m of parent.children){m.geometry.dispose();m.material.dispose()}
  parent.clear()
@@ -49,7 +49,7 @@ function makeDriver(parent,set,seated){
  let hip=seated?.17:0,top=seated?.093:0
  oval(pants,0,1.106,hip,.242,.155,.159)
  let vest=outfit===1||outfit===4,coat=outfit===2,bib=outfit===3
- for(let j of [-1,1]){
+ if(!torsoOnly)for(let j of [-1,1]){
   let x=j*.144,knee=seated?[j*.267,1.071,-.328]:[j*.153,.61,-.012],ankle=seated?[j*.334,.736,-.265]:[j*.182,.176,.012]
   arm(pants,[x,1.108,hip],knee,.121);arm(pants,knee,ankle,.103)
   let [a,y,z]=ankle

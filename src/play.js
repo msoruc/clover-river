@@ -11,7 +11,7 @@ function dropStars(){
  }
 }
 function nowArea(){return stage}
-function percent(j){return zoneSize[j]?Math.floor(100*done[j]/zoneSize[j]):0}
+function percent(j){return tour&&j<stage?100:zoneSize[j]?Math.floor(100*done[j]/zoneSize[j]):0}
 function reward(info){
  earned++;dirty=true;energy=min(100,energy+30);chime(704);setTimeout(()=>chime(940),110)
  message(info+'　+1 ★　·　U to upgrade')
@@ -105,6 +105,7 @@ function drawMap(c,large){
  }
  c.translate(p.x,p.z);c.rotate(-yaw);let f=large?1.15:1.79/scale;c.scale(f,f);c.beginPath();c.moveTo(0,-4.2);c.lineTo(-2.9,3.3);c.lineTo(0,2.1);c.lineTo(2.9,3.3);c.closePath();c.fillStyle='#e53319';c.fill();c.lineWidth=.81;c.strokeStyle='white';c.stroke();c.restore()
 }
+$('summitPin').hidden=tour&&!peaks.length
 $('summitPin').innerHTML='<option value="-1">Route to a hilltop…</option>'+peaks.map(([x,z,h,r,name],i)=>'<option value="'+i+'">'+name+' · '+Math.round(altitude(x,z))+' m</option>').join('')
 $('summitPin').onchange=e=>{
  let peak=peaks[Number(e.target.value)]
@@ -114,8 +115,8 @@ $('summitPin').onchange=e=>{
 function showMap(){
  drawMap($('bigMap').getContext('2d'),true)
  $('mapTitle').textContent=freePlay?'Free Play':'Stage '+(stage+1)+' / '+plots.length
- $('regions').innerHTML=freePlay?'<div class="item">'+density+'% assets　·　'+percent(stage)+'% cut</div>':plots.map(([w,n,s,name,desc],i)=>'<div class="item"><div class="flex between"><b>'+name+'</b><span>'+(i>stage?'Locked':percent(i)+'%')+'</span></div><div class="track"><div style="width:'+percent(i)+'%"></div></div></div>').join('')
- $('pinHelp').textContent=freePlay?'The whole valley is open. Light green shows cut grass. Click to mark a spot.':plots[stage][4]+'. Gold marks the boundary. Light green is cut. '+(won?'Valley cleared.':'Mow '+clearPercent+'% to advance.')+' Click to mark a spot.'
+ $('regions').innerHTML=freePlay?'<div class="item">'+density+'% assets　·　'+percent(stage)+'% cut</div>':plots.map(([w,n,s,name,desc],i)=>(i>=7)!==!!tour?'':'<div class="item"><div class="flex between"><b>'+name+'</b><span>'+(i>stage?'Locked':percent(i)+'%')+'</span></div><div class="track"><div style="width:'+percent(i)+'%"></div></div></div>').join('')
+ $('pinHelp').textContent=freePlay?'The whole valley is open. Light green shows cut grass. Click to mark a spot.':plots[stage][4]+'. Gold marks the boundary. Light green is cut. '+(won?'Campaign cleared.':'Mow '+clearPercent+'% to advance.')+' Click to mark a spot.'
  $('clearPin').hidden=!waypoint
  $('summitPin').value=String(peaks.findIndex(([x,z])=>waypoint&&waypoint[0]===x&&waypoint[1]===z))
 }
@@ -206,6 +207,7 @@ function home(){
 }
 function refield(){
  if(!won&&!freePlay)return
+ if(tour){round++;if(!travelTo(0))round--;return}
  stage=freePlay?lastStage:0;round++;won=false;collected.clear();bits.fill(0);seedField();markPlot();mower.position.set(homeX,0,homeZ);yaw=camYaw=0;ensureClear();tread=0;tireMarks.count=0;waypoint=null
  persist();begin();message(freePlay?'Free Play   ·   Fresh grass':'Season '+round+'   ·   Fresh lawns and stars')
 }

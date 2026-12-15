@@ -1,12 +1,12 @@
 # Clover River Highlands 8
 
-Game creator · **msoruc**
+Game creators · **msoruc** and **Betul**
 
 Open **Settings & controls → Credits** for the [third-party assets, recordings, music and licenses](CREDITS.txt).
 
 **[Play Clover River online](https://clover-river.adorableclematis2.chatgpt.site)**
 
-An offline 3D mowing game for Mac and the browser. Start on the village green with the Clover Classic and **$2,000**. Spend it in the workshop, or save it for a new mower. Sell your clippings at the yellow grass market to earn more.
+An offline 3D mowing game for Mac and the browser. Start on the village green with the Clover Classic, a free Clover Push and **$2,000**. Spend it in the workshop, or save it for a new mower. Sell your clippings at the yellow grass market to earn more.
 
 ![The Clover Classic on the village green, facing the market](docs/clover-village.jpg)
 
@@ -20,7 +20,7 @@ Your progress is stored locally. Reopen the same edition in the same browser or 
 
 ## Free Play
 
-Choose **Free Play** beside the campaign button. The entire valley is open, with all six stock mowers available at the dealership. Free Play has its own money, machines, upgrades and mowing progress. There are no stage targets.
+Choose **Free Play** beside the campaign button. The entire valley is open, with all ten stock mowers available at the dealership. Free Play has its own money, machines, upgrades and mowing progress. There are no stage targets.
 
 Set **Asset density** in 1% steps, or use one of the five presets. The preview shows the layout before you drive.
 
@@ -38,7 +38,7 @@ The slider also sets how much condition each distinct collision costs. At 0% the
 
 ## The campaign
 
-Each cleared stage opens more land. Cut grass stays short when the weather changes, when a day passes and when you return to the game. At **95%**, the game automatically trims the remaining patches, awards the cash bonus and two stars, and opens the next stage. The dashboard shows how much grass you still need to cut to reach that target. Existing saves at or above 95% advance on load. After all seven stages you can explore the whole valley or start another campaign with your fleet and earnings.
+The first seven stages open up one valley. Stages 8–14 each take you to a new map. Cut grass stays short when the weather changes, when a day passes and when you return to the game. At **95%**, the game automatically trims the remaining patches, awards the cash bonus and two stars, and opens the next stage. The dashboard shows how much grass you still need to cut to reach that target. Existing saves at or above 95% advance on load. If you finished Beacon Coast in an older version, choose **Continue** to begin Cup Final with your fleet, upgrades, stars and wallet intact. After Lantern Fair, you can explore the fair or start a new campaign with your equipment and earnings.
 
 | Stage | Landscape | Clearing bonus |
 | --- | --- | ---: |
@@ -49,6 +49,21 @@ Each cleared stage opens more land. Cut grass stays short when the weather chang
 | Cedar Ridge | Wooded slopes and lookout towers | $7,200 |
 | Alpine Pass | Six summits | $11,000 |
 | Beacon Coast | Lighthouses and coastal meadows | $16,500 |
+| Cup Final | Striped football pitch, stands and floodlights | $5,200 |
+| Blossom Court | Flowering trees, lantern gates and pagodas | $8,200 |
+| Painted Canyon | Sandstone mesas and cacti | $12,500 |
+| Sunwheel Prairie | Turbines and rows of solar panels | $17,500 |
+| Kestrel Airfield | Grass runway, planes and hangars | $23,500 |
+| Kingfisher Keep | Castles, river crossings and stone circles | $31,200 |
+| Lantern Fair | Turning Ferris wheels, stalls and tents | $43,000 |
+
+## New machines
+
+![Walking the Clover Push across the Cup Final pitch](docs/clover-push.jpg)
+
+Press **B** to visit the dealership. Select **Clover Push** (01 / 10) to walk behind a petrol rotary or **Dewline Twin** ($5,800) for electric drive assist. Both have compact fixed decks. The operator adjusts stride, lean and pace as you push, reverse, turn or climb. Sell your load first if it will not fit the smaller hopper.
+
+**Hornet ZR** ($48,200) is a quick-turn rider. **Atlas Six** ($178,000) drives six wheels and carries a wide front deck. Both have folding wings. Each machine has its own upgrades, condition, paint and engine sound.
 
 ![Looking down the orchard lanes in Apple Row](docs/apple-row.jpg)
 

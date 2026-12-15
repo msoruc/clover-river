@@ -31,8 +31,9 @@ function crown(pine){
  let m=new T.MeshLambertMaterial({map:leafTex,alphaMap:alpha,vertexColors:true,alphaTest:.33,alphaToCoverage:true,side:T.DoubleSide})
  m.onBeforeCompile=s=>{
   s.uniforms.frost=snowActive;s.uniforms.windT=foliageWind;s.uniforms.windA=gust
-  s.vertexShader='uniform float windT,windA;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x+=windA*position.y*.006*sin(windT*1.44+position.z+position.y*.58);')
+  s.vertexShader='uniform float windT,windA;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x+=windA*position.y*.007*sin(windT*1.44+position.z+position.y*.58+modelMatrix[3].x*.21);')
   s.fragmentShader='uniform float frost;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+   ${!pine&&tour===2?'float petal=smoothstep(.03,.31,diffuseColor.g); diffuseColor.rgb=mix(vec3(.18,.032,.053),vec3(1.,.62,.71),petal)*(.63+.39*vColor.r);':''}
    float gathering=smoothstep(.035,.51,diffuseColor.g+vColor.g*.11);
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.68,.77,.83)*(.57+.32*min(vColor.g,1.45)),frost*gathering*.84);`).replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal*=faceDirection;')
  }
@@ -80,7 +81,20 @@ function tree(p,x,z,s=1,pine=false){
  p.add(plant);obstacleMeshes.push(plant)
 }
 function flowerbed(p,x,z,r,kind){
- if(kind==='rock'){
+ if(kind==='cactus'){
+  const g=group(p,x,altitude(x,z),z)
+  const stem=(x,y,h,r)=>{
+   cyl(g,0x397051,x,y,0,r,h);ball(g,0x53895e,x,y+h*.5,0,r,r,r)
+   for(let j=0;j<8;j++)cyl(g,0x699453,x+r*.95*sin(j*.785),y,r*.95*cos(j*.785),.017,h)
+  }
+  stem(0,1.79,3.81,.246)
+  for(let s of [-1,1]){
+   let b=1.6+.34*s
+   rod(g,0x467c52,[0,b,0],[.66*s,b+.2,0],.183);stem(.66*s,b+.76,1.34,.185)
+   ball(g,0xd84e43,.66*s,b+1.64,0,.135,.1,.15)
+  }
+  bake(g)
+ }else if(kind==='rock'){
   let stone=new T.Mesh(lodSet(shape3('rock'),'rock'),stoneM)
   stone.position.set(x,altitude(x,z)+r*.27,z);stone.scale.set(r*.84,r*.58,r*.95)
   stone.rotation.y=x*7.55;stone.castShadow=stone.receiveShadow=true;p.add(stone);obstacleMeshes.push(stone)

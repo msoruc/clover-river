@@ -176,22 +176,22 @@ function fit(id){
  signature=stamp;if(cleats)cleats.dispose();cleats=null
  body.traverse(o=>{if(o.isMesh){if(!o.geometry.userData.asset)o.geometry.dispose();o.material.dispose()}})
  wings.length=0;machineMaterials.length=0;body.clear();rearLights.length=0;extraWheels.forEach(q=>q.length=0);reels.length=0
- let p=group(body),m=group(body),g=group(body),glazing=group(body)
+ let p=group(body),m=group(body),g=group(body)
  let color=paints[finishes[id]]?.[1]??models[id].color
- let turn=id===1,harv=id===5
+ let harv=id===5
  let Wd=width(id)
- shade(body,0,.027,0,[3.3,3.77,3.9,4.1,3.24,4.4][id],[4.8,5.1,5.7,6.1,4.2,6.8][id],.93)
- mountMachine(id,color)
- details(id,p,m,g,k)
+ shade(body,0,.027,0,[3.3,3.77,3.9,4.1,3.24,4.4,1.7,2.1,3.8,5][id],[4.8,5.1,5.7,6.1,4.2,6.8,2.5,2.8,4.6,7][id],.93)
+ if(id>=6)buildMachine(id,color,p,m,g)
+ else{mountMachine(id,color);details(id,p,m,g,k)}
  fitLamps(id,m,k)
  if(id===1||id===5)for(let j of [-1,1]){
   rod(m,iron,[.49*j,.45,-1.33],[.66*j,.31,-1.85],.048)
   rod(m,steel,[.43*j,.79,-1.36],[.65*j,.41,-1.78],.029)
  }
- const dz=harv?-2.08:turn?-1.92:-.133
+ const dz=deckOffset(id)
  const root=coreSpan(id),reach=Wd/2-root,segments=reach>3.25?2:1
  const leftAndRight=[]
- for(let side of [-1,1]){
+ if(!walking(id))for(let side of [-1,1]){
   const pivot=group(body,side*root,.251,dz)
   const link=addHardware(body,'ram',side*(root-.245),.694,dz+.07)
   for(let j of [-1,1])addHardware(body,'joint',side*root,.349,dz+j*.345)
@@ -199,7 +199,7 @@ function fit(id){
   wings.push({pivot,side,extension,link,dz,reach,root})
   for(let k=0;k<segments;k++)leftAndRight.push([k?extension:pivot,side,reach/segments,side*(k+.5)*reach/segments,k===segments-1])
  }
- for(let [parent,side,span,x,tip] of [[body,0,root*2,0,false],...leftAndRight]){
+ if(!walking(id))for(let [parent,side,span,x,tip] of [[body,0,root*2,0,false],...leftAndRight]){
   const level=side?group(parent,x,-.251,0):group(parent,0,0,dz)
   let cover=group(level),blackout=group(level),gearbox=group(level)
   rounded(blackout,black,0,.176,0,span-.014,.194,1.137,.079)
@@ -267,7 +267,9 @@ function animateDeck(menu){
  }
 }
 function machineTick(menu){
- driver.visible=driver.visible&&preview!==4;driver.position.y=[-.093,.062,.447,.561,0,.534][preview]+body.position.y
+ walker.visible=walking(preview)&&mode!=='locker'&&(menu||view!==1)
+ if(walker.visible)poseWalker(menu)
+ driver.visible=driver.visible&&preview!==4&&!walking(preview);driver.position.y=[-.093,.062,.447,.561,0,.534,0,0,.075,.52][preview]+body.position.y
  scrollTracks()
  animateDeck(menu)
  forestLod()

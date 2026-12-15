@@ -5,20 +5,28 @@ function step(dt){
 
  if(energy>=22)overheated=false
  boosting=Boolean(hp(2)>=10&&keys.shift&&throttle>0&&!keys[' ']&&!overheated)
- let cap=boosting?maxSp()+boostAdd():throttle>0?maxSp():5,accel=(keys[' ']?brakeForce():boosting?15:10)*dt
+ let cap=boosting?maxSp()+boostAdd():throttle>0?maxSp():walking(unit)?.98:5,accel=(keys[' ']?brakeForce():boosting?15:10)*dt
+ if(walking(unit))accel=dt*(keys[' ']?5+up[8]:throttle===0?3.5:unit===6?1.67:2.1)
  let slopeGrade=incline(mower.position.x,mower.position.z,yaw)*Math.sign(throttle)
  cap*=1-clamp(slopeGrade*1.19,0,.42)*traction()
  if(plowing)cap*=.78-.28*min(1,pushedSnow/carryLimit())
  if(bankCells.size)cap/=1+min(3,1.74*bankHeight(mower.position.x,mower.position.z))
  cap*=.36+.64*min(1,hp(0)/45)
  speed+=clamp((keys[' ']?0:throttle*cap)-speed,-accel,accel)
- let p=mower.position,ox=p.x,oz=p.z
- moveSafe(turn*dt*grip()*(boosting?.84:1),speed*dt)
+ let p=mower.position,ox=p.x,oz=p.z,oa=yaw
+ let rate=turn*grip()*(boosting?.84:1)
+ if(walking(unit)){
+  // Foot speed limits pivot rate and keeps a running turn wider than a slow one.
+  gait.steer+=(rate*(.83-.38*min(1,abs(speed)/maxSp()))-gait.steer)*(1-Math.exp(-dt*10))
+  rate=gait.steer
+ }
+ moveSafe(rate*dt,speed*dt)
+ if(walking(unit))walkStep(dt,p.x-ox,p.z-oz,yaw-oa,slopeGrade)
  let dist=hypot(ox-p.x,oz-p.z)
  if(dist<dt*.01&&abs(speed)>.1)speed*=.4
  mileage+=Math.sign(speed)*dist
  for(let [w,r] of wheels){w.rotation.x-=Math.sign(speed)*dist/r;if(r<.4)w.rotation.y=turn*.32}
- for(let [w,r,front] of extraWheels[unit]){w.rotation.x-=Math.sign(speed)*dist/r;if(front)w.rotation.y+=(turn*.30-w.rotation.y)*min(1,dt*12)}
+ for(let [w,r,front] of extraWheels[unit]){w.rotation.x-=Math.sign(speed)*dist/r;if(unit===8&&!front)w.rotation.x-=(yaw-oa)*w.position.x/r;if(front)w.rotation.y+=(turn*.30-w.rotation.y)*min(1,dt*12)}
  body.position.y=.0014*sin(clock*22)
  driver.position.y=body.position.y;driver.rotation.z+=(turn*.066*min(1,abs(speed)/4)-driver.rotation.z)*dt*7
  for(let o of rearLights)o.material.opacity=keys[' ']?1:.13+night*.6
@@ -37,13 +45,14 @@ function step(dt){
  collected.add(prizeIDs[i]);reward('Star found')
  })
  if(waypoint&&hypot(p.x-waypoint[0],p.z-waypoint[1])<2.32){waypoint=null;message('Waypoint reached')}
- if(n)finishPlot()
+ if(n||saveFail)finishPlot()
  if(dirty||elapsed-saveAt>=4)persist()
 }
 function draw(dt){
  let menu=['home','options','garage','workshop','dealer','locker'].includes(mode)
  if(menu||mode==='play')clock+=dt
- for(let wheel of rotors)wheel.rotation.z=-clock*.35
+ for(let wheel of rotors)wheel.rotation.z=-clock*(wheel.userData.rate||.35)
+ for(const car of gondolas)car.rotation.z=clock*.135
  if(mode==='play'&&stageMessage>0&&(stageMessage-=dt)<=0)$('stageCard').hidden=true
  // Preview a manually selected sky on the title screen. No accumulation or thaw in menus.
  if(mode==='home'&&climate&&blendTime<blendLength)advanceWeather(dt,true)
@@ -72,6 +81,7 @@ function draw(dt){
  let fieldHour=time;if(menu)time=9.35;lighting();time=fieldHour;animateGarden();updateWeather(dt);updateLamps();if(mode==='play'){soundTick();if(clock>=nextHud){hud();nextHud=clock+.05}}
  uploadCrop()
 
+ balloon.visible=!tour||tour===7
  balloon.position.set(24+sin(clock*.047)*13,14.4+sin(clock*.28)*1.1,-26+cos(clock*.067)*9)
  bugs.position.set(p.x,0,p.z)
  driver.visible=!menu&&view!==1
@@ -104,10 +114,15 @@ function frame(t){
  if(mode==='play'||dt>=(['pause','options','atlas','setup'].includes(mode)?.08:.031)){draw(clamp(dt,0,.085));last=t}
  requestAnimationFrame(frame)
 }
-for(let m=0;m<6;m++)machineParts(m);makeGrass();seedField();markPlot();dropStars();fit(unit);initRain();syncSnow(true);
+for(let m=0;m<realMachines.length;m++)machineParts(m);makeGrass();seedField();markPlot();dropStars();fit(unit);initRain();syncSnow(true);
 mower.position.set(saved?.x??legacy.x,0,saved?.z??legacy.z);ensureClear()
 window.faster=!quality;if(!quality)size();syncVolume()
-if(freePlay){begin();persist()}else state('home')
+let autoStart=false
+try{autoStart=sessionStorage.getItem('cr2arrival')===String(stage);sessionStorage.removeItem('cr2arrival')}catch{}
+if(graduated)persist()
+if(freePlay){begin();persist()}
+else if(autoStart){begin();if(tour)arrival(stage-1)}
+else state('home')
 // Older campaigns can already be past the new target when loaded.
 finishPlot()
 requestAnimationFrame(frame)

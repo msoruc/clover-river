@@ -33,7 +33,7 @@ def menu_html():
     Underlined headings start a section. A URL links the line directly above it.
     """
     text = read('CREDITS.txt')
-    creator = re.search(r'^Game creator · (.+)$', text, re.M)
+    creator = re.search(r'^Game creators · (.+)$', text, re.M)
     if not creator or read('vendor/LICENSE').strip() not in text:
         raise ValueError('Missing creator or software license')
     groups = re.split(r'^(.+)\n-{3,}$', text, flags=re.M)
@@ -127,7 +127,7 @@ def audio(native):
         for name, data in songs.items():
             parts.append(f'<script type="application/octet-stream" id="song-{name}">{encode(data)}</script>')
         samples = 'motor grass thunder rain night meadow river bump'.split()
-        samples.extend(engine + mode for engine in ['vintage', 'deere', 'crawler', 'volt', 'forage']
+        samples.extend(engine + mode for engine in ['vintage', 'deere', 'crawler', 'volt', 'forage', 'push', 'twin', 'hornet', 'atlas']
                        for mode in ['Idle', 'Work'])
         for key in samples:
             filename = key + '.wav'

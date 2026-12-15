@@ -6,7 +6,7 @@ function cutCell(id){
 function collectGrass(n){
  let limit=capacity()*36
  if(cargo>=limit)return
- cargo=min(limit,cargo+Math.round(n*(hp(1)<35?.75:1)*(1+(unit===2?.22*up[6]:unit===5?.32*up[5]:0))))
+ cargo=min(limit,cargo+Math.round(n*(hp(1)<35?.75:1)*(1+(unit===2?.22*up[6]:unit===5?.32*up[5]:unit===8?.17*up[6]:0))))
  if(cargo===limit&&!depots.length){sell();return}
  if(cargo===limit){routeMarket();message('Hopper full • Excess grass is mulched. Follow the arrow.')}
 }
@@ -46,17 +46,18 @@ function closeDealer(){
  fit(unit)
  if(marketReturn==='play')begin();else state('home')
 }
-function browse(d){preview=(preview+d+models.length)%models.length;showOffer()}
+const showcase=[6,0,7,1,4,2,8,3,5,9]
+function browse(d){preview=showcase[(showcase.indexOf(preview)+d+models.length)%models.length];showOffer()}
 function showOffer(){
  cancelPreview()
  fit(preview)
  let m=models[preview],has=owned.includes(preview),current=preview===unit
  $('wallet').textContent=money(cash)
- $('kind').textContent='0'+(preview+1)+' / 06　·　'+m.type+(has?'　·　'+grade(preview)+'%':'')
+ $('kind').textContent=String(showcase.indexOf(preview)+1).padStart(2,'0')+' / '+models.length+'　·　'+m.type+(has?'　·　'+grade(preview)+'%':'')
  $('vehicleName').textContent=m.name
  $('listen').title='Preview · '+(engineVoice==='original'?'Original mower':motors[preview].label)
  $('story').textContent=m.desc+'  '+specific[preview].map(x=>x[0]).join(' + ')+'.'
- $('specs').innerHTML=[['Cut width',width(preview).toFixed(1)+' m'],['Top speed',Math.round((m.base+kits[preview][1]*1.55)*3.6)+' km/h'],['Hopper',capacity(preview).toLocaleString('en-US')+' L']].map(([k,v])=>'<div class="flex between"><span>'+k+'</span><b>'+v+'</b></div>').join('')
+ $('specs').innerHTML=[['Cut width',width(preview).toFixed(1)+' m'],['Top speed',Math.round(ratedSpeed(preview)*3.6)+' km/h'],['Hopper',capacity(preview).toLocaleString('en-US')+' L']].map(([k,v])=>'<div class="flex between"><span>'+k+'</span><b>'+v+'</b></div>').join('')
  $('buy').disabled=!current&&((!has&&cash<m.cost)||cargo>capacity(preview)*36)
  $('buy').textContent=current?'Upgrade mower':has?'Equip mower':'Buy  ·  '+money(m.cost)
  $('dealNote').textContent=current?'Equipped · '+kits[unit].reduce((a,b)=>a+b,0)+(kits[unit].reduce((a,b)=>a+b,0)===1?' part':' parts')+' fitted. Choose upgrades for this machine.':cargo>capacity(preview)*36?'Sell your grass before switching to a smaller hopper.':!has&&cash<m.cost?'Earn '+money(m.cost-cash)+' more. Sell grass for $1 per litre.':has?'Your installed parts are saved.':'Stock model. All upgrades start at level zero.'

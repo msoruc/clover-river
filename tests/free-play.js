@@ -32,7 +32,7 @@ module.exports=function testFreePlay(source,mem){
  `)
  assert.equal(tab.cr2launch,'0')
  eval(code+`
-  assert(freePlay);assert.equal(mode,'play');assert.equal(density,0);assert.equal(owned.length,6)
+  assert(freePlay);assert.equal(mode,'play');assert.equal(density,0);assert.equal(owned.length,10)
   assert.equal(stage,lastStage);assert.equal(total,N*Z);assert.equal(count,0)
   assert(mask.every(v=>v===255));assert(!hasRiver&&!water.visible&&!cordon)
   for(const a of [obstacles,barriers,buildings,prizes,depots,sites,world.children,decor.children,obstacleMeshes])assert(!a.length)

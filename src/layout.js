@@ -57,7 +57,7 @@ function fieldLayout(pct){
  }
  return layout
 }
-const layout=fieldLayout(density),{river:hasRiver,depots,prizes}=layout
+const layout=tour?destinationLayout():fieldLayout(density),{river:hasRiver,depots,prizes}=layout
 const obstacles=layout.obstacles.concat(layout.orchard)
 // Pickup IDs must survive density changes.
-const prizeIDs=prizes.map(o=>valley.prizes.indexOf(o))
+const prizeIDs=prizes.map((o,i)=>tour?i:valley.prizes.indexOf(o))

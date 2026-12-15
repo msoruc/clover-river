@@ -6,16 +6,16 @@ let code=require('fs').readFileSync(__dirname+'/../dist/game.js','utf8')
 code=code.replace(/new T.WebGLRenderer\(.*\)/,'{shadowMap:{},setPixelRatio(){},setSize(){},setRenderTarget(){},render(){}}').replace("requestAnimationFrame(frame)\n","")
 const mem={};global.localStorage={setItem:(k,v)=>mem[k]=v,getItem:k=>mem[k]||null}
 eval(code+`
-assert.deepStrictEqual(owned,[0]);assert.equal(cash,2000);assert.equal(unit,0);assert.equal(cargo,0)
+assert.deepStrictEqual(owned,[0,6]);assert.equal(cash,2000);assert.equal(unit,0);assert.equal(cargo,0)
 assert($('starsTotal').innerHTML.includes('$2,000'))
 assert.equal(stage,0)
 assert.equal(count,0)
 assert(!clearPose(24,30,0))
 assert(clearPose(homeX,homeZ,0))
-assert.equal(zoneSize.length,7)
-assert(zoneSize.every((v,i)=>v>0&&(!i||v>zoneSize[i-1])))
-assert.equal(new Set(yards).size,7)
-assert.equal(new Set(motors.map(m=>m.sample)).size,6)
+assert.equal(zoneSize.length,14)
+assert(zoneSize.slice(0,7).every((v,i)=>v>0&&(!i||v>zoneSize[i-1])))
+assert.equal(new Set(yards).size,14)
+assert.equal(new Set(motors.map(m=>m.sample)).size,10)
 state('play')
 for(let key of 'wasd'){
  let prevented=0,e={key,preventDefault(){prevented++}}
@@ -45,7 +45,25 @@ console.log('New player cash and saved purchase passed')
 assert.equal(count,done[0]);assert(count>0);assert.equal(0,mow())
 assert.equal(saved.stage,0);assert.deepEqual(saved.owned,owned)
 state('play')
-for(let s=0;s<=lastStage;s++){
+`)
+const layoutNames=new Set()
+let formerWinner
+const tab={}
+global.sessionStorage={getItem:k=>tab[k]??null,removeItem:k=>delete tab[k],setItem:(k,v)=>tab[k]=String(v)}
+const autoCode=code.replace('function playEngine(fresh=false){','function playEngine(fresh=false){return;')
+for(let destinationIndex=6;destinationIndex<=13;destinationIndex++)eval(autoCode+`
+if(destinationIndex===6)state('play')
+else{
+ assert.equal(mode,'play');assert.equal(stage,destinationIndex);assert.equal(tour,stage-6)
+ assert(!won);assert.equal(count,0);assert(zoneSize[stage]>100000)
+ assert.equal($('nextField').textContent,yards[stage])
+ assert(clearPose(mower.position.x,mower.position.z,yaw))
+ assert.equal(up[1],1);assert(owned.includes(6))
+ layoutNames.add(layout.plinths[0][4])
+ for(const [x,z] of prizes)assert(landOpen(x,z)&&clearPose(x,z,0,footprint(6,0,false)))
+ showMap()
+}
+for(let s=destinationIndex===6?0:stage;s<=destinationIndex;s++){
  assert.equal(stage,s)
  assert(!won)
  assert(done.slice(s+1).every(n=>n===0))
@@ -81,21 +99,58 @@ for(let s=0;s<=lastStage;s++){
  assert(done.slice(s+1).every(n=>n===0))
  finishPlot() // a second check must never pay twice
  assert.equal(cash,before+plots[s][5]);assert.equal(earned,stars+2)
+ if(s>=6&&s<lastStage){
+  assert(switchingField);assert.equal(mode,'transfer')
+  const next=JSON.parse(mem.cr2campaign1)
+  assert.equal(next.stage,s+1);assert(!next.bits);assert(!next.won)
+  assert.equal(next.earned,earned);assert.equal(next.cash,cash);assert.equal(next.cargo,cargo)
+  if(s===6)formerWinner={...next,stage:6,won:true,owned:[0],bits:Buffer.from(bits).toString('base64')}
+  onpagehide();persist();assert.equal(JSON.parse(mem.cr2campaign1).stage,s+1)
+  console.log('Departing',yards[s],zoneSize[s],'cells')
+  continue
+ }
  assert.equal(stage,min(lastStage,s+1))
  assert.equal(won,s===lastStage)
  assert.equal(JSON.parse(mem.cr2campaign1).stage,stage)
  assert.equal(JSON.parse(mem.cr2campaign1).won,won)
  console.log('Cleared',yards[s],zoneSize[s],'cells')
 }
-assert.equal(mode,'done');assert.equal(total,count);persist()
+if(stage===lastStage){assert.equal(mode,'done');assert.equal(total,count);persist()}
 `)
 eval(code+`
 assert.equal(total,count);assert.equal(stage,lastStage);assert(won)
 assert.equal(mow(),0)
 let balanceBefore=cash,levelBefore=round
 state('play');refield()
-assert.equal(stage,0);assert(!won);assert.equal(count,0)
-assert.equal(cash,balanceBefore);assert.equal(round,levelBefore+1)
+const restart=JSON.parse(mem.cr2campaign1)
+assert.equal(restart.stage,0);assert(!restart.won);assert(!restart.bits)
+assert.equal(restart.cash,balanceBefore);assert.equal(restart.round,levelBefore+1)
+`)
+assert.equal(layoutNames.size,7)
+eval(autoCode+`
+assert.equal(stage,0);assert(!tour);assert.equal(count,0);assert.equal(mode,'play')
+`)
+mem.cr2campaign1=JSON.stringify(formerWinner)
+eval(code+`
+assert.equal(stage,7);assert(!won);assert.equal(count,0);assert.equal(mode,'home')
+assert.equal(cash,formerWinner.cash);assert.equal(earned,formerWinner.earned)
+assert.equal(up[1],1);assert.deepEqual(owned,[0,6]);assert.equal(JSON.parse(mem.cr2campaign1).stage,7)
+state('play');cargo=0;cash=300000
+for(const id of [6,7,8,9]){
+ openDealer();preview=id;showOffer();let cost=models[id].cost,before=cash
+ assert(purchase());assert.equal(cash,before-cost);assert.equal(unit,id);assert.equal(up,kits[id])
+ assert.equal(extraWheels[id].length,id===9?6:4);assert(kits[id].every(x=>x===0))
+ state('play');mower.position.set(0,0,10);yaw=0;keys={w:true}
+ let previous=count
+ for(let t=0;t<50;t++)step(.016)
+ assert(count>previous);assert.equal(wings.length,walking(id)?0:2);assert(clearPose(mower.position.x,mower.position.z,yaw))
+ if(walking(id)){
+  poseWalker(false);assert(gait.amount>.5);assert(speed<=maxSp());assert(!toggleWidth())
+  assert(gait.limbs[0].boot.position.distanceTo(gait.limbs[1].boot.position)>.25)
+ }else assert(toggleWidth())
+ cargo=0
+}
+console.log('Saved champion migration and four new machines passed')
 console.log('Victory reload and voluntary new campaign passed')
 `)
 

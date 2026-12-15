@@ -65,7 +65,7 @@ function placeCamera(menu,p,dt){
   camera.lookAt(p.x+.19*d*camera.aspect,y,p.z)
  }else if(menu){
   const a=inspectCam.active?inspectCam.az:shop?2.34+clock*.165:2.36+.15*sin(clock*.33)
-  const dist=(shop?5.7:5.55)+max(.05,width(preview)-3)*(shop?.862:.70)+(preview===5?1.23:preview===1?1.54:0)
+  const dist=(walking(preview)?4.34:shop?5.7:5.55)+max(.05,width(preview)-3)*(shop?.862:.70)+(preview===5?1.23:preview===1?1.54:0)
   const h=(shop?1.85+dist*.073:1.21),r=hypot(dist,h)*inspectCam.zoom
   const theta=clamp(Math.atan2(h,dist)+inspectCam.tilt,-.025,1.18),d=r*cos(theta)
   const tx=(shop?.223:.182)*r*clamp(camera.aspect/1.6,.85,1.53)
@@ -76,20 +76,20 @@ function placeCamera(menu,p,dt){
   camera.position.set(p.x+d*sin(t)*sin(mapCam.az),p.y+d*cos(t),p.z+d*sin(t)*cos(mapCam.az))
   camera.lookAt(p)
  }else if(view===1){
-  let h=[1.77,2.12,2.17,2.68,1.34,2.54][unit],z=[-.18,-.21,-.81,-.7,-.18,-1.58][unit]
+  let h=[1.77,2.12,2.17,2.68,1.34,2.54,1.63,1.63,1.81,2.33][unit],z=[-.18,-.21,-.81,-.7,-.18,-1.58,1.37,1.37,-.24,-.52][unit]
   camera.position.set(0,h+body.position.y,z).applyQuaternion(mower.quaternion).add(p)
   const a=cabCam.az,t=cabCam.tilt+Math.atan2(.69-h,6+z)
   camera.lookAt(orbitTarget.set(-sin(a)*cos(t),sin(t),-cos(a)*cos(t)).applyQuaternion(mower.quaternion).add(camera.position))
   camYaw=yaw
  }else{
   camYaw+=(yaw-camYaw)*(1-Math.exp(-dt*8))
-  let d=[5.48,5.69,6.03,6.76,4.78,6.8][unit]+max(0,2*clearanceHalf(unit)-4)*.42+bladeView*.82
+  let d=[5.48,5.69,6.03,6.76,4.78,6.8,4.57,4.81,5.64,7.12][unit]+max(0,2*clearanceHalf(unit)-4)*.42+bladeView*.82
   const a=sin(camYaw+fieldCam.az),b=cos(camYaw+fieldCam.az),zScale=fieldCam.zoom
-  const lift=(unit===4?3.03:3.63)+max(0,d-6)*.38+bladeView*3.92,focus=1.19-bladeView*.46
+  const lift=(walking(unit)?2.9:unit===4?3.03:3.63)+max(0,d-6)*.38+bladeView*3.92,focus=1.19-bladeView*.46
   const r=hypot(d,lift-focus)*zScale,t=clamp(Math.atan2(lift-focus,d)+fieldCam.tilt,-.055,1.29)
   const x=p.x+a*r*cos(t)+b*bladeView*1.17,z=p.z+b*r*cos(t)-a*bladeView*1.17
   rise+=(max(0,abs(x)-W,abs(z)-H)*.77-rise)*(1-Math.exp(-dt*9))
-  const base=altitude(x,z),lead=(2.47+bladeView*.69)*min(1,zScale)*max(0,cos(fieldCam.az))**2
+  const base=altitude(x,z),lead=((walking(unit)?.4:2.47)+bladeView*.69)*min(1,zScale)*max(0,cos(fieldCam.az))**2
   let y=max(base+.65,p.y*.55+base*.45+focus+r*sin(t)+rise)
   for(let i=1;i<=4;i++){
    let f=i*.2,xx=p.x+(x-p.x)*f,zz=p.z+(z-p.z)*f

@@ -69,7 +69,7 @@ ranges = {}
 with ZipFile(ROOT / 'audio/ambience.pack') as bank:
     songs = {'theme': save('theme.mp3', bank.read('Dawn.mp3'))}
     keys = 'motor grass thunder rain night meadow river bump'.split()
-    keys += [engine + mode for engine in ['vintage', 'deere', 'crawler', 'volt', 'forage'] for mode in ['Idle', 'Work']]
+    keys += [engine + mode for engine in ['vintage', 'deere', 'crawler', 'volt', 'forage', 'push', 'twin', 'hornet', 'atlas'] for mode in ['Idle', 'Work']]
     for key in keys:
         name = key + '.wav'
         data = bank.read(name) if name in bank.namelist() else (ROOT / 'audio' / name).read_bytes()
@@ -101,7 +101,7 @@ js = span(js, "   let tag=$('song-'+id)", "   if(id==='theme')themePCM=pcm", """
 js = sub(js, 'antialias:true', 'antialias:!window.touchField')
 js = sub(js, 'quality=saved?.quality??legacy.quality', 'quality=saved?.quality??(window.touchField?0:legacy.quality)')
 js = sub(js, 'mode=s;menuAudio()', 'mode=s;document.body.dataset.screen=s;menuAudio()')
-js = sub(js, 'p.set(0,0,32)', "p.set(mode==='home'?8:0,0,32)")
+js = sub(js, 'p.set(0,0,32)', "p.set(mode==='home'&&!tour?8:0,0,32)")
 js = sub(js, 'if(menu)time=9.35', "if(menu)time=mode==='home'?16.5:9.35")
 js = sub(js, 'zScale=fieldCam.zoom', 'zScale=fieldCam.zoom*clamp(.80/camera.aspect,1,1.92)')
 js = sub(js, ' const shop=mode', " const portrait=(innerWidth<innerHeight||innerWidth<=630)&&mode==='home'\n const shop=mode")
@@ -123,7 +123,7 @@ html = sub(html, '<body><div id="ui">', '<body>' + read('web/welcome.html') + '<
 html = sub(html, '<button class="pill" id="driverHome">J　Driver</button>', '<button class="pill" id="driverHome">Driver</button>')
 html = sub(html, '<div id="logo">Clover<br>River<i>HIGHLANDS 8</i></div>', '<div id="logo">__TITLE__</div>')
 html = sub(html, 'Mower dealership　→', 'Dealership')
-html = sub(html, 'CAMPAIGN　 /　 SEVEN STAGES', 'Campaign')
+html = sub(html, 'CAMPAIGN　 /　 14 STAGES', 'Campaign')
 html = sub(html, '<section id="home">','<section id="home">' + read('web/top.html'))
 html = sub(html, '<div id="hud" hidden>', '<div id="hud" hidden>' + read('web/touch.html'))
 html = html.replace('__TITLE__',read('web/wordmark.html')).replace('__VERSION__',VERSION)

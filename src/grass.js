@@ -7,7 +7,7 @@ if(saved?.bits){
 }
 let greenSurface
 const field=group(scene),decor=group(scene),petals=new Map(),tiny=new T.Matrix4().makeScale(0,0,0)
-const groundColors=[0x367036,0x416635,0x537c31,0x397148,0x356451,0x64823e,0x708741,0x527739,0x215845,0x617935,0x928048,0x407457],clipped=0xafe16c
+const groundColors=[0x367036,0x416635,0x537c31,0x397148,0x356451,0x64823e,0x708741,0x527739,0x215845,0x617935,0x928048,0x407457,0x345d40,0x4a7533],clipped=0xafe16c
 const isDone=id=>bits[id>>3] & 1<<(id&7)
 const gridTex=new T.DataTexture(mask,N,Z,T.RedFormat);gridTex.needsUpdate=true
 const turfMap=new T.CanvasTexture(map);turfMap.colorSpace=T.SRGBColorSpace;turfMap.generateMipmaps=false;turfMap.minFilter=T.LinearFilter
@@ -70,15 +70,16 @@ grassM.onBeforeCompile=s=>{
    #include <map_fragment>
  }`)
  s.uniforms.covered=snowOnTurf;s.uniforms.lanes={value:snowTex};s.uniforms.filled=wetU.filled;s.uniforms.heights={value:elevTex};s.uniforms.breeze=wind;s.uniforms.gust=gust;s.uniforms.mask={value:gridTex}
- s.vertexShader=deepWet+driftShader+'uniform float covered;uniform sampler2D lanes;uniform sampler2D heights;uniform float breeze,gust;uniform sampler2D mask;attribute vec2 root;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+ s.vertexShader=turfArt+deepWet+driftShader+'uniform float covered;uniform sampler2D lanes;uniform sampler2D heights;uniform float breeze,gust;uniform sampler2D mask;attribute vec2 root;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
  vec2 loc=root+modelMatrix[3].xz;
  vec2 coord=loc/vec2(336.,288.)+.5;
  float m=texture2D(mask,coord).r;if(m<.99)m*=1.41667;
  vec2 lanesHere=texture2D(lanes,coord).rg;
  float powder=max(lanesHere.g,surfaceDepth(loc,covered)*(1.-lanesHere.r));
- float wave=.19+sin(1.68*breeze+loc.x*1.23+loc.y*.55)+.36*sin(3.3*breeze+loc.y*2.2);
+ float wave=.19+.51*sin(breeze*1.13+loc.x*.54+loc.y*.26)+sin(1.68*breeze+loc.x*1.23+loc.y*.55)+.36*sin(3.3*breeze+loc.y*2.2);
  float patchV=sin(loc.x*.8+loc.y*.64)+.6*sin(loc.y*1.5)+.55*cos(loc.y*.34-loc.x*.29);
- transformed.x+=position.y*.116*wave*gust;transformed.z+=position.y*.057*wave;
+ float flex=position.y*(.44+1.4*position.y);
+ transformed.x+=flex*.117*wave*gust;transformed.z+=flex*.064*wave;
  float distant=smoothstep(14.,29.,distance(cameraPosition.xz,loc));
  transformed.y*=smoothstep(.075,1.,m)*(1.-distant)*(1.+patchV*.14);
  transformed.y-=distant*.05;
@@ -86,7 +87,8 @@ grassM.onBeforeCompile=s=>{
  vColor.rgb*=vec3(.82+.105*patchV,.915+.053*patchV,.95+.042*patchV);
  vColor.rgb=mix(vColor.rgb,vColor.rgb*vec3(1.85,1.21,1.16),straw*.55);
  float blade=clamp(position.y*2.2,0.,1.);
- vColor.rgb+=vec3(.046,.061,.019)*blade*blade;
+ vColor.rgb+=vec3(.064,.074,.025)*blade*blade;
+ vColor.rgb=fieldColour(vColor.rgb,loc)*(.77+.34*blade);
  transformed.y*=1.-smoothstep(.0,.98,powder);
  transformed.y-=.054*smoothstep(.75,1.,powder);
  vColor.rgb=mix(vColor.rgb,vec3(.75,.84,.91)*(.47+.26*blade),powder*.96);
@@ -151,7 +153,7 @@ function makeGrass(){
  Object.assign(s.uniforms,wetU)
  s.vertexShader='varying vec3 wetPos;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
  wetPos=(modelMatrix*vec4(position,1.)).xyz;`)
- s.fragmentShader=(driftShader+noiseCode+deepWet+rainSurface+'\nuniform float damp,covered;uniform sampler2D lanes,cover,wild,sod,under;\n'+s.fragmentShader).replace('#include <map_fragment>',`#include <map_fragment>
+ s.fragmentShader=(turfArt+driftShader+noiseCode+deepWet+rainSurface+'\nuniform float damp,covered;uniform sampler2D lanes,cover,wild,sod,under;\n'+s.fragmentShader).replace('#include <map_fragment>',`#include <map_fragment>
  vec2 uv=vec2(vMapUv.x,1.-vMapUv.y);
  float biomass=texture2D(cover,uv).r;if(biomass<.99)biomass*=1.41667;
  vec2 uvW=uv*vec2(336.,288.)-vec2(168.,144.);
@@ -160,7 +162,7 @@ function makeGrass(){
  float weathered=noise2(uvW*.057);
  vec3 underbrush=texture2D(under,uvW*.354+meadow.rg*.12).rgb;
  vec3 turf=mix(vec3(.14,.235,.059),vec3(.243,.321,.115),weathered);
- turf*=.795+.45*sqrt(underbrush.g)+.09*smoothstep(-.2,.2,sin(uvW.x*1.41+uvW.y*.29));
+ turf*=.795+.45*sqrt(underbrush.g)+.09*smoothstep(-.2,.2,sin(uvW.x*1.41+uvW.y*.29+weathered*.51));
  float bladeCover=smoothstep(.01,.97,biomass);
  vec3 tallGrass=mix(vec3(.057,.097,.026),vec3(.143,.189,.062),weathered);
  float detail=clamp(.18+dot(lawnDetail,vec3(1.3,2.24,.78))+.99*meadow.g,.37,1.59);
@@ -172,7 +174,10 @@ function makeGrass(){
  tallGrass+=underbrush*vec3(.069,.116,.03);
 
  if(biomass>.001){
- diffuseColor.rgb=mix(turf,tallGrass,bladeCover)*detail;
+ float shadeBand=noise2(uvW*.034+vec2(rainTime*.013,0.));
+ float grain=.90+.17*noise2(uvW*7.+meadow.gb);
+ diffuseColor.rgb=fieldColour(mix(turf*grain,tallGrass,bladeCover)*detail,uvW);
+ diffuseColor.rgb*=.88+.18*smoothstep(.16,.68,shadeBand);
  diffuseColor.rgb*=.88+.32*sqrt(lawnDetail.g);
  }else diffuseColor.rgb*=.69+detail*.4;
  float film=smoothstep(.33,.86,noise2(uvW*.66)+noise2(uvW*4.)*.16)*damp;
@@ -248,8 +253,9 @@ function seedField(){
  }
  zoneSize.fill(0);done.fill(0);total=count=0
  for(let j=0;j<Z;j++)for(let i=0;i<N;i++){
-  let x=(i+.5)/R-W,z=(j+.5)/R-H,id=i+j*N,zone=area(x,z),c=groundColors[zone],ok=true
-  if(hasRiver&&abs(z)<6){c=atBridge(x)?0xcb8854:0x36a5c5;ok=false}
+  let x=(i+.5)/R-W,z=(j+.5)/R-H,id=i+j*N,zone=area(x,z),c=groundColors[zone],ok=!tour||landOpen(x,z)
+  if(!ok)c=0x354730
+  if(ok&&hasRiver&&abs(z)<6){c=atBridge(x)?0xcb8854:0x36a5c5;ok=false}
   else if(hasRiver&&abs(x)<2.35){c=0xe3bf84;ok=false}
   else if(depots.some(([u,v])=>abs(u-x)<5.1&&z>v-10.5&&z<v+3.6)){c=0xffb632;ok=false}
   else if(blocked[id]){c=0x555635;ok=false}
@@ -277,7 +283,9 @@ function track(x,z){
  lastX=x;lastZ=z
  for(let j of [-1,1]){
  let m=new T.Matrix4().makeRotationY(yaw).multiply(new T.Matrix4().makeRotationX(-pi/2))
- let a=x+.87*sin(yaw)+j*.84*cos(yaw),b=z+.87*cos(yaw)-j*.84*sin(yaw)
+ let axle=walking(unit)?.34:.87,trackWidth=unit===6?.32:unit===7?.55:.84
+ if(walking(unit))m.scale(new T.Vector3(.27,1,1))
+ let a=x+axle*sin(yaw)+j*trackWidth*cos(yaw),b=z+axle*cos(yaw)-j*trackWidth*sin(yaw)
  m.premultiply(new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(axisUp,slope(a,b))))
  m.setPosition(a,altitude(a,b)+.018,b)
  tireMarks.setMatrixAt(tread++%1100,m)

@@ -1,12 +1,11 @@
-### Game credits
+# Clover River 8.2.0
 
-Clover River Highlands 8 was created by **msoruc**.
+Created by **msoruc** and **Betul**.
 
-Open **Settings & controls → Credits** to see the game creator and explore separate credits for vehicle models, landscapes, textures, recordings, music and software. The Mac, offline and [online game](https://clover-river.adorableclematis2.chatgpt.site) now share the same credits and source links.
+**Seven new destinations** follow Beacon Coast. Continue a completed Stage 7 save to start on the Cup Final pitch. Cut 95% of each field to travel to the next, ending at Lantern Fair. Your fleet, upgrades, earnings and stars come along.
 
-**Downloads**
+The dealership now has **ten mowers**. Clover Push is free, with an operator who walks, leans and turns behind the handle. Dewline Twin adds electric assist. Hornet ZR and Atlas Six offer folding decks for bigger fields. Try all ten in Free Play.
 
-* **Clover-River-Mac.zip** contains the standalone Mac app. The app uses local ad hoc signing. macOS may flag it as an unidentified developer.
-* **Clover-River-Offline.zip** contains an offline HTML game and credits. Extract the archive and open the HTML file in a WebGL-capable browser.
+This release adds new grass shading and field markings, flowering trees, improved mountain haze, animated scenery and four pairs of engine recordings mixed from the credited sound library. Find the full credits in Settings & controls.
 
-This is a noncommercial game. See CREDITS.txt for third-party assets, modifications and licenses.
+[Play in a browser](https://clover-river.adorableclematis2.chatgpt.site/) or download the Mac app or offline HTML game below. Reopen the same edition to continue your local save.

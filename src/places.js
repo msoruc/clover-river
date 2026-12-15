@@ -6,6 +6,7 @@ function landmarks(){
   const g=group(scene,x,altitude(x,z),z)
   sites.push([g,w,d]);return g
  }
+ if(tour){buildDestination(site);for(const [g] of sites)bake(g);return}
  for(let [i,[x,z,a]] of cottages.entries()){
   if(!layout.cottages.includes(cottages[i]))continue
   const h=site(x,z,3.33,2.66);h.rotation.y=a

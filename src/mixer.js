@@ -6,7 +6,11 @@ const motors=[
  {sample:'deere',label:'Utility diesel',rpm:1,mower:.51},
  {sample:'crawler',label:'Heavy crawler',rpm:.958,mower:.62},
  {sample:'volt',label:'Electric drive',rpm:.97,mower:0},
- {sample:'forage',label:'Harvest diesel',rpm:.945,mower:.46}
+ {sample:'forage',label:'Harvest diesel',rpm:.945,mower:.46},
+ {sample:'push',label:'Push rotary',rpm:1,mower:0},
+ {sample:'twin',label:'Twin electric',rpm:1,mower:0},
+ {sample:'hornet',label:'Sport twin',rpm:1,mower:.35},
+ {sample:'atlas',label:'Six-wheel diesel',rpm:.98,mower:.23}
 ]
 let engineVoice=get('engineVoice','field')
 $('engineVoice').value=engineVoice
@@ -106,13 +110,13 @@ function windDown(rack){
  for(let v of Object.values(rack.tracks))if(v)v.source.stop(t+.145)
 }
 function rev(rack,v,cut,boost,run){
- const q=rack.tracks,ev=!rack.original&&rack.id===4,driving=rack===engineRack
+ const q=rack.tracks,ev=!rack.original&&(rack.id===4||rack.id===7),driving=rack===engineRack
  const grade=driving?clamp(incline(mower.position.x,mower.position.z,yaw)*Math.sign(speed),0,.5):0
  const drag=driving&&plowing?snowLoad:cut
  // A governed mower stays near working speed. Load causes a small dip on slopes.
  const demand=clamp(v*.83+drag*.13+grade*.3+(boost?.07:0),0,.985)*run
  const idle=Math.sqrt(1-demand),work=Math.sqrt(demand)
- const cab=driving&&view===1&&[2,3,5].includes(rack.id)
+ const cab=driving&&view===1&&[2,3,5,9].includes(rack.id)
  const strength=rack.quiet?.65:.83
  smooth(rack.tone.gain,(rack.quiet?-11:-3)-(cab?3:0),.4)
  const blade=rack.original?1:rack.cfg.mower

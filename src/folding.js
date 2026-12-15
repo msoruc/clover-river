@@ -14,7 +14,7 @@ function addHardware(parent,part,x=0,y=0,z=0){
  let o=new T.Mesh(hardware[part],m)
  o.castShadow=o.receiveShadow=true;o.position.set(x,y,z);parent.add(o);return o
 }
-const coreSpan=id=>[.81,.935,1.09,1.27,.99,1.485][id]
+const coreSpan=id=>walking(id)?width(id)*.5:[.81,.935,1.09,1.27,.99,1.485,0,0,1.05,1.55][id]
 const tightState=models.map((m,i)=>Boolean((saved||legacy).compact?.[i]))
 let jointTravel=tightState[unit]?1:0,travelMachine=unit
 const easeJoint=t=>t*t*(3-2*t)
@@ -40,6 +40,7 @@ function sameSpotSafe(t,blade=plowing){
 }
 function toggleWidth(){
  if(mode!=='play')return false
+ if(walking(unit)){message('Fixed deck · Already compact');return false}
  if(travelMachine!==unit)resetTravel()
  if(tightState[unit]&&!sameSpotSafe(0)){
   message('No room to unfold   ·   Move into the open');return false
@@ -66,6 +67,7 @@ function tickTravel(dt){
  if(jointTravel===target)dirty=true
 }
 function widthHud(){
+ $('foldGear').hidden=walking(unit)
  let closed=tightState[unit],moving=jointTravel!==+closed
  $('foldGear').className=closed?'packed':''
  $('foldText').textContent=moving?(closed?'Folding…':'Opening…'):(closed?'Unfold':'Fold in')

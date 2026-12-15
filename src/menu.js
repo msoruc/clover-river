@@ -23,16 +23,16 @@ function renderMenu(s){
  const end=s==='done',options=s==='options'
  $('weather').value=climate;$('graphics').value=quality;$('cycle').value=cycle
  $('caption').textContent=freePlay?'Free Play   /   '+density+'% assets':'Campaign   /   Stage '+(stage+1)+' of '+plots.length
- $('result').textContent=options?'Settings':end?'Valley cleared':'Paused'
+ $('result').textContent=options?'Settings':end?'Campaign cleared':'Paused'
  $('placeName').textContent=freePlay?(density?'Open valley':'Grass only'):yards[stage]
  $('fieldTime').textContent=labelTime()
  $('machineName').textContent=model().name
  $('cutReadout').textContent=percent(stage)+'% cut'
  $('menuFill').style.width=percent(stage)+'%'
  $('detail').textContent=freePlay?(density?freeHit(density)+'% damage per hit. ':'No damage. ') +(depots.length?'Visit a market to sell grass.':'Sell anywhere with E. Full loads sell automatically.'):
-  won?'All seven stages cleared. A new campaign keeps your fleet and earnings.':
+  won?'All fourteen stages cleared. A new campaign keeps your fleet and earnings.':
   'Cut '+clearPercent+'% to advance. Press G to find the nearest patch of uncut grass.'
- $('again').textContent=options?'Back to menu':end?'Explore valley':'Resume'
+ $('again').textContent=options?'Back to menu':end?'Explore the fair':'Resume'
  $('leave').hidden=options
  $('refresh').hidden=(!won&&!freePlay)||options
  $('refresh').textContent=freePlay?'Reset grass':'New campaign'
@@ -62,7 +62,7 @@ function previewLayout(pct){
  c.setTransform(2,0,0,2,2*W,2*H)
  c.fillStyle='#92bd68';c.fillRect(-W,-H,W*2,H*2)
  // Contours locate the six permanent hills, independent of object density.
- for(const [x,z,,r] of peaks){
+ for(const [x,z,,r] of valleyPeaks){
   for(let k=5;k>=1;k--){
    c.fillStyle='#fdf1a425';c.strokeStyle='#325f382d';c.lineWidth=1
    c.beginPath();c.ellipse(x,z,r*k*.28,r*k*.24,x,0,2*pi);c.fill();c.stroke()
@@ -100,7 +100,7 @@ function openSetup(){
  const prior=freePlay?saved:get('free1',null)
  state('setup')
  $('launchField').textContent=freePlay?'Apply & resume':prior?'Continue Free Play':'Start Free Play'
- $('fieldNote').textContent=prior||freePlay?'Changing the layout keeps your cut grass. Your campaign stays separate.':'All six mowers are ready to drive. This field saves separately from your campaign.'
+ $('fieldNote').textContent=prior||freePlay?'Changing the layout keeps your cut grass. Your campaign stays separate.':'All ten mowers are ready to drive. This field saves separately from your campaign.'
  previewLayout(freePlay?density:prior?.density??50)
 }
 function cancelSetup(){state(freePlay?'pause':'home')}

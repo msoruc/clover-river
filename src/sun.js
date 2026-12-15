@@ -23,9 +23,11 @@ void main(){
  vec2 coord=a.xz/(a.y+.075)*1.15+vec2(drift*.007,drift*.003);
  float v=clouds(coord);
  float cloudsVisible=smoothstep(.5,.73,v)*smoothstep(.02,.22,a.y);
- float glow=smoothstep(.5,.83,v)*.35+.68;
+ float rim=(1.-smoothstep(.51,.72,v))*exp(-1.98*d);
+ float glow=.66+.31*smoothstep(.51,.88,v)+rim*.45;
  vec3 cloudsCol=mix(mix(vec3(.91,.95,1.),lo,.38)*glow,vec3(.1,.125,.22)*glow,darkness);
- color=mix(color,cloudsCol,cloudsVisible*.84);color=mix(color,mix(lo,hi,smoothstep(.02,.4,a.y))*(.5+.76*v),cloud*smoothstep(.02,.16,a.y));
+ cloudsCol+=vec3(.55,.34,.21)*rim*(1.-darkness);
+ color=mix(color,cloudsCol,cloudsVisible*.88);color=mix(color,mix(lo,hi,smoothstep(.02,.4,a.y))*(.5+.76*v),cloud*smoothstep(.02,.16,a.y));
  }
  gl_FragColor=vec4(color,1.);
  #include <colorspace_fragment>

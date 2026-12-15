@@ -72,7 +72,7 @@ onkeydown=e=>{
  }
  else if(k==='c'&&mode==='play'){view=(view+1)%3;message(['Chase view','Driver view','Overhead view'][view])}
  else if(k==='m')mute()
- else if(k==='r'&&mode==='play'){if(pushedSnow)leaveBank();mower.position.set(homeX,0,homeZ);yaw=camYaw=speed=0;ensureClear();message(freePlay?'Back at the starting point':'Back at Clover Village');persist()}
+ else if(k==='r'&&mode==='play'){if(pushedSnow)leaveBank();mower.position.set(tour?0:homeX,0,tour?38:homeZ);yaw=camYaw=speed=0;ensureClear();message(freePlay?'Back at the starting point':'Back at '+(tour?yards[stage]:'Clover Village'));persist()}
  else if(k==='u'){if(mode==='workshop')begin();else if(['play','home','pause','garage'].includes(mode))state('workshop')}
  else if(k==='o'&&['play','home','workshop'].includes(mode))state('garage')
  else if(k==='tab'){if(mode==='play')state('atlas');else if(mode==='atlas')begin()}

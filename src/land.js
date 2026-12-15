@@ -22,10 +22,10 @@ function barn(x,z,a,f){
  box(h,cream,0,4.17,3.7,4.2,.24,.35);box(h,cream,0,6,3.57,1.66,1.56,.2)
  box(h,0x38516d,0,6,3.7,1.42,1.3,.12)
 }
-if(density>=35)barn(26,149.2,pi,0xca5141)
-if(density>=75)barn(-173,21,pi/2,0xc16549)
-if(density<40)world.remove(house)
-if(density<65){world.remove(mill);fan.visible=false}
+if(!tour&&density>=35)barn(26,149.2,pi,0xca5141)
+if(!tour&&density>=75)barn(-173,21,pi/2,0xc16549)
+if(tour||density<40)world.remove(house)
+if(tour||density<65){world.remove(mill);fan.visible=false}
 if(hasRiver){
 for(let j of [-1,1]){
  box(world,0xb99863,0,-.18,j*6,336,.37,.3)
@@ -50,11 +50,11 @@ for(let x of bridges){
  }
 }
 }
-if(density>=40)for(let x of [-39.65,-32.35]){
+if(!tour&&density>=40)for(let x of [-39.65,-32.35]){
  halo(glows,x,2.26,-145.85,5,.58)
  box(glows,0xffbb51,x,2.3,-146.78,2.09,1.92,.037).material=lampMat
 }
-makeDepots();plantHorizon();landmarks()
+makeDepots();if(!tour)plantHorizon();landmarks()
 if(lampGroup.children.length)bake(lampGroup).material=lampMat
 // Keep contiguous objects in local draw groups so whole stretches of river bank can be culled.
 {
@@ -91,8 +91,8 @@ function ridges(){
  let a=2*pi*k/lng,t=h*.1,r=1.08+.28*t+.06*ring+.046*sin(a*19+t*3)+.038*cos(a*7+t*2)
  let s=sin(a),c=cos(a),x=200*s*r,z=176*c*r
  let crown=39+sin(a*7+ring)*5+7*cos(13*a)+4*sin(a*27)+3.8*cos(a*41)+rand()*5+ring*10
- let y=Math.pow(t,1.35)*(crown+2.1*sin(a*41+8*t))-3
- let col=new T.Color(y>41+sin(a*22)*4?0xdce7ea:ring?0x6a7b87:0x4a625a)
+ let y=Math.pow(t,1.35)*(crown+2.1*sin(a*41+8*t))*(ring?1.:.65)-3
+ let col=new T.Color(tour===3?(ring?0xbb7356:0xa84c32):y>41+sin(a*22)*4?0xdce7ea:ring?0x6a7b87:0x4a625a)
  col.multiplyScalar(.72+.26*rand()+.12*cos(a*40))
  line.push([x,y,z,col])
  }
@@ -108,7 +108,16 @@ function ridges(){
  for(let i=0;i<pts.length;i+=3)uv.push((pts[i]+pts[i+2])*.11,pts[i+1]*.12)
  geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
  const rockMat=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true,map:tex('stone',true)})
- rockMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',`diffuseColor.rgb*=.75+texture2D(map,vMapUv).rgb*1.38;`)}
+ // The distant ring keeps its detail on clear days. In heavy fog the
+ // moving front still hides both ridges behind the same horizon colour.
+ rockMat.onBeforeCompile=s=>{
+  s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',`
+   vec3 stone=texture2D(map,vMapUv).rgb;
+   diffuseColor.rgb*=.62+stone*1.61;`).replace('#include <fog_fragment>',`
+   float veil=max(.0025,fogDensity-.0053)*vFogDepth;
+   float aerial=1.-.93*exp(-veil*veil);
+   gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,aerial);`)
+ }
  const mountains=new T.Mesh(geo,rockMat)
  scene.add(mountains)
 }

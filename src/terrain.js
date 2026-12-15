@@ -1,12 +1,19 @@
-const peaks=[[-131,-105,23,32,'Pine Crown'],[124,-108,20,29,'Windward Tor'],[-120,105,21,34,'Amber Rise'],[130,103,25,35,'Cloudrest'],[26,100,13,23,'Shepherd Hill'],[-41,-80,10,26,'West Ridge']]
+const valleyPeaks=[[-131,-105,23,32,'Pine Crown'],[124,-108,20,29,'Windward Tor'],[-120,105,21,34,'Amber Rise'],[130,103,25,35,'Cloudrest'],[26,100,13,23,'Shepherd Hill'],[-41,-80,10,26,'West Ridge']]
+const peaks=tour?layout.peaks:valleyPeaks
 const smoothStep=(lo,hi,n)=>{let t=clamp((n-lo)/(hi-lo),0,1);return t*t*(3-2*t)}
 const hx=W*4+1,hz=H*4+1,elevation=new Float32Array(hx*hz),heights=new Uint8Array(hx*hz*4)
 function hill(x,z){
+ if(tour===1||tour===5)return 0
  let h=2.9+1.43*sin(x*.073+cos(z*.055))+.78*sin(z*.111+x*.054)+.43*sin(z*.137-x*.153)+1.09*cos(x*.066-z*.102)
+ if(tour===2)h=1.5+1.28*cos(x*.18)*sin(z*.112)
+ if(tour===3)h=1+4*(1+sin(x*.12+sin(z*.09)))+2*sin(z*.09)
+ if(tour===4)h=3+2.3*cos(z*.145)+.7*sin(x*.099)
+ if(tour===7)h=.62+.55*cos(z*.108)*sin(x*.24)
  for(let [a,b,r,s] of peaks)h+=r*Math.exp(-((x-a)**2+(z-b)**2)/(s*s))
  // Keep markets on level pads and the approaches to bridges smooth.
  let keep=(hasRiver?smoothStep(9,42,abs(z)):1)*smoothStep(0,27,min(W-abs(x),H-abs(z)))
  for(let [a,b] of depots)keep*=smoothStep(8,29,hypot(x-a,z-b+3))
+ if(tour)for(const [x0,z0,w,d] of layout.plinths)keep*=smoothStep(2,18,max(abs(x-x0)-w,abs(z-z0)-d))
  return max(.02,h)*keep
 }
 for(let j=0,i=0;j<hz;j++)for(let k=0;k<hx;k++,i++){

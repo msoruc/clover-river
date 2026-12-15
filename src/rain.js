@@ -101,7 +101,7 @@ const rainLanding=`
   pool=smoothstep(-.024,.03,floodLevel(h.z));
   float grass=texture2D(cover,uv).r*(1.-pool);
   point.y=dot(h.xy,vec2(65280.,255.))/1500.+.034+grass*(.12+.14*randomDrop.z);
-  if(hasRiver&&abs(point.z)<6.33){
+  if(${hasRiver?'true':'false'}&&abs(point.z)<6.33){
    float pier=min(min(abs(abs(point.x)-36.),abs(abs(point.x)-80.)),abs(point.x));
    pier=min(pier,abs(abs(point.x)-135.));
    point.y=pier<7.2?.042:-.112;
@@ -198,7 +198,7 @@ const sprayTyres=(()=>{
  return dt=>{
   spray.visible=mode==='play'&&clock-last<.65
   if(mode!=='play'||abs(speed)<1.25||puddles<.06)return
-  const p=mower.position,c=cos(yaw),s=sin(yaw),v=abs(speed),w=[.64,.72,.78,.95,.68,1.02][unit]
+  const p=mower.position,c=cos(yaw),s=sin(yaw),v=abs(speed),w=[.64,.72,.78,.95,.68,1.02,.324,.55,.71,1.105][unit]
   let written=false
   for(let side of [-1,1])for(let axle of [-1,1]){
    const d=axle*chassisDepth(unit)*.56

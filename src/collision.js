@@ -1,10 +1,11 @@
 // Collider sizes follow the mechanism. The center deck remains usable when the wings lift.
-function deckOffset(id){return id===5?-2.08:id===1?-1.92:-.133}
-const chassisDepth=id=>[1.45,1.59,1.89,2.21,1.36,2.32][id]
+function deckOffset(id){return walking(id)?-.05:id===8?-.59:id===9?-2.43:id===5?-2.08:id===1?-1.92:-.133}
+const chassisDepth=id=>[1.45,1.59,1.89,2.21,1.36,2.32,.525,.55,1.32,2.35][id]
 function bladeZ(id){return min(-chassisDepth(id),deckOffset(id)-(id===5?.94:.703))-.42}
 function footprint(id,t=stateOfFold(id),blade=plowing){
  let w=clearanceHalf(id,t)
- let boxes=[[0,[.74,.84,.984,1.17,.91,1.40][id],chassisDepth(id)],[deckOffset(id),w,id===5?.79:.697]]
+ let boxes=[[0,[.74,.84,.984,1.17,.91,1.40,.345,.545,.91,1.41][id],chassisDepth(id)],[deckOffset(id),w,walking(id)?.38:id===5?.79:.697]]
+ if(walking(id))boxes.push([1.18,.34,.83])
  if(blade)boxes.push([bladeZ(id)-.112,plowSpan(id,t)*.5,.40])
  return boxes
 }
@@ -64,7 +65,7 @@ function ensureClear(){
     if(clearPose(x,z,yaw,boxes)){p.set(x,0,z);break search}
    }
   }
-  if(!clearPose(p.x,p.z,yaw,boxes)){p.set(homeX,0,homeZ);yaw=camYaw=0}
+  if(!clearPose(p.x,p.z,yaw,boxes)){p.set(tour?0:homeX,0,tour?38:homeZ);yaw=camYaw=0}
  }
  seatMower(yaw)
 }
@@ -107,14 +108,14 @@ function moveSafe(turnAngle,travel){
  }
  if(lastContact&&hypot(p.x-lastContact.x,p.z-lastContact.z)>.12)lastContact=null
  if(blocked){
-  if(nearbyStageEdge(p.x,p.z)){if(timer<=0)message('Mow '+clearPercent+'% of '+yards[stage]+' to expand the valley')}
+  if(nearbyStageEdge(p.x,p.z)){if(timer<=0)message('Mow '+clearPercent+'% of '+yards[stage]+(tour?' to travel on':' to expand the valley'))}
   else if(!freePlay)impact(abs(speed))
   else if(!lastContact&&travel){
    lastContact={x:p.x,z:p.z}
    impact(abs(speed))
   }
   speed=0
-  if(timer<=0&&!tightState[unit])message('T    Fold in for a narrower pass')
+  if(timer<=0&&!walking(unit)&&!tightState[unit])message('T    Fold in for a narrower pass')
  }
  seatMower(yaw)
 }
