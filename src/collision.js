@@ -42,7 +42,7 @@ function clearPose(x,z,angle,boxes=drivingBoxes()){
    let l=ax-clamp(ax,-sw,sw),m=az-clamp(az,-sh,sh)
    if(l*l+m*m<r*r){
     let a=1/(hypot(l,m)||1)
-    contact=[-(l*c+m*s)*a,(l*s-m*c)*a]
+    contact=[-(l*c+m*s)*a,(l*s-m*c)*a,o]
     return false
    }
   }
@@ -71,7 +71,8 @@ function ensureClear(){
 }
 // Re-arm after moving clear. A held throttle against one obstacle is a single Free Play hit.
 let lastContact=null
-function moveSafe(turnAngle,travel){
+function moveSafe(turnAngle,travel,dt=1/60){
+ if(touchingTrees.size)releaseTrees()
  const p=mower.position,boxes=drivingBoxes()
  // Bound the arc traced by the tip of the widest deck as well as forward travel.
  let n=max(1,Math.ceil((abs(travel)+abs(turnAngle)*(deck()+3))/.115))
@@ -81,6 +82,7 @@ function moveSafe(turnAngle,travel){
   if(turnAngle){
    if(clearPose(p.x,p.z,a,boxes))yaw=a
    else if(contact){
+    treeImpact(contact,turnAngle/dt)
     // A small outward nudge allows a turn away even if a guard starts against bark.
     let [nx,nz]=contact,adjust=min(.119,abs(turnAngle/n)*(deck()+1)+.001)
     let x=p.x+nx*adjust,z=p.z+nz*adjust
@@ -90,6 +92,7 @@ function moveSafe(turnAngle,travel){
   let dx=-sin(yaw)*travel/n,dz=-cos(yaw)*travel/n
   if(clearPose(p.x+dx,p.z+dz,yaw,boxes)){p.x+=dx;p.z+=dz;continue}
   if(contact){
+   treeImpact(contact,turnAngle/dt)
    let [nx,nz]=contact,dot=nx*dx+nz*dz
    let sx=dx-dot*nx,sz=dz-dot*nz
    // Retain tangential velocity on glancing impacts, never translate through an obstacle.

@@ -20,7 +20,7 @@ function step(dt){
   gait.steer+=(rate*(.83-.38*min(1,abs(speed)/maxSp()))-gait.steer)*(1-Math.exp(-dt*10))
   rate=gait.steer
  }
- moveSafe(rate*dt,speed*dt)
+ moveSafe(rate*dt,speed*dt,dt)
  if(walking(unit))walkStep(dt,p.x-ox,p.z-oz,yaw-oa,slopeGrade)
  let dist=hypot(ox-p.x,oz-p.z)
  if(dist<dt*.01&&abs(speed)>.1)speed*=.4
@@ -78,7 +78,7 @@ function draw(dt){
   g.scale.setScalar(1-.37*pull)
  }
  }
- let fieldHour=time;if(menu)time=9.35;lighting();time=fieldHour;animateGarden();updateWeather(dt);updateLamps();if(mode==='play'){soundTick();if(clock>=nextHud){hud();nextHud=clock+.05}}
+ let fieldHour=time;if(menu)time=9.35;lighting();time=fieldHour;animateGarden();updateWeather(dt);updateTreeMotion();updateLamps();if(mode==='play'){soundTick();if(clock>=nextHud){hud();nextHud=clock+.05}}
  uploadCrop()
 
  balloon.visible=!tour||tour===7

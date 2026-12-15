@@ -36,6 +36,8 @@ def menu_html():
     creator = re.search(r'^Game creators · (.+)$', text, re.M)
     if not creator or read('vendor/LICENSE').strip() not in text:
         raise ValueError('Missing creator or software license')
+    if 'Copyright (c) 2026 SamG-Coder and contributors' not in text:
+        raise ValueError('Missing ProcThreeTree license')
     groups = re.split(r'^(.+)\n-{3,}$', text, flags=re.M)
     icons = {
         'Vehicle models': 'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10',

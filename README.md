@@ -67,6 +67,12 @@ Press **B** to visit the dealership. Select **Clover Push** (01 / 10) to walk be
 
 ![Looking down the orchard lanes in Apple Row](docs/apple-row.jpg)
 
+## Tree movement
+
+Watch the tree crowns in a storm or bump a trunk on the village green. The trunk stays rooted as the canopy flexes and settles. A bump can shake loose leaves, blossom petals or snow. Oak and fir meshes share wind and contact animation across their three detail levels and shadow passes.
+
+The game adapts the wind shader and damped contact response from [ProcThreeTree](https://github.com/SamG-Coder/ProcThreeTree) in `src/treeMotion.js`. Tree placement, collision boundaries and mowing progress are unchanged. See [Credits](CREDITS.txt) for the MIT license.
+
 ## Controls
 
 | Keys | Action |

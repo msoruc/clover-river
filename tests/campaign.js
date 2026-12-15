@@ -5,6 +5,7 @@ Object.assign(global,{window:global,requestAnimationFrame(){},THREE,document:{ge
 let code=require('fs').readFileSync(__dirname+'/../dist/game.js','utf8')
 code=code.replace(/new T.WebGLRenderer\(.*\)/,'{shadowMap:{},setPixelRatio(){},setSize(){},setRenderTarget(){},render(){}}').replace("requestAnimationFrame(frame)\n","")
 const mem={};global.localStorage={setItem:(k,v)=>mem[k]=v,getItem:k=>mem[k]||null}
+require('./trees.js')(code)
 eval(code+`
 assert.deepStrictEqual(owned,[0,6]);assert.equal(cash,2000);assert.equal(unit,0);assert.equal(cargo,0)
 assert($('starsTotal').innerHTML.includes('$2,000'))

@@ -2,7 +2,7 @@ let world=group(scene)
 const backdrop=box(scene,0x608447,0,-.905,0,620,.45,620)
 // Simplified Poly Haven trunk meshes. Rebuild clusters along the original canopy in local space.
 function crown(pine){
- let key=pine?'fir':'oak',verts=readArray(catalog[key+'Leaves']),pos=[],col=[],uv=[],normal=[],indices=[]
+ let key=pine?'fir':'oak',verts=readArray(catalog[key+'Leaves']),pos=[],col=[],uv=[],normal=[],indices=[],weights=[]
  let g=new T.BufferGeometry(),leafTex=tex(key+'leaf',true),alpha=tex(key+'cut')
  for(let i=0;i<verts.length;i+=3){
   let x=verts[i],y=verts[i+1],z=verts[i+2],a=pine?Math.atan2(x,z)+rand()*1.16-.58:rand()*6.28
@@ -18,6 +18,8 @@ function crown(pine){
   let start=pos.length/3
   for(let k=0;k<4;k++){
    let side=k===0||k===3?-1:1,j=k>1?1:0,d=(j-.43)*h
+   // TreeGen _WIND layout. One phase and flexibility per spray, base pinned.
+   weights.push(255*j,(i*47)%256,(pine?50:113)+(i*13)%100,Math.round(min(h,1)*255))
    pos.push(x+s*d*t+side*w*.5*c,y+d*u,z+c*d*t-side*w*.5*s)
    let up=pine?.61:.737,horiz=Math.sqrt(1-up*up);normal.push(s*horiz,up,c*horiz)
    let l=light*(j?1.88:1.21)*(pine?1.58:1.82)
@@ -28,16 +30,19 @@ function crown(pine){
  }
  for(let [k,v,l] of [['position',pos,3],['normal',normal,3],['uv',uv,2],['color',col,3]])g.setAttribute(k,new T.Float32BufferAttribute(v,l))
  g.setIndex(indices)
+ g.setAttribute('tgLeaf',new T.BufferAttribute(new Uint8Array(weights),4,true))
+ weightTree(g,pine,'crown')
  let m=new T.MeshLambertMaterial({map:leafTex,alphaMap:alpha,vertexColors:true,alphaTest:.33,alphaToCoverage:true,side:T.DoubleSide})
  m.onBeforeCompile=s=>{
-  s.uniforms.frost=snowActive;s.uniforms.windT=foliageWind;s.uniforms.windA=gust
-  s.vertexShader='uniform float windT,windA;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x+=windA*position.y*.007*sin(windT*1.44+position.z+position.y*.58+modelMatrix[3].x*.21);')
+  s.uniforms.frost=snowActive
   s.fragmentShader='uniform float frost;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
    ${!pine&&tour===2?'float petal=smoothstep(.03,.31,diffuseColor.g); diffuseColor.rgb=mix(vec3(.18,.032,.053),vec3(1.,.62,.71),petal)*(.63+.39*vColor.r);':''}
    float gathering=smoothstep(.035,.51,diffuseColor.g+vColor.g*.11);
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.68,.77,.83)*(.57+.32*min(vColor.g,1.45)),frost*gathering*.84);`).replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal*=faceDirection;')
  }
- return new T.Mesh(lodSet(g,key+'Leaves'),m)
+ const canopy=new T.Mesh(lodSet(g,key+'Leaves'),m)
+ canopy.customDepthMaterial=treeDepth(m,true)
+ return canopy
 }
 function lodSet(g,key){
  if(g.userData.levels)return g
@@ -54,12 +59,14 @@ function lodSet(g,key){
  return g
 }
 const woodM=new T.MeshStandardMaterial({map:tex('bark',true),normalMap:tex('barkN'),normalScale:new T.Vector2(.62,.62),roughness:.95,side:T.DoubleSide})
+const barkDepth=treeDepth(woodM,false)
 function arboreal(pine){
  let key=pine?'fir':'oak',p=new T.Group(),trunk=shape3(key+'Trunk'),branch=shape3(key+'Branch')
  for(let a of [trunk,branch]){
   let v=a.attributes.position,t=a.attributes.uv
   for(let i=0;i<v.count;i++)t.setXY(i,(v.getX(i)+v.getZ(i)*.64)*.91,v.getY(i)*.55)
-  let obj=new T.Mesh(lodSet(a,key+(a===trunk?"Trunk":"Branch")),woodM);p.add(obj)
+  weightTree(a,pine,a===trunk?'trunk':'limb')
+  let obj=new T.Mesh(lodSet(a,key+(a===trunk?"Trunk":"Branch")),woodM);obj.customDepthMaterial=barkDepth;p.add(obj)
  }
  p.add(crown(pine))
  p.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true})
@@ -71,16 +78,14 @@ function tree(p,x,z,s=1,pine=false){
  let plant=treeForms[+pine].clone(),base=altitude(x,z)
  let size=pine?.569*s:1.34*s
  plant.scale.set(size*(pine?1.51:1.11),size,size*(pine?1.51:1.11))
- if(pine){
-  plant.children[2].scale.y=1.32
-  plant.children[2].position.y=-5.45
-  plant.children[0].scale.y=1.25
-  plant.children[0].position.y=-4.05
+ for(const [i,part] of plant.children.entries()){
+  part.customDepthMaterial=treeForms[+pine].children[i].customDepthMaterial
  }
  plant.position.set(x,base-.105,z);plant.rotation.y=(x*31+z)*3.14
- p.add(plant);obstacleMeshes.push(plant)
+ p.add(plant);obstacleMeshes.push(plant);return plant
 }
-function flowerbed(p,x,z,r,kind){
+function flowerbed(p,obstacle){
+ const [x,z,r,kind]=obstacle
  if(kind==='cactus'){
   const g=group(p,x,altitude(x,z),z)
   const stem=(x,y,h,r)=>{
@@ -98,7 +103,7 @@ function flowerbed(p,x,z,r,kind){
   let stone=new T.Mesh(lodSet(shape3('rock'),'rock'),stoneM)
   stone.position.set(x,altitude(x,z)+r*.27,z);stone.scale.set(r*.84,r*.58,r*.95)
   stone.rotation.y=x*7.55;stone.castShadow=stone.receiveShadow=true;p.add(stone);obstacleMeshes.push(stone)
- }else tree(p,x,z,r*(.84+.19*sin(x*5+z)),kind==='fir')
+ }else canopyTrees.set(obstacle,tree(p,x,z,r*(.84+.19*sin(x*5+z)),kind==='fir'))
 }
 function forestLod(){
  let p=mower.position

@@ -227,9 +227,9 @@ function makeGrass(){
   chunk.boundingSphere=new T.Sphere(new T.Vector3(i-W+24,H-j-24,9),36.5)
   let lawn=new T.Mesh(chunk,material);lawn.receiveShadow=true;greenSurface.add(lawn)
  }
- for(let [x,z,r,kind] of obstacles){
+ for(const obstacle of obstacles){
   let bed=group(decor)
-  flowerbed(bed,x,z,r,kind)
+  flowerbed(bed,obstacle)
  }
  let pattern=group(field),petal=new T.IcosahedronGeometry(1,0)
  for(let i=0;i<3;i++){
