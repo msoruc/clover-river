@@ -1,5 +1,5 @@
 Clover River Highlands 8
-Game creator · msoruc
+Game creators · msoruc & Betul
 
 Third-party assets & audio
 
@@ -72,6 +72,8 @@ Sound effects & recordings
 --------------------------
 
 Recordings may differ from the vehicles shown. We trimmed, filtered and mixed mono samples into crossfaded loops at varying speeds.
+
+The Clover Push uses the WWS lawnmower. Dewline Twin blends the ventilation fan and lawnmower. Hornet ZR combines the lawnmower and C328. Atlas Six combines the C342 and the public domain diesel mower. Each pair of new loops uses a separate pitch, filter and crossfade.
 
 Work With Sounds recordings
 Creative Commons Attribution 4.0 International
