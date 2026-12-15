@@ -16,6 +16,23 @@ assert.equal(zoneSize.length,14)
 assert(zoneSize.slice(0,7).every((v,i)=>v>0&&(!i||v>zoneSize[i-1])))
 assert.equal(new Set(yards).size,14)
 assert.equal(new Set(motors.map(m=>m.sample)).size,10)
+{
+ const starts=[]
+ const param=()=>({setTargetAtTime(v){this.target=v}})
+ const node=()=>({gain:param(),playbackRate:param(),frequency:param(),Q:param(),connect(){},start(){starts.push(this.loopStart)}})
+ audio={currentTime:0,createBufferSource:node,createGain:node,createBiquadFilter:node}
+ buffers.pushIdle={duration:9};buffers.pushWork={duration:6}
+ const rack=createMachine(6,false)
+ assert.deepEqual(starts,[2.38,0])
+ rev(rack,1,1,false,1);assert.equal(rack.tracks.load.level.gain.target,0)
+ audio.currentTime=2.5
+ rev(rack,.8,0,false,1);const cruise=rack.tracks.load.level.gain.target
+ rev(rack,.8,1,false,1);assert(rack.tracks.load.level.gain.target>cruise)
+ assert(rack.tracks.load.source.playbackRate.target<1)
+ assert.equal(starts.length,2)
+ delete buffers.pushIdle;delete buffers.pushWork;audio=undefined
+ console.log('One-shot ignition, load and idle loops passed')
+}
 state('play')
 for(let key of 'wasd'){
  let prevented=0,e={key,preventDefault(){prevented++}}

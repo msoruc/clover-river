@@ -7,7 +7,7 @@ const motors=[
  {sample:'crawler',label:'Heavy crawler',rpm:.958,mower:.62},
  {sample:'volt',label:'Electric drive',rpm:.97,mower:0},
  {sample:'forage',label:'Harvest diesel',rpm:.945,mower:.46},
- {sample:'push',label:'Push rotary',rpm:1,mower:0},
+ {sample:'push',label:'Push rotary',rpm:1,mower:0,loopIn:2.38},
  {sample:'twin',label:'Twin electric',rpm:1,mower:0},
  {sample:'hornet',label:'Sport twin',rpm:1,mower:.35},
  {sample:'atlas',label:'Six-wheel diesel',rpm:.98,mower:.23}
@@ -94,14 +94,16 @@ function createMachine(id,warm){
  input.type='highpass';input.frequency.value=32;input.Q.value=.7
  input.connect(tone);tone.connect(out)
  if(!original){
-  tracks.idle=loopTrack(input,cfg.sample+'Idle')
+  // On the push mower the pull and ignition precede the loop. Only
+  // the steady engine repeats, including when left idling in place.
+  tracks.idle=loopTrack(input,cfg.sample+'Idle',cfg.loopIn||0)
   tracks.load=loopTrack(input,cfg.sample+'Work')
  }
  if(original||cfg.mower){
   tracks.motor=loopTrack(input,'motor',5.5,15,warm?6:0)
   tracks.cutter=loopTrack(input,'motor',16,23.5,16)
  }
- return {id,out,tracks,cfg,tone,original,quiet}
+ return {id,out,tracks,cfg,tone,original,quiet,started:audio.currentTime}
 }
 function windDown(rack){
  if(!rack)return
@@ -122,6 +124,17 @@ function rev(rack,v,cut,boost,run){
  const blade=rack.original?1:rack.cfg.mower
  const rpm=rack.original?1:rack.cfg.rpm
  const sag=run*(drag*.013+grade*.017)
+ if(!rack.original&&rack.cfg.loopIn){
+  // A governed walk-behind runs with the blade engaged, even at rest.
+  // Cutting and climbing change the colour of the engine more than its RPM.
+  const load=clamp(drag*.58+grade*.7+(boost?.12:0),0,1)
+  const ready=smoothStep(.95,1.87,audio.currentTime-rack.started)
+  const effort=ready*clamp(v*.52+load,0,.96)
+  const pitch=1+ready*(.008*v-.018*load)
+  modulate(q.idle,strength*.72*Math.sqrt(1-effort),pitch,.13)
+  modulate(q.load,strength*.79*Math.sqrt(effort),pitch,.25)
+  return
+ }
  if(q.motor){
   const original=engineVoice==='original'
   modulate(q.motor,blade*strength*.72*idle,rpm*(1+run*(original?v*.085-.052:v*.027-.019)),.26)
@@ -208,8 +221,10 @@ $('listen').onclick=()=>{
   function demo(){
    if(audition!==rack)return
    let n=audio.currentTime-t
-   if(n>=3.9){cancelPreview();return}
-   rev(rack,.055+.86*clamp(min((n-.56)/1.19,(3.66-n)/.84),0,1),0,false,1)
+   if(n>=(rack.cfg.loopIn&&!rack.original?6.3:3.9)){cancelPreview();return}
+   const seconds=n-(rack.cfg.loopIn&&!rack.original?2.4:0)
+   const drive=clamp(min((seconds-.56)/1.19,(3.66-seconds)/.84),0,1)
+   rev(rack,.055+.86*drive,rack.cfg.loopIn&&!rack.original?.7*drive:0,false,1)
    rack.timer=setTimeout(demo,54)
   }
   demo()

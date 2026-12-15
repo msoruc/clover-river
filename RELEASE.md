@@ -1,6 +1,8 @@
-# Clover River 8.2.0
+# Clover River 8.2.1
 
 Created by **msoruc** and **Betul**.
+
+**Clover Push audio** now plays a single pull start and settles into a steady idle. Cutting long grass and climbing a slope bring out a deeper engine note. Use **Hear engine** at the dealership to listen to the full start and load cycle. The Original sound option is unchanged.
 
 **Seven new destinations** follow Beacon Coast. Continue a completed Stage 7 save to start on the Cup Final pitch. Cut 95% of each field to travel to the next, ending at Lantern Fair. Your fleet, upgrades, earnings and stars come along.
 
