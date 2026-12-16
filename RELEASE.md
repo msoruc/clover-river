@@ -1,11 +1,13 @@
-# Clover River 8.2.2
+# Clover River 8.3.0
 
 Created by **msoruc** and **Betul**.
 
-**Tree movement** now responds to weather and mower contact. Oaks, firs and flowering trees bend in gusts, their leaves flutter and their shadows follow the movement. Snow weighs down the branches.
+Meet the new groundskeeper. We built the workwear, skeleton and six animations in Blender. Press **J** to see your saved outfit up close.
 
-Bump a trunk and that tree springs back, shaking loose leaves, petals or snow. Roots stay fixed. The mower’s collision limits, damage rates and saved progress stay the same.
+- On the Clover Push and Dewline Twin, steps follow distance traveled. The operator adjusts for slopes and turns while holding the handle.
+- On ride-on mowers, the driver leans into turns and looks back in reverse. Each machine has its own steering position.
+- Existing saves and outfit purchases carry over. The robotic Brook EV still drives itself.
 
-This release adapts wind and contact code from [ProcThreeTree](https://github.com/SamG-Coder/ProcThreeTree) by SamG-Coder and contributors. The MIT license is included in the game credits.
+The face and neck use [MakeHuman Community assets](https://github.com/makehumancommunity/mpfb2) under CC0.
 
-[Play online](https://clover-river.adorableclematis2.chatgpt.site/) or download the Mac app or offline HTML game below.
+[Play online](https://clover-river.adorableclematis2.chatgpt.site/) or download the Mac app or offline game below.

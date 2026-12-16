@@ -87,7 +87,7 @@ function mountMachine(id,color){
   if(w){let hub=group(body,...pivot);hub.add(o);extraWheels[id].push([hub,pivot[1],(abs(w)===2&&id!==5)||(abs(w)===1&&id===5)])}
   else body.add(o)
  }
- driver.scale.setScalar([.946,1.089,.774,.78,.8,.776][id]);driver.position.z=[.487,.585,.55,-.16,0,-1][id]
+ driver.scale.setScalar([.946,1.089,.774,.78,.8,.776][id]);driver.position.z=[.487,.585,.694,-.084,0,-1][id]
 }
 
 // Tyre shoulders, rolling tread and pressed rims cover the contact patches missing from the scans.
@@ -183,6 +183,8 @@ function fit(id){
  shade(body,0,.027,0,[3.3,3.77,3.9,4.1,3.24,4.4,1.7,2.1,3.8,5][id],[4.8,5.1,5.7,6.1,4.2,6.8,2.5,2.8,4.6,7][id],.93)
  if(id>=6)buildMachine(id,color,p,m,g)
  else{mountMachine(id,color);details(id,p,m,g,k)}
+ if(!walking(id))driver.scale.multiplyScalar(1.157)
+ rider.turn=rider.look=0
  fitLamps(id,m,k)
  if(id===1||id===5)for(let j of [-1,1]){
   rod(m,iron,[.49*j,.45,-1.33],[.66*j,.31,-1.85],.048)
@@ -270,6 +272,7 @@ function machineTick(menu){
  walker.visible=walking(preview)&&mode!=='locker'&&(menu||view!==1)
  if(walker.visible)poseWalker(menu)
  driver.visible=driver.visible&&preview!==4&&!walking(preview);driver.position.y=[-.093,.062,.447,.561,0,.534,0,0,.075,.52][preview]+body.position.y
+ if(driver.visible)poseRider(preview)
  scrollTracks()
  animateDeck(menu)
  forestLod()

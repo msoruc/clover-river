@@ -28,7 +28,7 @@ function step(dt){
  for(let [w,r] of wheels){w.rotation.x-=Math.sign(speed)*dist/r;if(r<.4)w.rotation.y=turn*.32}
  for(let [w,r,front] of extraWheels[unit]){w.rotation.x-=Math.sign(speed)*dist/r;if(unit===8&&!front)w.rotation.x-=(yaw-oa)*w.position.x/r;if(front)w.rotation.y+=(turn*.30-w.rotation.y)*min(1,dt*12)}
  body.position.y=.0014*sin(clock*22)
- driver.position.y=body.position.y;driver.rotation.z+=(turn*.066*min(1,abs(speed)/4)-driver.rotation.z)*dt*7
+ if(!walking(unit))rideStep(turn,dt)
  for(let o of rearLights)o.material.opacity=keys[' ']?1:.13+night*.6
  if(dist>.0001||turn)track(p.x,p.z)
  if(plowing)clearSnow(dt,dist)

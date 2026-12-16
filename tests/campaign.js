@@ -6,6 +6,7 @@ let code=require('fs').readFileSync(__dirname+'/../dist/game.js','utf8')
 code=code.replace(/new T.WebGLRenderer\(.*\)/,'{shadowMap:{},setPixelRatio(){},setSize(){},setRenderTarget(){},render(){}}').replace("requestAnimationFrame(frame)\n","")
 const mem={};global.localStorage={setItem:(k,v)=>mem[k]=v,getItem:k=>mem[k]||null}
 require('./trees.js')(code)
+require('./operator.js')(code)
 eval(code+`
 assert.deepStrictEqual(owned,[0,6]);assert.equal(cash,2000);assert.equal(unit,0);assert.equal(cargo,0)
 assert($('starsTotal').innerHTML.includes('$2,000'))
@@ -164,7 +165,7 @@ for(const id of [6,7,8,9]){
  assert(count>previous);assert.equal(wings.length,walking(id)?0:2);assert(clearPose(mower.position.x,mower.position.z,yaw))
  if(walking(id)){
   poseWalker(false);assert(gait.amount>.5);assert(speed<=maxSp());assert(!toggleWidth())
-  assert(gait.limbs[0].boot.position.distanceTo(gait.limbs[1].boot.position)>.25)
+  assert(keeper.joints['Boot.R'].getWorldPosition(new THREE.Vector3()).distanceTo(keeper.joints['Boot.L'].getWorldPosition(new THREE.Vector3()))>.25)
  }else assert(toggleWidth())
  cargo=0
 }

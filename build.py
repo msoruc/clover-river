@@ -104,6 +104,7 @@ def source():
         '__VEHICLES__': '[' + ','.join(read(f'models/ready{i}.json') for i in models) + ']',
         '__IMPLEMENTS__': read('attachments.json'),
         '__TRACKS__': read('songlist.json'),
+        '__OPERATOR__': read('models/groundskeeper.json'),
         '__MESHES__': read('geom.json'),
     }
     order = read('src/order.txt').split()

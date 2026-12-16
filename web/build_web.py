@@ -54,11 +54,12 @@ for name, uri in json.loads(textures()).items():
     images[name] = save(name + ext, base64.b64decode(uri.split(',')[1]))
 js = sub(js, '__TEXTURES__', json.dumps(images))
 files = {}
-for name, path in [('land', 'geom.json'), ('arms', 'attachments.json')] + [
+for name, path in [('keeper', 'models/groundskeeper.json'), ('land', 'geom.json'), ('arms', 'attachments.json')] + [
     ('tractor' + str(n), f'models/ready{i}.json') for n, i in enumerate([54, 15, 179, 169, 20, 170])
 ]:
     data = (ROOT / path).read_bytes()
     files[name] = [save(name + '.json', data), len(data)]
+js = sub(js, '__OPERATOR__', 'window.fieldFiles.keeper')
 js = sub(js, '__MESHES__', 'window.fieldFiles.land')
 js = sub(js, '__IMPLEMENTS__', 'window.fieldFiles.arms')
 js = sub(js, '__VEHICLES__', 'Array.from({length:6},(_,i)=>window.fieldFiles["tractor"+i])')

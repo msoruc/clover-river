@@ -57,6 +57,12 @@ The first seven stages open up one valley. Stages 8–14 each take you to a new 
 | Kingfisher Keep | Castles, river crossings and stone circles | $31,200 |
 | Lantern Fair | Turning Ferris wheels, stalls and tents | $43,000 |
 
+## Driver
+
+Press **J** to view the groundskeeper, drag to turn the character and scroll to zoom in. You can change your workwear, hair, hat, shades and colors. Choose **Save look** or **Buy & wear** to use your selection across the fleet.
+
+The character uses a 16-bone Blender rig. Six animations cover standing, resting at the push handle, walking, driving straight and turning left or right. The game blends them with foot placement on slopes, a glance back when reversing a rider and a grip fitted to each machine. The Brook EV runs without a driver.
+
 ## New machines
 
 ![Walking the Clover Push across the Cup Final pitch](docs/clover-push.jpg)

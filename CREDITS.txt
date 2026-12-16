@@ -203,6 +203,10 @@ https://incompetech.com/music/royalty-free/mp3-royaltyfree/Frozen%20Star.mp3
 Software & licenses
 -------------------
 
+Character art
+The groundskeeper uses a custom Blender rig, clothes and animations. The face and neck were adapted from the MakeHuman Community MPFB base mesh and adult shape targets (CC0 1.0).
+https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md
+
 Tree wind and contact response adapted from TreeGen Studio 2.14.0 (ProcThreeTree, wind.js and skin-motion.js)
 https://github.com/SamG-Coder/ProcThreeTree
 

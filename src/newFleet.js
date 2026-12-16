@@ -55,7 +55,8 @@ function buildMachine(id,color,p,m,g){
    cyl(m,steel,0,.497,-.063,.043,.017)
    rounded(g,tyre,.174,.352,.109,.145,.156,.182,.029);cyl(p,pin,.18,.44,.118,.043,.03)
   }
-  gait.steer=gait.amount=0
+  gait.steer=gait.amount=gait.grade=gait.phase=gait.side=gait.forward=0
+  gait.stride=1
   return
  }
  const atlas=id===9
@@ -98,76 +99,5 @@ function buildMachine(id,color,p,m,g){
   mesh(g,new T.TorusGeometry(.279,.026,8,28),black,0,1.79,-.32,1,1,1).rotation.x=1.03
   cyl(m,iron,-.839,1.98,1.254,.09,1.47)
   cyl(m,steel,-.839,2.29,1.254,.108,.521)
- }
-}
-
-// Two equal bones solve to an ankle or handle. Project the bend direction
-// into the joint plane so the knee points forward even when stepping sideways.
-const walker=group(mower),waist=group(walker),torso=group(waist)
-torso.scale.setScalar(.813);torso.position.y=-.9
-const gait={phase:0,amount:0,steer:0,side:0,forward:0,grade:0,stamp:'',limbs:[]}
-function walkStep(dt,dx,dz,da,grade){
- const sideways=dx*cos(yaw)-dz*sin(yaw)+da*1.56
- const forward=-dx*sin(yaw)-dz*cos(yaw),dist=hypot(sideways,forward)
- const blend=1-Math.exp(-dt*14),k=dist>.00001?1/dist:0
- gait.phase=(gait.phase+dist/1.14)%1
- gait.amount+=(min(1,dist/dt*2.6)-gait.amount)*blend
- gait.side+=(sideways*k-gait.side)*blend;gait.forward+=(forward*k-gait.forward)*blend
- gait.grade+=((speed<0?-grade:grade)-gait.grade)*blend
-}
-function rigWalker(){
- for(const limb of gait.limbs){limb.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});walker.remove(limb.root)}
- gait.limbs=[];gait.stamp=profile.join(',')
- makeDriver(torso,profile,false,true)
- function chain(root,c,r){
-  const parts=[group(root),group(root)]
-  for(const [i,b] of parts.entries()){
-   cyl(b,c,0,0,0,r*(1-i*.13),1)
-   // Baked unit shaft. Joint caps stay round and do not stretch.
-   bake(b)
-  }
-  const joint=group(root);ball(joint,c,0,0,0,r,r,r);bake(joint)
-  return (a,b,pole,length)=>{
-   const dir=b.clone().sub(a),half=dir.length()*.5
-   dir.normalize();pole.addScaledVector(dir,-dir.dot(pole)).normalize()
-   const mid=joint.position.copy(a).lerp(b,.5).addScaledVector(pole,Math.sqrt(max(.0003,length*length-half*half)))
-   function set(o,u,v){
-    const delta=v.clone().sub(u)
-    o.position.copy(u).lerp(v,.5);o.scale.y=delta.length()
-    o.quaternion.setFromUnitVectors(axisUp,delta.normalize())
-   }
-   set(parts[0],a,mid);set(parts[1],mid,b)
-  }
- }
- for(const s of [-1,1]){
-  const root=group(walker),boot=group(root)
-  rounded(boot,0x493527,0,-.034,-.048,.183,.156,.283,.056)
-  rounded(boot,0x242424,0,-.107,-.051,.19,.043,.296,.02)
-  for(let i=0;i<3;i++)box(boot,0xb4a78d,0,.04-i*.009,-.077-i*.028,.114,.011,.016)
-  bake(boot)
-  let hand=new T.Vector3(.218*s,1.04,1.083)
-  const glove=group(root,...hand.toArray())
-  ball(glove,vinyl,0,0,0,.068,.066,.087);ball(glove,vinyl,-s*.052,.017,-.048,.032,.03,.053);bake(glove)
-  gait.limbs.push({root,s,boot,hand,leg:chain(root,swatchColors[3][profile[4]],.09),arm:chain(root,swatchColors[2][profile[3]],.072)})
- }
-}
-function poseWalker(menu){
- if(gait.stamp!==profile.join(','))rigWalker()
- const a=menu?0:gait.amount,f=gait.phase,load=a*gait.forward
- const ground=(x,z)=>{
-  const p=new T.Vector3(x,0,z).applyQuaternion(mower.quaternion).add(mower.position)
-  return clamp(altitude(p.x,p.z)+.015-p.y,-.16,.16)
- }
- waist.position.set(.03*sin(f*pi*2)*a,.883+ground(0,1.56)-.038*a*cos(4*pi*f),1.56)
- waist.rotation.set(-.075-load*.113-clamp(gait.grade,-.3,.3)*a*.23,.068*a*sin(f*2*pi),.06*gait.side*a)
- for(const {s,boot,leg,arm,hand} of gait.limbs){
-  const phase=(f+(s>0?.5:0))%1,swing=max(0,2*phase-1)
-  const offset=(phase<.5?phase-.25:.25-.5*smoothStep(0,1,swing))*1.14*a
-  const x=.145*s-gait.side*offset,z=1.56+gait.forward*offset
-  boot.position.set(x,.131+ground(x,z)+.154*sin(pi*swing)*a,z)
-  boot.rotation.x=-.32*sin(2*pi*swing)*load;boot.rotation.y=.093*s
-  const local=(x,y)=>new T.Vector3(x,y,0).applyQuaternion(waist.quaternion).add(waist.position)
-  leg(local(.118*s,0),boot.position,new T.Vector3(.135*s,0,-1),.4)
-  arm(local(.184*s,.462),hand,new T.Vector3(.51*s,-1,.44),.273)
  }
 }
