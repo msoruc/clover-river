@@ -7,6 +7,7 @@ code=code.replace(/new T.WebGLRenderer\(.*\)/,'{shadowMap:{},setPixelRatio(){},s
 const mem={};global.localStorage={setItem:(k,v)=>mem[k]=v,getItem:k=>mem[k]||null}
 require('./trees.js')(code)
 require('./operator.js')(code)
+require('./wheels.js')(code)
 eval(code+`
 assert.deepStrictEqual(owned,[0,6]);assert.equal(cash,2000);assert.equal(unit,0);assert.equal(cargo,0)
 assert($('starsTotal').innerHTML.includes('$2,000'))

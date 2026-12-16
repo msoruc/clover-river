@@ -1,4 +1,4 @@
-const mower=group(scene),body=group(mower),driver=group(mower),wheels=[],rearLights=[],extraWheels=models.map(()=>[])
+const mower=group(scene),body=group(mower),driver=group(mower),rearLights=[],extraWheels=models.map(()=>[])
 const light=new T.SpotLight(0xffefcb,100,19,.76,.68,1.45)
 light.position.set(0,1.7,-1.96);light.target.position.set(0,0,-7);mower.add(light,light.target)
 const iron=0x353838,tyre=0x1d2021,steel=0xabb3b6,black=0x121517,vinyl=0x292c2d
@@ -61,7 +61,7 @@ function machineParts(id){
  })
 }
 function mountMachine(id,color){
- const finish=new T.Color(color)
+ const finish=new T.Color(color),hubs=new Map()
  for(let [geo,role,map,w,pivot] of machineParts(id)){
   let glass=role==='glass',photo=role==='photo',tire=role==='tire',ref=role==='matte'
   let m=new T.MeshStandardMaterial({vertexColors:true,map,side:glass?T.FrontSide:T.DoubleSide,roughness:tire?.86:ref?.51:glass?.135:photo?.62:.39,metalness:glass?.41:tire?.01:photo?.05:.235,envMap:env})
@@ -84,8 +84,16 @@ function mountMachine(id,color){
   m.userData.power=glass?1.45:tire?.14:photo?.19:ref?.54:.62
   machineMaterials.push(m)
   let o=new T.Mesh(geo,m);o.castShadow=!glass;o.receiveShadow=true
-  if(w){let hub=group(body,...pivot);hub.add(o);extraWheels[id].push([hub,pivot[1],(abs(w)===2&&id!==5)||(abs(w)===1&&id===5)])}
-  else body.add(o)
+  if(w){
+   // Share the same pivot across the rim, fasteners and tire, even when
+   // they are stored under different materials in the source model.
+   if(!hubs.has(w)){
+    const hub=group(body,...pivot)
+    hubs.set(w,hub)
+    addWheel(id,hub,pivot[1]+(id===5?.006:0),abs(w)===(id===5?1:2))
+   }
+   hubs.get(w).add(o)
+  }else body.add(o)
  }
  driver.scale.setScalar([.946,1.089,.774,.78,.8,.776][id]);driver.position.z=[.487,.585,.694,-.084,0,-1][id]
 }
@@ -110,7 +118,7 @@ function rollingTyre(id,side,front){
  }
  for(let i=0;i<5;i++)cyl(metal,steel,side*(w*.532+.03),.235*r*cos(i*1.257),.235*r*sin(i*1.257),.014,.027).rotation.z=pi/2
  surfaceMesh(bake(g,.97),'rubber');surfaceMesh(bake(metal,.51),'metal')
- extraWheels[id].push([pivot,r,front])
+ addWheel(id,pivot,r,front)
 }
 function trackGear(){
  cleats=new T.InstancedMesh(new T.BoxGeometry(.695,.058,.072),new T.MeshStandardMaterial({color:0x292a28,roughness:.88}),4*32)
@@ -122,11 +130,11 @@ const trackMx=new T.Matrix4(),treadPos=new T.Vector3(),along=new T.Vector3()
 function scrollTracks(){
  if(!cleats)return
  let dist=cleatLoop.getLength()
- for(let i=0;i<32;i++){
-  let u=((i/32+mileage/dist)%1+1)%1
+ for(let side=0;side<2;side++)for(let i=0;i<32;i++){
+  let u=((i/32+trackTravel[side]/dist)%1+1)%1
   let v=cleatLoop.getPointAt(u,treadPos),d=cleatLoop.getTangentAt(u,along)
   trackMx.makeRotationX(-Math.atan2(d.y,d.z))
-  for(let j=0;j<4;j++)cleats.setMatrixAt(i*4+j,trackMx.setPosition(j%2?.875:-.875,v.y,(j>1?1.293:-1.077)+v.z))
+  for(let j=side;j<4;j+=2)cleats.setMatrixAt(i*4+j,trackMx.setPosition(j%2?.875:-.875,v.y,(j>1?1.293:-1.077)+v.z))
  }
  cleats.instanceMatrix.needsUpdate=true
 }
@@ -159,6 +167,9 @@ function details(id,p,m,g,k){
    for(let i=0;i<3;i++)rod(a,0x484236,[0,0,0],[.212*sin(i*2.094),0,.212*cos(i*2.094)],.012)
   }
  }
+ if(id===2)for(const side of [-1,1]){
+  fieldWheel(side,true);fieldWheel(side,false)
+ }
  if(id===3)trackGear()
  if(id===2||id===3){
   let z=id===3?-2.214:-1.725
@@ -169,6 +180,12 @@ function details(id,p,m,g,k){
 
 let signature='',reels=[]
 const wings=[],suspensionPoint=new T.Vector3()
+// The middle panel fits between (or in front of) the axles. Reserve the
+// swept area of the steered tires. The folding wings keep their full depth.
+const centerPanels=[
+ [-.625,.5],[-2.52,-1.615],[-.241,.452],[-.211,.45],[-.73,.097],
+ null,null,null,[-.72,.02],[-3.03,-2.227]
+]
 function fit(id){
  preview=id
  let k=kits[id],stamp=id+':'+k.join('')+':'+finishes[id]
@@ -191,18 +208,21 @@ function fit(id){
   rod(m,steel,[.43*j,.79,-1.36],[.65*j,.41,-1.78],.029)
  }
  const dz=deckOffset(id)
+ const [nose,tail]=centerPanels[id]??[dz-.615,dz+.615]
+ const centerZ=(nose+tail)/2,depth=(tail-nose)/1.23
  const root=coreSpan(id),reach=Wd/2-root,segments=reach>3.25?2:1
  const leftAndRight=[]
  if(!walking(id))for(let side of [-1,1]){
   const pivot=group(body,side*root,.251,dz)
-  const link=addHardware(body,'ram',side*(root-.245),.694,dz+.07)
-  for(let j of [-1,1])addHardware(body,'joint',side*root,.349,dz+j*.345)
+  const link=addHardware(body,'ram',side*(root-.245),.694,centerZ+.07*depth)
+  for(let j of [-1,1])addHardware(body,'joint',side*root,.349,centerZ+j*.345*depth)
   let extension=group(pivot)
   wings.push({pivot,side,extension,link,dz,reach,root})
   for(let k=0;k<segments;k++)leftAndRight.push([k?extension:pivot,side,reach/segments,side*(k+.5)*reach/segments,k===segments-1])
  }
  if(!walking(id))for(let [parent,side,span,x,tip] of [[body,0,root*2,0,false],...leftAndRight]){
-  const level=side?group(parent,x,-.251,0):group(parent,0,0,dz)
+  const level=side?group(parent,x,-.251,0):group(parent,0,0,centerZ)
+  if(!side)level.scale.z=depth
   let cover=group(level),blackout=group(level),gearbox=group(level)
   rounded(blackout,black,0,.176,0,span-.014,.194,1.137,.079)
   rounded(cover,color,0,.294,0,span-.018,.167,1.18,.064)

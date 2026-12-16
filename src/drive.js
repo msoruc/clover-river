@@ -25,8 +25,7 @@ function step(dt){
  let dist=hypot(ox-p.x,oz-p.z)
  if(dist<dt*.01&&abs(speed)>.1)speed*=.4
  mileage+=Math.sign(speed)*dist
- for(let [w,r] of wheels){w.rotation.x-=Math.sign(speed)*dist/r;if(r<.4)w.rotation.y=turn*.32}
- for(let [w,r,front] of extraWheels[unit]){w.rotation.x-=Math.sign(speed)*dist/r;if(unit===8&&!front)w.rotation.x-=(yaw-oa)*w.position.x/r;if(front)w.rotation.y+=(turn*.30-w.rotation.y)*min(1,dt*12)}
+ advanceWheels(p.x-ox,p.z-oz,yaw-oa,turn,dt)
  body.position.y=.0014*sin(clock*22)
  if(!walking(unit))rideStep(turn,dt)
  for(let o of rearLights)o.material.opacity=keys[' ']?1:.13+night*.6

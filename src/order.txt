@@ -17,6 +17,7 @@ land
 water
 wildlife
 tractor
+wheels
 lights
 fleet
 operator

@@ -16,21 +16,26 @@ function wheelAssembly(id,side,x,z,r,width,swivel,color){
  axle(metal,black,width*.66,r*.189,.017)
  for(let i=0;i<6;i++)cyl(metal,steel,width*.588*side,.396*r*sin(i*pi/3),.396*r*cos(i*pi/3),r*.057,.022).rotation.z=pi/2
  surfaceMesh(bake(rubber),'rubber');surfaceMesh(bake(metal),'metal')
- extraWheels[id].push([hub,r,swivel])
+ addWheel(id,hub,r,swivel)
 }
 function buildMachine(id,color,p,m,g){
  const sides=[-1,1],pin=0xf6bc36
  if(walking(id)){
-  const twin=id===7,w=width(id),x=twin?.55:.324
-  rounded(g,tyre,0,.117,-.05,w,.143,.736,.053)
-  rounded(p,color,0,.202,-.05,w,.136,.731,.064)
+  const twin=id===7,w=width(id),x=w/2-.061
+  // Wheel wells follow the deck upgrade without changing its cutting width.
+  for(const [parent,paint,y,h,r] of [[g,tyre,.117,.143,.053],[p,color,.202,.136,.06]]){
+   rounded(parent,paint,0,y,-.05,w-.24,h,.731,r)
+   rounded(parent,paint,0,y,-.033,w,h-.006,.333,r)
+  }
   rounded(g,vinyl,0,.354,.46,.53,.38,.63,.082).rotation.x=-.14
   rounded(p,color,0,.548,.46,.563,.081,.654,.038).rotation.x=-.14
   for(let j=-4;j<=4;j++)box(m,iron,j*.056,.36,.789,.014,.214,.012)
   for(let s of sides){
    wheelAssembly(id,s,x,.32,.178,.095,false,steel)
    wheelAssembly(id,s,x,-.342,.132,.079,false,steel)
-   rod(m,iron,[s*x,.16,.321],[s*.29,.27,.25],.032)
+   rod(m,iron,[s*x,.169,.32],[s*(x-.113),.169,.32],.024)
+   rod(m,iron,[s*x,.123,-.342],[s*(x-.113),.123,-.342],.024)
+   rod(m,iron,[s*.24,.178,.25],[s*.29,.27,.25],.032)
    rod(m,steel,[s*.289,.239,.24],[s*.314,1.039,1.083],.021)
    rod(g,tyre,[s*.314,.91,.95],[s*.314,1.039,1.083],.031)
    cyl(m,steel,s*.318,.371,.366,.041,.074).rotation.z=pi/2
